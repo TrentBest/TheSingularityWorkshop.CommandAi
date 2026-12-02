@@ -3,7 +3,10 @@
 
 # ✳️ 00 TheSingularityWorkshop.CommandAi
 
-[![Build](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)\n[![Pages deployment](https://img.shields.io/badge/Pages-after%20full%20CI-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)\n\n**[Open the CommandAi architecture portal](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/)** · Published only after the complete CommandAi CI workflow succeeds.
+[![Build](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
+[![Pages deployment](https://img.shields.io/badge/Pages-after%20full%20CI-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
+
+**[Open the CommandAi architecture portal](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/)** · Published only after the complete CommandAi CI workflow succeeds.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/LICENSE.txt)
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CommandAi/development/docs/images/command-ai-boundary.svg" alt="CommandAi represents untrusted proposals and correlated application address-space exchanges; the host retains authority and execution." width="100%"></p>
@@ -59,7 +62,7 @@ The quickstart demonstrates the compact proposal API. Enriched atomic proposals 
 | HeadlessAi | Configured endpoint communication |
 | CiAi | CI evidence, verdicts, and domain-specific mappings |
 | AppAi (future) | Application-program composition and response planning |
-| FSM_Foundry / host | Live-state checks, policy, authorization, approval, scheduling, dispatch, execution |
+| FSM_Execution / host | Live-state checks, policy, authorization, approval, scheduling, dispatch, execution |
 
 CommandAi has no runtime dependency on sibling packages. It does not dereference addresses, interpret application semantics, authorize, or execute.
 
