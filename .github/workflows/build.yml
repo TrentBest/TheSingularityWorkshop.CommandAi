@@ -212,6 +212,9 @@ jobs:
           set -euo pipefail
           test -s docs/site/index.html
           grep -q 'The Singularity Workshop' docs/site/index.html
+          grep -q 'class="jazz-hands"' docs/site/index.html
+          grep -q 'JAZZ HANDS' docs/site/index.html
+          grep -q 'trentbest.github.io/StoryBuilder/archive.html' docs/site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
