@@ -3,53 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="CommandAi: bounded, provider-neutral representations for application and AI exchanges.">
-<title>CommandAi · The Singularity Workshop</title>
+<meta name="theme-color" content="#09131b">
+<meta name="description" content="Enter the CommandAi Exchange Console: inspect typed intent exchanges, correlation, and the boundary between structured proposals and authority.">
+<title>CommandAi · Exchange Console · The Singularity Workshop</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1120;--panel:#121d30;--line:#293a52;--ink:#edf4ff;--muted:#a9bbd2;--cyan:#6bdcff;--gold:#ffd27a;--green:#8ce2ba}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#18304b 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--cyan)}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{padding:28px 0;border-bottom:1px solid var(--line)}.eyebrow{color:var(--green);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2.8rem,8vw,6rem);line-height:.98;letter-spacing:-.06em;margin:28px 0 18px}h2{font-size:1.55rem;letter-spacing:-.025em}p{color:var(--muted)}.lead{font-size:1.25rem;max-width:780px}.hero{padding:76px 0 54px}.pill{display:inline-block;border:1px solid #3b5876;border-radius:99px;padding:5px 12px;color:var(--cyan);font-size:.82rem;margin:4px 6px 4px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}.card{background:linear-gradient(145deg,#15243a,var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 8px}.diagram{background:#f8fafc;border-radius:14px;padding:12px;margin:26px 0;overflow:hidden}.diagram img{display:block;width:100%;height:auto}.callout{border-left:3px solid var(--gold);padding:8px 18px;margin:28px 0;background:#1b2637}code{color:#aee9ff;background:#17283d;padding:2px 6px;border-radius:5px}footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0;color:var(--muted);font-size:.9rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.actions a{border:1px solid #45617d;border-radius:9px;padding:10px 15px;text-decoration:none}.actions a:first-child{background:#b7efff;color:#0b1725;border-color:#b7efff;font-weight:700}
+:root{
+ color-scheme:dark;--void:#071018;--deep:#0b1822;--panel:#102431;--panel2:#142d3a;
+ --line:#294654;--line2:#3b6270;--ink:#e8f4f4;--muted:#9eb7bb;--cyan:#79e2df;
+ --amber:#f2c879;--green:#a5e0b9;--red:#f08f83;--violet:#c5b1f4;
+ --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--void)}
+body{margin:0;min-height:100svh;background:
+ radial-gradient(ellipse at 18% 8%,rgba(39,111,119,.22),transparent 38rem),
+ radial-gradient(ellipse at 88% 84%,rgba(75,75,128,.14),transparent 36rem),var(--void);
+ color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-underline-offset:3px}
+a:hover{color:#c4ffff}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.shell{width:min(1500px,100%);min-height:100svh;margin:auto;padding:0 clamp(14px,3vw,42px);display:grid;grid-template-rows:auto auto 1fr auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:15px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.sig{width:28px;height:28px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:1rem;box-shadow:0 0 18px #79e2df35}
+.brand small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.2em;font-weight:600}
+.topnav{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.8rem}
+.topnav a{text-decoration:none;color:var(--muted)}
+.topnav a:hover{color:var(--cyan)}
+.breadcrumb{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:12px 0;color:var(--muted);font: .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.breadcrumb b{color:var(--cyan);font-weight:600}.slash{color:#52717a}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);gap:clamp(16px,2.5vw,36px);align-items:stretch;padding:clamp(12px,2vh,24px) 0 22px;min-height:0}
+.console{min-width:0;display:grid;grid-template-rows:auto auto minmax(280px,1fr) auto;gap:14px}
+.identity{display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.eyebrow{color:var(--cyan);font:700 .68rem var(--mono);letter-spacing:.19em;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,5.4vw,5.5rem);line-height:.9;letter-spacing:-.075em;margin:.45rem 0 .7rem}
+h1 span{color:var(--cyan)}
+.lead{max-width:760px;color:#c2d4d5;font-size:clamp(.98rem,1.35vw,1.15rem);margin:0}
+.protocol-mark{text-align:right;white-space:nowrap;color:var(--muted);font: .72rem var(--mono)}
+.protocol-mark strong{display:block;color:var(--amber);font-size:1rem;margin-top:.3rem}
+.station-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.station-tab{min-width:0;text-align:left;background:#0d202a;border:1px solid var(--line);border-radius:9px;color:var(--muted);padding:10px 10px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.station-tab .n{display:block;font: .66rem var(--mono);color:#7899a1;margin-bottom:4px}
+.station-tab .t{display:block;font-size:.8rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station-tab[aria-pressed=true]{border-color:var(--cyan);background:linear-gradient(145deg,#173a45,#102631);color:var(--ink);box-shadow:inset 0 0 0 1px #79e2df22}
+.station-tab[aria-pressed=true] .n{color:var(--cyan)}
+.stage{position:relative;min-height:320px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:
+ linear-gradient(135deg,rgba(25,65,76,.42),transparent 48%),
+ radial-gradient(ellipse at 75% 25%,rgba(46,102,111,.13),transparent 40%),#0c1b25;
+ padding:clamp(18px,2.5vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,30%);gap:20px;align-items:center}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(115,179,184,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(115,179,184,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,#000,transparent 80%)}
+.station-copy,.instrument{position:relative;z-index:1}
+.station-copy[hidden]{display:none}
+.station-copy h2{font-size:clamp(1.8rem,3.2vw,3.1rem);line-height:1.02;letter-spacing:-.055em;margin:.55rem 0 .8rem}
+.station-copy p{color:var(--muted);max-width:650px;margin:.5rem 0}
+.station-copy .thesis{color:var(--ink);font-size:1.05rem;max-width:650px}
+.kicker{font: .67rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.code-link{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:1.2rem;font-size:.78rem}
+.code-link a{text-decoration:none;border-bottom:1px solid #79e2df55;padding-bottom:2px}
+.instrument{border:1px solid #345563;border-radius:12px;background:rgba(7,19,27,.7);padding:14px;min-width:0}
+.instrument .cap{font: .65rem var(--mono);color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.flow{display:grid;gap:7px;margin:12px 0}
+.flow-node{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:7px;padding:8px 9px;background:#102530;color:#c9dada;font-size:.72rem}
+.flow-node .dot{width:8px;height:8px;border-radius:50%;background:#73939a;flex:none}
+.flow-node.current{border-color:var(--cyan);color:var(--ink);box-shadow:0 0 18px #79e2df18}
+.flow-node.current .dot{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.flow-node.denied .dot{background:var(--amber)}
+.flow-arrow{text-align:center;color:#64848b;font: .7rem var(--mono);height:5px;line-height:5px}
+.instrument-note{font-size:.69rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.fixture{margin-top:12px;border:1px solid #3b5b68;border-radius:10px;padding:12px;background:#091820}
+.fixture label{display:block;color:var(--muted);font-size:.7rem;margin-bottom:5px}
+.fixture input{width:100%;min-width:0;background:#0c202a;color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:7px 8px;margin-bottom:8px}
+.fixture button{background:var(--cyan);color:#092026;border:0;border-radius:6px;padding:8px 10px;font-weight:800;font-size:.72rem;cursor:pointer}
+.fixture pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto;color:#c9e8df;background:#07131a;border:1px solid #243f49;border-radius:7px;padding:10px;font: .65rem/1.5 var(--mono);margin:10px 0 0}
+.fixture .note{font-size:.66rem;color:var(--amber);margin:8px 0 0}
+.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trust{border:1px solid var(--line);border-radius:9px;background:#0c1b24;padding:10px 12px;min-width:0}
+.trust b{display:block;font: .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.trust span{display:block;font-size:.76rem;color:var(--ink);overflow-wrap:anywhere}
+.trust .amber{color:var(--amber)}
+.boundary{border:1px solid #4b4d43;background:linear-gradient(160deg,#20251f,#121d22);border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+.boundary h2{font-size:1.25rem;line-height:1.1;margin:.45rem 0 .7rem}
+.boundary p{font-size:.82rem;color:var(--muted);margin:.4rem 0}
+.boundary .law{border-left:3px solid var(--amber);padding:10px 12px;background:#25291f;color:#f2dfb8;font-size:.87rem;font-weight:750}
+.gate{display:grid;gap:8px;margin-top:12px}
+.gate-row{display:grid;grid-template-columns:25px 1fr;gap:9px;align-items:start;font-size:.75rem;color:var(--muted)}
+.gate-row .symbol{font: .8rem var(--mono);color:var(--green);border:1px solid #42614e;border-radius:6px;text-align:center;padding:2px}
+.gate-row.blocked .symbol{color:var(--amber);border-color:#76623e}
+.boundary-links{display:grid;gap:7px;font-size:.76rem}
+.boundary-links a{text-decoration:none}
+.boundary-links a:before{content:"↗ ";color:var(--amber)}
+.ownership{border-top:1px solid var(--line);padding-top:12px}
+.ownership summary{cursor:pointer;color:var(--cyan);font-size:.76rem;font-weight:750}
+.ownership ul{padding-left:1.1rem;color:var(--muted);font-size:.72rem}
+.ownership li{margin:.4rem 0}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted)}
+footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spacing:.06em}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+ main{grid-template-columns:1fr}.boundary{display:grid;grid-template-columns:1fr 1fr;align-items:start}.boundary .ownership{grid-column:1/-1}
+ .stage{grid-template-columns:minmax(0,1fr) minmax(170px,27%)}
+}
+@media(max-width:620px){
+ .shell{padding:0 12px}.topnav{gap:.65rem}.topnav a{font-size:.7rem}
+ .identity{align-items:start}.protocol-mark{font-size:.62rem}
+ .station-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .station-tab{padding:8px 5px;text-align:center}.station-tab .t{font-size:.65rem}
+ .stage{grid-template-columns:1fr;padding:18px;min-height:0}.instrument{max-width:none}
+ .trust-strip{grid-template-columns:1fr}.boundary{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">The Singularity Workshop · Protocol infrastructure</div></div></header>
-<main class="wrap">
-<section class="hero">
-<div class="eyebrow">A well-formed response is still only intent.</div>
-<h1>Command<span style="color:var(--cyan)">Ai</span></h1>
-<p class="lead">A bounded contract for exchanging application context and proposed actions with AI systems—without handing over application authority.</p>
-<div><span class="pill">Provider-neutral</span><span class="pill">Immutable models</span><span class="pill">Correlated exchanges</span><span class="pill">Host-authorized execution</span></div>
-<div class="actions"><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">Explore source on GitHub</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/DOCUMENTATION_INDEX.md">Documentation index</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml">Build evidence</a></div>
-</section>
-<section>
-<h2>The boundary is the product</h2>
-<p>CommandAi describes what an application chooses to expose and how a proposed response is represented. It does not own application memory, domain meaning, policy, authorization, or execution.</p>
-<div class="diagram"><img src="../images/command-ai-boundary.svg" alt="Untrusted response text passes through the CommandAi codec to a structured proposal. The host independently resolves identities, validates, authorizes, obtains approval, and dispatches accepted actions."></div>
-</section>
-<section>
-<h2>Three connected ideas</h2>
-<div class="grid">
-<article class="card"><h3>01 · Proposals</h3><p>Ordered atomic actions can be represented in a compact form or an enriched form with explicit identity, target, scope, preconditions, idempotency identity, and expected outcome.</p></article>
-<article class="card"><h3>02 · Address spaces</h3><p>Applications declare readable context slots and writable response slots. Exchanges carry typed values and correlate requests with responses.</p></article>
-<article class="card"><h3>03 · Wire contracts</h3><p>Versioned codecs enforce structural bounds and correlation. A successful parse establishes shape—not trust, correctness, or permission to act.</p></article>
+<div class="shell">
+<header>
+ <a class="brand" href="https://trentbest.github.io/WebPage/"><span class="sig" aria-hidden="true">✳</span><span>The Singularity Workshop<small>Exchange Console / CommandAi</small></span></a>
+ <nav class="topnav" aria-label="Workshop navigation">
+  <a href="https://trentbest.github.io/StoryBuilder/archive.html">Archive</a>
+  <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">Source</a>
+  <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map</a>
+ </nav>
+</header>
+<div class="breadcrumb" aria-label="Visitor path">
+ <span>Threshold</span><span class="slash">/</span><span>Operation Lab</span><span class="slash">/</span><b>Exchange Console</b><span class="slash">/</span><span>Provider Hall</span><span class="slash">/</span><span>Evidence Bench</span>
 </div>
+<main>
+<section class="console" aria-label="CommandAi intent exchange exhibit">
+ <div class="identity">
+  <div>
+   <div class="eyebrow">A well-formed response is still only intent</div>
+   <h1>Intent has a shape.<br><span>Authority stays elsewhere.</span></h1>
+   <p class="lead">CommandAi gives applications a bounded, provider-neutral contract for describing context and representing proposed actions—without handing the model the keys.</p>
+  </div>
+  <div class="protocol-mark">PROTOCOL IDENTITY<strong>CommandAi/1</strong></div>
+ </div>
+ <nav class="station-nav" aria-label="Inspect the exchange stages">
+  <button class="station-tab" type="button" data-station="0" aria-pressed="true"><span class="n">01 / INPUT</span><span class="t">Declare</span></button>
+  <button class="station-tab" type="button" data-station="1" aria-pressed="false"><span class="n">02 / SHAPE</span><span class="t">Represent</span></button>
+  <button class="station-tab" type="button" data-station="2" aria-pressed="false"><span class="n">03 / WIRE</span><span class="t">Correlate</span></button>
+  <button class="station-tab" type="button" data-station="3" aria-pressed="false"><span class="n">04 / TRUST</span><span class="t">Withhold</span></button>
+  <button class="station-tab" type="button" data-station="4" aria-pressed="false"><span class="n">05 / HOST</span><span class="t">Decide</span></button>
+ </nav>
+ <div class="stage">
+  <section class="station-copy" data-copy="0">
+   <div class="kicker">Station 01 · The application draws the boundary</div>
+   <h2>Declare the address space.</h2>
+   <p class="thesis">The application chooses what may be read, what may be returned, and what shape each value must have.</p>
+   <p>Each descriptor has a positive local ID, a name, access direction, value kind, and optional required-input/output rules. An address ID is a contract identifier—not a pointer into memory.</p>
+   <div class="code-link">
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchange.cs">CommandAddressDescriptor.cs / exchange model</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandValue.cs">Typed values</a>
+   </div>
+  </section>
+  <section class="station-copy" data-copy="1" hidden>
+   <div class="kicker">Station 02 · Intent becomes inspectable data</div>
+   <h2>Represent without interpreting.</h2>
+   <p class="thesis">A proposal is an ordered description of intended work—not a transaction, permission, or promise of success.</p>
+   <p>Compact and enriched atomic instructions coexist within <code>CommandAi/1</code>. Enriched commands can carry identity, target, scope, preconditions, idempotency identity, and an expected-outcome contract. These fields remain data; the host decides what they mean.</p>
+   <div class="code-link">
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandProposal.cs">Proposal model</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/THEORY.md">Proposal theory</a>
+   </div>
+  </section>
+  <section class="station-copy" data-copy="2" hidden>
+   <div class="kicker">Station 03 · Request and response share an identity</div>
+   <h2>Correlate the exchange.</h2>
+   <p class="thesis">A response must belong to the exchange that created its contract.</p>
+   <p>The deterministic JSON codec carries the protocol identity, message kind, exchange GUID, ordered descriptors, and typed input/output values. Validation checks structure, access, required slots, value kinds, and correlation. It does not resolve an address or authorize a value.</p>
+   <div class="code-link">
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchangeTextCodec.cs">JSON codec</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchange.cs">Exchange / response contract</a>
+   </div>
+   <div class="fixture">
+    <label for="context-value">Teaching fixture · application context</label>
+    <input id="context-value" type="text" maxlength="120" value="North Ridge" autocomplete="off">
+    <label for="target-value">Teaching fixture · opaque target identifier</label>
+    <input id="target-value" type="number" min="1" max="999999" value="417" inputmode="numeric">
+    <button id="build-response" type="button">Construct example response</button>
+    <pre id="response-output" aria-live="polite">The example response will appear here. No provider is connected.</pre>
+    <p class="note">Local browser fixture only. This is not provider output or actual codec execution.</p>
+   </div>
+  </section>
+  <section class="station-copy" data-copy="3" hidden>
+   <div class="kicker">Station 04 · The critical boundary</div>
+   <h2>Withhold authority.</h2>
+   <p class="thesis">A decoded response can be structurally valid and still be untrusted.</p>
+   <p>Parsing proves that the envelope fits the contract. It does not prove that the requester is entitled to act, that the target still exists, that the proposed operation is safe, or that the proposal matches current application state.</p>
+   <p>CommandAi has no authority to dereference application addresses, evaluate live preconditions, approve, dispatch, or execute.</p>
+   <div class="code-link">
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/ARCHITECTURE.md">Architecture boundary</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/PROBLEM_DOMAIN.md">Problem domain</a>
+   </div>
+  </section>
+  <section class="station-copy" data-copy="4" hidden>
+   <div class="kicker">Station 05 · The trusted host resumes control</div>
+   <h2>The host makes the decision.</h2>
+   <p class="thesis">Only the consuming application can interpret intent against its own live state and policy.</p>
+   <p>The host resolves trusted identities, evaluates current conditions, applies domain rules, enforces authorization and approval, and owns scheduling, dispatch, execution, and actual outcomes. Those are neighboring responsibilities—not hidden CommandAi features.</p>
+   <div class="code-link">
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/AGENTS.md">Repository ownership boundaries</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/tree/development/examples">Runnable examples</a>
+   </div>
+  </section>
+  <aside class="instrument" aria-label="Exchange flow instrument">
+   <div class="cap">Exchange path / selected station</div>
+   <div class="flow" aria-live="polite">
+    <div class="flow-node current" data-node="0"><span class="dot"></span><span>Application address space</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node" data-node="1"><span class="dot"></span><span>Typed proposal / values</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node" data-node="2"><span class="dot"></span><span>Correlated response</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node denied" data-node="3"><span class="dot"></span><span>Trust boundary · no authority</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node" data-node="4"><span class="dot"></span><span>Consuming host decision</span></div>
+   </div>
+   <div class="instrument-note" id="instrument-note">The application defines the slots. The model receives no memory pointer.</div>
+  </aside>
+ </div>
+ <div class="trust-strip" aria-label="Evidence and scope">
+  <div class="trust"><b>Contract</b><span>Source-backed · CommandAi/1</span></div>
+  <div class="trust"><b>Browser exhibit</b><span class="amber">Teaching fixture · no live provider</span></div>
+  <div class="trust"><b>Execution</b><span class="amber">Host-owned · not performed here</span></div>
+ </div>
 </section>
-<section>
-<h2>Trust remains outside the model</h2>
-<div class="grid">
-<article class="card"><h3>CommandAi can</h3><p>Validate declared addresses, direction, required slots, value kinds, response correlation, and representation structure.</p></article>
-<article class="card"><h3>The host must</h3><p>Resolve trusted identities, evaluate current state and domain rules, authorize, request human approval where required, and dispatch accepted operations.</p></article>
-</div>
-<div class="callout"><strong>Design invariant:</strong> structured data is not authority. Never treat a decoded proposal as an instruction to execute.</div>
-</section>
-<section>
-<h2>Explore the implementation</h2>
-<div class="grid">
-<article class="card"><h3>Theory &amp; contract</h3><p>Problem domain, ownership, wire format, compatibility, and architecture.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/THEORY.md">Read the theory →</a></article>
-<article class="card"><h3>Quickstarts</h3><p>Run the compact proposal example or inspect the SingularityBot proposal integration.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/tree/development/examples">Browse examples →</a></article>
-<article class="card"><h3>Verification</h3><p>The repository CI restores, builds, tests, runs examples, packs packages, and audits package contents and consumers.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/.github/workflows/build.yml">Inspect the pipeline →</a></article>
-</div>
-</section>
+<aside class="boundary">
+ <div>
+  <div class="eyebrow">Non-negotiable invariant</div>
+  <h2>Structure is not trust.</h2>
+  <p>A well-formed envelope is useful evidence about shape. It is not proof of identity, permission, freshness, safety, or execution.</p>
+  <div class="law">A proposal is not an instruction to execute.</div>
+  <div class="gate">
+   <div class="gate-row"><span class="symbol">✓</span><span>Declared address and value structure can be validated.</span></div>
+   <div class="gate-row"><span class="symbol">✓</span><span>Request/response identity and descriptor order can be checked.</span></div>
+   <div class="gate-row blocked"><span class="symbol">—</span><span>Application meaning and current state remain outside this contract.</span></div>
+   <div class="gate-row blocked"><span class="symbol">—</span><span>Authorization, approval, dispatch, and execution remain host-owned.</span></div>
+  </div>
+ </div>
+ <div>
+  <div class="eyebrow">Follow the ownership</div>
+  <div class="boundary-links">
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">ProtocolAi · shared vocabulary</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GrammarAi · grammar definitions</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi">HeadlessAi · provider communication</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution">FSM_Execution · host lifecycle and dispatch</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi">CiAi · governed evidence</a>
+  </div>
+  <details class="ownership">
+   <summary>Inspect the boundary map</summary>
+   <ul>
+    <li><b>CommandAi:</b> generic proposal/exchange representation, typed descriptors and values, structural bounds, local correlation.</li>
+    <li><b>ProtocolAi:</b> shared vocabulary identity and broader event/outcome provenance.</li>
+    <li><b>GrammarAi:</b> grammar definitions and grammar-specific structural validation. Optional metadata here is opaque.</li>
+    <li><b>HeadlessAi:</b> configured endpoint communication; not implemented by this browser exhibit.</li>
+    <li><b>Consuming host / FSM_Execution:</b> live-state checks, policy, authorization, approval, scheduling, dispatch, and execution.</li>
+    <li><b>CiAi:</b> exact-revision build/test evidence and governed Pages artifact deployment.</li>
+   </ul>
+  </details>
+ </div>
+ <div>
+  <div class="eyebrow">Evidence hatch</div>
+  <div class="boundary-links">
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml">Current CI workflow</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions">Workflow history</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/tree/development/docs">Theory, architecture, and usage</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/857ec73df742ae16b6623087142e5ac02363be7a">Recorded baseline source · 857ec73</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/46823503569">Recorded baseline CI evidence · run 550</a>
+  </div>
+  <p style="font-size:.68rem;margin-top:10px">The linked baseline CI passed on its exact recorded SHA. It is not a claim that a later source revision has already passed.</p>
+ </div>
+</aside>
 </main>
-<footer><div class="wrap">CommandAi · Protocol identity <code>CommandAi/1</code> · Static documentation portal. This page is not a live command host and does not execute proposals.</div></footer>
-</body></html>
+<footer>
+ <span>CommandAi · provider-neutral representation · no provider or execution backend on this page</span>
+ <a class="return" href="https://trentbest.github.io/StoryBuilder/archive.html">← RETURN TO THE WORKSHOP ARCHIVE</a>
+</footer>
+</div>
+<script>
+(()=>{
+ const tabs=[...document.querySelectorAll("[data-station]")];
+ const copies=[...document.querySelectorAll("[data-copy]")];
+ const nodes=[...document.querySelectorAll("[data-node]")];
+ const note=document.getElementById("instrument-note");
+ const notes=[
+  "The application defines the slots. The model receives no memory pointer.",
+  "The proposal describes intent. It does not become a transaction or grant permission.",
+  "The response carries the originating exchange identity and the declared descriptor set.",
+  "Structural validity stops here. Trust and authority are not inferred from successful decoding.",
+  "The consuming host resumes control and applies its own live-state and policy rules."
+ ];
+ function selectStation(index){
+  tabs.forEach((tab,i)=>tab.setAttribute("aria-pressed",String(i===index)));
+  copies.forEach((copy,i)=>{copy.hidden=i!==index});
+  nodes.forEach((node,i)=>node.classList.toggle("current",i===index));
+  note.textContent=notes[index];
+ }
+ tabs.forEach((tab,i)=>tab.addEventListener("click",()=>selectStation(i)));
+ document.addEventListener("keydown",event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.matches("input,button,a,summary"))return;
+  if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
+   const current=tabs.findIndex(tab=>tab.getAttribute("aria-pressed")==="true");
+   const next=(current+(event.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+   selectStation(next);tabs[next].focus();
+  }
+ });
+ const button=document.getElementById("build-response");
+ button.addEventListener("click",()=>{
+  const context=document.getElementById("context-value").value.trim();
+  const rawId=document.getElementById("target-value").value;
+  const target=Number(rawId);
+  const output=document.getElementById("response-output");
+  if(!context||!Number.isSafeInteger(target)||target<=0){
+   output.textContent="Enter a non-empty context and a positive safe integer identifier.";
+   return;
+  }
+  const envelope={
+   protocol:"CommandAi/1",
+   kind:"response",
+   exchangeId:"6d2a2f5c-8b14-4d2f-9f4a-61d2a8e70031",
+   addresses:[
+    {addressId:1,name:"current-location",access:"read",valueKind:"literalText",requiredInput:true,requiredOutput:false},
+    {addressId:2,name:"target-entity",access:"readWrite",valueKind:"integerIdentifier",requiredInput:true,requiredOutput:true},
+    {addressId:3,name:"proposed-operation",access:"write",valueKind:"literalText",requiredInput:false,requiredOutput:true}
+   ],
+   outputs:[
+    {addressId:2,kind:"integerIdentifier",identifier:target},
+    {addressId:3,kind:"literalText",text:"review-target-at-"+context.replace(/\s+/g,"-").toLowerCase()}
+   ]
+  };
+  output.textContent=JSON.stringify(envelope,null,2);
+ });
+ selectStation(0);
+})();
+</script>
+</body>
+</html>
