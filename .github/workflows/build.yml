@@ -14,6 +14,11 @@ on:
         required: true
         default: false
         type: boolean
+      deploy_pages:
+        description: "Publish the validated Pages artifact (owner authorization required)"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -196,7 +201,7 @@ jobs:
           dotnet nuget push "./artifacts/TheSingularityWorkshop.CommandAi.MicroBundle.0.1.0-alpha.1.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
 
   pages-package:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/development' }}
     needs: build-and-test
     runs-on: ubuntu-24.04
     steps:
@@ -213,7 +218,7 @@ jobs:
           path: docs/site
 
   pages-deploy:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
     needs: pages-package
     permissions:
       pages: write
