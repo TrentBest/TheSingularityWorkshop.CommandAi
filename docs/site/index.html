@@ -99,6 +99,10 @@ h1 span{color:var(--cyan)}
 .ownership li{margin:.4rem 0}
 footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted)}
 footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spacing:.06em}
+.jazz-hands{display:inline-flex;align-items:center;gap:.45rem;padding:5px 9px;border:1px solid #9a7841;border-radius:999px;background:rgba(38,30,17,.72);color:#f2c879!important;font:700 .64rem var(--mono);letter-spacing:.13em;text-decoration:none;white-space:nowrap;box-shadow:0 0 14px #f2c87918;animation:jazz-glow 4s ease-in-out infinite}
+.jazz-hands .hands{font-size:1rem;line-height:1}
+.jazz-hands:hover{background:rgba(65,49,24,.82);color:#ffe6a8!important}
+@keyframes jazz-glow{0%,100%{box-shadow:0 0 8px #f2c87912}50%{box-shadow:0 0 17px #f2c87935}}
 @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:900px){
  main{grid-template-columns:1fr}.boundary{display:grid;grid-template-columns:1fr 1fr;align-items:start}.boundary .ownership{grid-column:1/-1}
@@ -123,6 +127,7 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
   <a href="https://trentbest.github.io/StoryBuilder/archive.html">Archive</a>
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">Source</a>
   <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map</a>
+  <a class="jazz-hands" href="https://trentbest.github.io/StoryBuilder/archive.html" aria-label="JAZZ HANDS — return to StoryBuilder"><span class="hands" aria-hidden="true">👐</span><span>JAZZ HANDS</span></a>
  </nav>
 </header>
 <div class="breadcrumb" aria-label="Visitor path">
@@ -270,10 +275,10 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/tree/development/docs">Theory, architecture, and usage</a>
    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchange.cs">Address-space and response model · source</a>
    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchangeTextCodec.cs">Deterministic exchange codec · source</a>
-   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/26e046f8986ee5335234706cec788e2ea07b5090">Verified exhibit source · 26e046f</a>
-   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47465755680">Build/test/package + Pages artifact · run 47465755680</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/d784453054a9989dfb6e241e26a8245e81c11a7b">Verified exhibit source · d784453</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47475166258">Build/test/package + Pages artifact · run 47475166258</a>
   </div>
-  <p style="font-size:.68rem;margin-top:10px">Exact revision <code>26e046f8986ee5335234706cec788e2ea07b5090</code> passed build, tests/coverage, quickstarts, package and consumer audits, and Pages artifact generation. Pages deployment and NuGet publication were skipped; this page does not claim a new live publication.</p>
+  <p style="font-size:.68rem;margin-top:10px">Exact revision <code>d784453054a9989dfb6e241e26a8245e81c11a7b</code> passed build, tests/coverage, quickstarts, package and consumer audits, and Pages artifact generation in <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47475166258">CI run 47475166258</a>. Pages deployment and NuGet publication were skipped; this page does not claim a new live publication.</p>
  </div>
 </aside>
 </main>
