@@ -136,6 +136,59 @@ public sealed class CommandExchangeTests
         Assert.Single(request.Inputs);
     }
 
+
+    [Fact]
+    public void AddressSpace_StopsEnumeratingAtLimitPlusOne()
+    {
+        var enumerated = 0;
+        IEnumerable<CommandAddressDescriptor> Addresses()
+        {
+            for (var i = 1; i <= CommandAddressSpace.MaxAddresses + 100; i++)
+            {
+                enumerated++;
+                yield return new CommandAddressDescriptor((ulong)i, $"address-{i}", CommandAddressAccess.Read, CommandValueKind.IntegerIdentifier);
+            }
+        }
+
+        Assert.Throws<ArgumentException>(() => new CommandAddressSpace(Addresses()));
+        Assert.Equal(CommandAddressSpace.MaxAddresses + 1, enumerated);
+    }
+
+    [Fact]
+    public void ExchangeAndResponse_StopEnumeratingValuesAtLimitPlusOne()
+    {
+        var readSpace = new CommandAddressSpace([
+            new CommandAddressDescriptor(1, "input", CommandAddressAccess.Read, CommandValueKind.IntegerIdentifier)
+        ]);
+        var writeSpace = new CommandAddressSpace([
+            new CommandAddressDescriptor(1, "output", CommandAddressAccess.Write, CommandValueKind.IntegerIdentifier)
+        ]);
+        var exchangeEnumerated = 0;
+        IEnumerable<CommandAddressValue> ExchangeValues()
+        {
+            for (var i = 0; i <= CommandExchange.MaxValues + 100; i++)
+            {
+                exchangeEnumerated++;
+                yield return new CommandAddressValue(1, CommandValue.FromIdentifier(1));
+            }
+        }
+
+        var responseEnumerated = 0;
+        IEnumerable<CommandAddressValue> ResponseValues()
+        {
+            for (var i = 0; i <= CommandExchange.MaxValues + 100; i++)
+            {
+                responseEnumerated++;
+                yield return new CommandAddressValue(1, CommandValue.FromIdentifier(1));
+            }
+        }
+
+        Assert.Throws<ArgumentException>(() => new CommandExchange(Guid.NewGuid(), readSpace, ExchangeValues()));
+        Assert.Throws<ArgumentException>(() => new CommandResponse(Guid.NewGuid(), writeSpace, ResponseValues()));
+        Assert.Equal(CommandExchange.MaxValues + 1, exchangeEnumerated);
+        Assert.Equal(CommandExchange.MaxValues + 1, responseEnumerated);
+    }
+
     [Fact]
     public void AddressSpace_RejectsExcessiveDescriptors()
     {
