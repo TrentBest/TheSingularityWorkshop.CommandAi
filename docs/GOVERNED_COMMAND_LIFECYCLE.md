@@ -147,7 +147,7 @@ Trust boundaries are directional: issuer/model output is untrusted; evaluator ou
 | GrammarAi | Grammar definitions and deterministic structural validation | Business policy, identity, approval, authorization |
 | HeadlessAi | Configured provider communication and normalized model turns | Trusting model output as authority or executing application commands |
 | CiAi | CI evidence collection and verdict semantics | Human command approval or application execution |
-| FSM_Foundry / trusted host | Authoritative task/run state, host policy orchestration, authenticated approval boundary, scoped capability issue/enforcement, revalidation, dispatch, execution attempts, outcomes, recovery | Universal identity provider or mandatory Profiles dependency |
+| FSM_Execution / trusted host | Authoritative task/run state, host policy orchestration, authenticated approval boundary, scoped capability issue/enforcement, revalidation, dispatch, execution attempts, outcomes, recovery | Universal identity provider or mandatory Profiles dependency |
 | Application / observer layer | Human-facing command center, notifications, observer-specific response presentation | Authoritative permission decisions based only on presentation state |
 
 **Decision: host-only orchestration for now.** The evidence does not justify a new governance package. Foundry already owns the operational lifecycle and host-issued scoped capabilities. ProtocolAi already provides the event envelope and provenance boundary. Profiles already provides optional observer disclosure. A new package today would either duplicate Foundry's authoritative state, duplicate ProtocolAi's event/correlation semantics, or redefine Profiles' identity/disclosure model.
@@ -174,9 +174,9 @@ ProtocolAi's v1 event envelope defines message, correlation, causation, idempote
 Profiles' README, privacy model, and API map explicitly distinguish disclosure from authentication, verification, licensing, and enforcement. The host protects the underlying Profile and owns trusted identity resolution and authorization.
 
 Source references:
-- [Foundry task lifecycle](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Foundry/blob/development/docs/WORK_TASK_LIFECYCLE.md)
-- [Foundry domain ownership](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Foundry/blob/development/docs/DOMAIN.md)
-- [Foundry Profiles host adapter boundary](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Foundry/issues/4)
+- [FSM_Execution task lifecycle](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/docs/WORK_TASK_LIFECYCLE.md)
+- [FSM_Execution domain ownership](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/docs/DOMAIN.md)
+- [FSM_Execution Profiles host adapter boundary](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/4)
 - [ProtocolAi event envelope v1](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md)
 - [ProtocolAi integration evidence issue](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13)
 - [Profiles privacy model](https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/master/docs/PRIVACY.md)
@@ -209,7 +209,7 @@ The following are the minimum host-boundary tests before the governed lifecycle 
 | ProtocolAi issue #13 | Typed event envelope, correlation/causation/idempotency/provenance rules | Real host ingress, authentication, durable inbox/outbox, deduplication and causal replay |
 | GrammarAi | Structural grammar validation | Confirm grammar validation is advisory structural input and cannot authorize an operation |
 | Profiles | Optional observer-specific projection and access-record seam | Host authentication-to-ProfileId mapping, trusted observer groups, bounded immutable projection and paired Profiles-enabled/Profiles-free tests |
-| FSM_Foundry | Local durable task/incident/attempt lifecycle, leases, host-issued scoped capabilities, guarded recovery proof | Adversarial authority/delegation and disclosure tests; crash reconciliation; cross-process persistence/leases; concrete transport and full vertical integration |
+| FSM_Execution | Local durable task/incident/attempt lifecycle, leases, host-issued scoped capabilities, guarded recovery proof | Adversarial authority/delegation and disclosure tests; crash reconciliation; cross-process persistence/leases; concrete transport and full vertical integration |
 | HeadlessAi / CiAi | Bounded provider turns and CI evidence/verdict contracts | End-to-end evidence-to-turn-to-proposal binding with host enforcement; model output remains untrusted |
 
 ## 10. Change control
