@@ -61,7 +61,7 @@ These are representation guarantees. They do not establish that an ID exists in 
 | Descriptor ordering | Preserved in the JSON envelope and significant for response validation; producers must retain the originating descriptor order |
 | Duplicate/unknown slots | Rejected |
 | Immutability | Descriptor and value objects are immutable; collections are defensive read-only snapshots |
-| Resource bounds | At most 1,024 descriptors and values; literals at most 16,384 UTF-16 characters; encoded exchange/response envelope at most 262,144 characters |
+| Resource bounds | At most 1,024 descriptors and values; literals at most 16,384 UTF-16 characters; encoded exchange/response envelope at most 262,144 UTF-16 characters; transient UTF-8 serialization buffer bounded before final character-count validation |
 | Wire format | Deterministic compact JSON; strict protocol/kind, field, duplicate-property, type, and structural validation |
 
 ## 4. Explicit ownership
