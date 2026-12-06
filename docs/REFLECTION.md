@@ -3,6 +3,15 @@
 
 # CommandAi status and release-readiness evidence
 
+## Current implementation and Pages evidence — 2026-12-06
+
+- Exact source commit [770f6b231603935bbdda0e47e15ed88970bcc343](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/770f6b231603935bbdda0e47e15ed88970bcc343) passed [CommandAi CI run 47557417355](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47557417355). Build, tests/coverage, both quickstarts, package creation, packed-package consumer audits, and Pages artifact packaging succeeded. The NuGet publication and Pages deployment jobs were skipped.
+- The Pages artifact validates the visible Jazz Hands signature and StoryBuilder return link. A successful artifact build is not a public deployment; publication remains behind the explicit `workflow_dispatch` `deploy_pages=true` owner gate.
+- The Exchange Console is a local teaching fixture for the CommandAi/1 exchange/response shape. It is not live model output, an invocation of the .NET codec in the browser, or proof of host authorization/dispatch/runtime integration.
+- The current source and documentation continue to describe CommandAi as a bounded representation layer. CommandAi does not grant authority or execute proposals. The consuming host / FSM_Execution owns live-state checks, policy, authorization, approval, dispatch, and execution.
+- The package remains `0.1.0-alpha.2`; no protocol version increment, package publication, merge, master update, or release is implied by this evidence.
+
+
 ## Owner-selected CommandAi/1 alignment — 2026-11-15
 
 The owner selected the enriched CommandAi/1 contract for the next release. The permanent `development` branch is being aligned directly; the implementation retains the original compact `Command=` representation and adds enriched `AtomicCommand=` records without changing the protocol identity.
