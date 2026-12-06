@@ -12,6 +12,9 @@ public static class CommandExchangeTextCodec
 {
     public const int MaxEnvelopeCharacters = CommandLimits.MaxEnvelopeCharacters;
     private const string Protocol = "CommandAi/1";
+    // JSON escaping can expand one UTF-16 code unit to at most six UTF-8 bytes (\\u0000).
+    // This caps transient serialization memory before the final UTF-16 character-count check.
+    private const int MaxEncodedUtf8Bytes = MaxEnvelopeCharacters * 6;
 
     public static string Encode(CommandExchange exchange)
     {
@@ -53,7 +56,7 @@ public static class CommandExchangeTextCodec
 
     private static string EncodeCore(string kind, Guid id, CommandAddressSpace space, string valueName, IReadOnlyList<CommandAddressValue> values)
     {
-        using var stream = new MemoryStream();
+        using var stream = new BoundedMemoryStream(MaxEncodedUtf8Bytes);
         using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = false }))
         {
             writer.WriteStartObject();
@@ -100,6 +103,44 @@ public static class CommandExchangeTextCodec
         if (encoded.Length > MaxEnvelopeCharacters)
             throw new ArgumentException($"Encoded exchange envelope cannot exceed {MaxEnvelopeCharacters} characters.", nameof(values));
         return encoded;
+    }
+
+    private sealed class BoundedMemoryStream(int maximumLength) : MemoryStream
+    {
+        private void EnsureWithinLimit(long additionalBytes)
+        {
+            if (Position + additionalBytes > maximumLength)
+                throw new ArgumentException(
+                    $"Encoded exchange envelope cannot exceed {MaxEnvelopeCharacters} characters.",
+                    "values");
+        }
+
+        public override void Write(byte[] buffer, int offset, int count)
+        {
+            EnsureWithinLimit(count);
+            base.Write(buffer, offset, count);
+        }
+
+        public override void Write(ReadOnlySpan<byte> buffer)
+        {
+            EnsureWithinLimit(buffer.Length);
+            base.Write(buffer);
+        }
+
+        public override void WriteByte(byte value)
+        {
+            EnsureWithinLimit(1);
+            base.WriteByte(value);
+        }
+
+        public override void SetLength(long value)
+        {
+            if (value > maximumLength)
+                throw new ArgumentException(
+                    $"Encoded exchange envelope cannot exceed {MaxEnvelopeCharacters} characters.",
+                    "values");
+            base.SetLength(value);
+        }
     }
 
     private static JsonDocument Parse(string text)
