@@ -58,7 +58,7 @@ Exchange GUIDs correlate one local request and response; they are not a replacem
 
 ## Resource and trust boundaries
 
-Address spaces and value collections are capped at 1,024 entries. Individual literal values retain the existing 16,384 UTF-16-character limit; encoded exchange/response envelopes are capped at 262,144 characters. These are structural bounds, not authorization limits or guarantees of safe execution. Large multi-command plans require a separate framing/streaming contract before any 10,000-command scale claim.
+Address spaces and value collections are capped at 1,024 entries. Individual literal values retain the existing 16,384 UTF-16-character limit; encoded exchange/response envelopes are capped at 262,144 UTF-16 characters. The encoder also caps its transient UTF-8 serialization buffer before applying the exact final character-count check, so worst-case JSON escaping cannot cause an unbounded temporary allocation. These are structural bounds, not authorization limits or guarantees of safe execution. Large multi-command plans require a separate framing/streaming contract before any 10,000-command scale claim.
 
 ---
 
