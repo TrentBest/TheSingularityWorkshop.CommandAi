@@ -77,7 +77,7 @@ public sealed class CommandAddressSpace
     public CommandAddressSpace(IEnumerable<CommandAddressDescriptor> addresses)
     {
         ArgumentNullException.ThrowIfNull(addresses);
-        var snapshot = addresses.ToArray();
+        var snapshot = addresses.Take(MaxAddresses + 1).ToArray();
         if (snapshot.Length == 0) throw new ArgumentException("An address space cannot be empty.", nameof(addresses));
         if (snapshot.Length > MaxAddresses) throw new ArgumentException($"An address space cannot exceed {MaxAddresses} descriptors.", nameof(addresses));
         if (snapshot.Any(x => x is null)) throw new ArgumentException("Address descriptors cannot contain null.", nameof(addresses));
@@ -122,7 +122,7 @@ public sealed class CommandExchange
         if (exchangeId == Guid.Empty) throw new ArgumentException("Exchange ID cannot be empty.", nameof(exchangeId));
         ArgumentNullException.ThrowIfNull(addressSpace);
         ArgumentNullException.ThrowIfNull(inputs);
-        var snapshot = inputs.ToArray();
+        var snapshot = inputs.Take(MaxValues + 1).ToArray();
         ValidateValues(addressSpace, snapshot, CommandAddressAccess.Read, true);
         ExchangeId = exchangeId;
         AddressSpace = addressSpace;
@@ -172,7 +172,7 @@ public sealed class CommandResponse
         if (exchangeId == Guid.Empty) throw new ArgumentException("Exchange ID cannot be empty.", nameof(exchangeId));
         ArgumentNullException.ThrowIfNull(addressSpace);
         ArgumentNullException.ThrowIfNull(outputs);
-        var snapshot = outputs.ToArray();
+        var snapshot = outputs.Take(CommandExchange.MaxValues + 1).ToArray();
         CommandExchange.ValidateValues(addressSpace, snapshot, CommandAddressAccess.Write, true);
         ExchangeId = exchangeId;
         AddressSpace = addressSpace;
