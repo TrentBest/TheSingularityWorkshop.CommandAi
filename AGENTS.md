@@ -25,7 +25,7 @@ Do not modify `master`, merge pull requests, publish to NuGet, deploy, or releas
 - HeadlessAi owns configured endpoint communication.
 - CiAi and consuming applications own domain-specific definitions and mappings.
 - AppAi may later own application-program composition and response planning.
-- FSM_Foundry / host owns live-state resolution, policy, authorization, approval, lifecycle, dispatch, and execution.
+- FSM_Execution / consuming host owns live-state resolution, policy, authorization, approval, lifecycle, dispatch, and execution. (FSM_Execution is the current name for the former FSM_Foundry role.)
 
 CommandAi must not depend on GrammarAi or execute commands. Address IDs are contract identifiers, never pointers. Grammar metadata is opaque to CommandAi. A structurally valid response is still untrusted intent.
 
