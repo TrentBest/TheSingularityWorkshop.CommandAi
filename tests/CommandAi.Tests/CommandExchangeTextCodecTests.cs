@@ -84,7 +84,7 @@ public sealed class CommandExchangeTextCodecTests
         var space = new CommandAddressSpace(addresses);
         var exchange = new CommandExchange(Guid.NewGuid(), space,
             Enumerable.Range(1, 16).Select(i => new CommandAddressValue((ulong)i,
-                CommandValue.FromText(new string('\\0', CommandLimits.MaxLiteralCharacters)))));
+                CommandValue.FromText(new string('\0', CommandLimits.MaxLiteralCharacters)))));
 
         Assert.Throws<ArgumentException>(() => CommandExchangeTextCodec.Encode(exchange));
     }
