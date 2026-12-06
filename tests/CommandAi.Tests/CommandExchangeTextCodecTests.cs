@@ -75,4 +75,17 @@ public sealed class CommandExchangeTextCodecTests
                 CommandValue.FromText(new string('x', CommandLimits.MaxLiteralCharacters)))));
         Assert.Throws<ArgumentException>(() => CommandExchangeTextCodec.Encode(exchange));
     }
+
+    [Fact]
+    public void Encode_RejectsHeavilyEscapedEnvelopeWithinBoundedSerializationBuffer()
+    {
+        var addresses = Enumerable.Range(1, 16)
+            .Select(i => new CommandAddressDescriptor((ulong)i, $"a{i}", CommandAddressAccess.Read, CommandValueKind.LiteralText));
+        var space = new CommandAddressSpace(addresses);
+        var exchange = new CommandExchange(Guid.NewGuid(), space,
+            Enumerable.Range(1, 16).Select(i => new CommandAddressValue((ulong)i,
+                CommandValue.FromText(new string('\\0', CommandLimits.MaxLiteralCharacters)))));
+
+        Assert.Throws<ArgumentException>(() => CommandExchangeTextCodec.Encode(exchange));
+    }
 }
