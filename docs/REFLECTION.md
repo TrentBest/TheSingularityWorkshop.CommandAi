@@ -136,3 +136,15 @@ No further merge, NuGet publication, release, deployment, master alteration, or 
 - Current release decision: the CommandAi/1 implementation and package pipeline are in a strong alpha-candidate state, but the repository is **not yet ready for a stable or externally relied-upon release** until the target-framework policy, downstream consumer migration/runtime proof, PR/branch reconciliation, and master release-lineage plan are closed. The alpha package may remain an internal validation artifact; no NuGet publication is authorized by this evidence.
 
 No downstream source was changed. No PR was merged or closed, no branch was deleted, no master ref was changed, and no package was published or released.
+
+
+---
+
+## Exchange encoder resource-boundary verification (2026-12-06)
+
+- Current `development` source: `ab5048d9828a258224dfdc24c7990a46b7baf90b`.
+- A follow-up audit found that the exchange/response encoder checked the 262,144 UTF-16-character envelope limit only after writing the complete JSON document into an unbounded `MemoryStream`. Individually valid values could therefore create a much larger transient buffer before rejection.
+- `CommandExchangeTextCodec` now serializes through a bounded stream. Its conservative UTF-8 byte ceiling accounts for worst-case JSON escaping; the existing exact UTF-16 character-count check remains authoritative. A regression test covers heavily escaped control-character input.
+- Exact-head [CommandAi CI run #574](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47702620902) passed the .NET 10 build/tests, both quickstarts, package creation and packed-package consumer audits, optional MicroBundle adapter package/consumer checks, and Pages artifact validation/upload. NuGet publication and Pages deployment were skipped.
+- The current Pages artifact is validated, not published. The exhibit's visible evidence hatch continues to identify the last fully validated visual baseline separately from this newer source revision.
+- No protocol shape/version change, package publication, merge, release, master alteration, deployment, branch deletion, or secret change occurred.
