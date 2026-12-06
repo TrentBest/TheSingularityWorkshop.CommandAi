@@ -28,7 +28,7 @@ That separation makes the same platform useful for a single experimental bot, a 
 | SingularityBot / FSM_Bot | Own match strategy, goal resolution, economy, army behavior, unit-level decisions, and adaptation | Bypassing the validated action pipeline |
 | CommandAi | Represent bounded, ordered, typed high-level orders or goal proposals | Owning StarCraft semantics, tactical FSM execution, or SC2 actions |
 | Current SingularityBot action pipeline | Collect and arbitrate FSM intents, validate against current observations/game data, translate and submit SC2 actions | Accepting unvalidated or stale intent |
-| FSM_Foundry (planned integration) | Become the shared composed-workload executor when integrated | Being described as already wired into the current bot |
+| FSM_Execution (planned integration) | Become the shared composed-workload executor when integrated | Being described as already wired into the current bot |
 | GrammarAi (where adopted) | Define and validate grammar-governed structures | Granting permission to act in the live game |
 | Match supervisor / observer host | Provision and supervise independent player instances, enforce match rules, collect evidence and results | Sharing one player's authority with another |
 | CiAi | Build, test, and evaluate integration evidence | Treating a successful build as proof of safe live execution |
@@ -369,7 +369,7 @@ This guide does not claim that:
 - the multiplayer supervisor, ladder, team coordination, or external developer onboarding is complete;
 - proposal order guarantees atomic execution or all-or-nothing game effects.
 
-The current CommandAi/1 model provides a generic representation boundary. A SingularityBot goal/order vocabulary and resolver, any shared host integration, multi-player supervisor, and cross-player isolation tests must be implemented and verified in their owning repositories. SingularityBot's existing tactical intent validation and SC2 action pipeline remain the live execution authority. FSM_Foundry is an intended shared executor but is not yet referenced by the current SingularityBot project; documentation must not imply otherwise.
+The current CommandAi/1 model provides a generic representation boundary. A SingularityBot goal/order vocabulary and resolver, any shared host integration, multi-player supervisor, and cross-player isolation tests must be implemented and verified in their owning repositories. SingularityBot's existing tactical intent validation and SC2 action pipeline remain the live execution authority. FSM_Execution (formerly FSM_Foundry) is an intended shared executor but is not yet referenced by the current SingularityBot project; documentation must not imply otherwise.
 
 ## 12. The architectural payoff
 
