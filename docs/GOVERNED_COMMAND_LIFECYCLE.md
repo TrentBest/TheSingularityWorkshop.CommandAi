@@ -3,7 +3,7 @@
 
 # Governed command lifecycle — domain boundary investigation
 
-**Status:** architecture investigation completed; no governance runtime or package is introduced by this document. The atomic proposal and exchange contracts remain unchanged. The lifecycle described here is a cross-domain model with current ownership assigned to the trusted host (Foundry), interoperable event representation assigned to ProtocolAi, and optional identity/disclosure context supplied by Profiles.
+**Status:** architecture investigation completed; no governance runtime or package is introduced by this document. The atomic proposal and exchange contracts remain unchanged. The lifecycle described here is a cross-domain model with current ownership assigned to the trusted host (FSM_Execution), interoperable event representation assigned to ProtocolAi, and optional identity/disclosure context supplied by Profiles.
 
 ## 1. The central distinction
 
@@ -45,7 +45,7 @@ A decision may be recorded as immutable history while the current effective stat
 
 ## 3. Lifecycle and state transitions
 
-The diagram describes the conceptual lifecycle, not a new CommandAi state machine. Foundry owns authoritative state and transition enforcement.
+The diagram describes the conceptual lifecycle, not a new CommandAi state machine. FSM_Execution owns authoritative state and transition enforcement.
 
 ```mermaid
 flowchart TD
@@ -150,13 +150,13 @@ Trust boundaries are directional: issuer/model output is untrusted; evaluator ou
 | FSM_Execution / trusted host | Authoritative task/run state, host policy orchestration, authenticated approval boundary, scoped capability issue/enforcement, revalidation, dispatch, execution attempts, outcomes, recovery | Universal identity provider or mandatory Profiles dependency |
 | Application / observer layer | Human-facing command center, notifications, observer-specific response presentation | Authoritative permission decisions based only on presentation state |
 
-**Decision: host-only orchestration for now.** The evidence does not justify a new governance package. Foundry already owns the operational lifecycle and host-issued scoped capabilities. ProtocolAi already provides the event envelope and provenance boundary. Profiles already provides optional observer disclosure. A new package today would either duplicate Foundry's authoritative state, duplicate ProtocolAi's event/correlation semantics, or redefine Profiles' identity/disclosure model.
+**Decision: host-only orchestration for now.** The evidence does not justify a new governance package. FSM_Execution already owns the operational lifecycle and host-issued scoped capabilities. ProtocolAi already provides the event envelope and provenance boundary. Profiles already provides optional observer disclosure. A new package today would either duplicate FSM_Execution's authoritative state, duplicate ProtocolAi's event/correlation semantics, or redefine Profiles' identity/disclosure model.
 
-A neutral policy/authority/approval contract package becomes justified only when a second independent host demonstrates actual reuse of the same policy identity/version, evaluator result, authority/delegation, approval request/decision, and disclosure contracts. If extracted later, it must be provider-neutral, have no mandatory Profiles dependency, and must not own execution state, credentials, persistence, or dispatch. It must not create a circular dependency with CommandAi, ProtocolAi, Profiles, or Foundry.
+A neutral policy/authority/approval contract package becomes justified only when a second independent host demonstrates actual reuse of the same policy identity/version, evaluator result, authority/delegation, approval request/decision, and disclosure contracts. If extracted later, it must be provider-neutral, have no mandatory Profiles dependency, and must not own execution state, credentials, persistence, or dispatch. It must not create a circular dependency with CommandAi, ProtocolAi, Profiles, or FSM_Execution.
 
 ## 8. Current implementation evidence and limits
 
-The current Foundry `development` documentation describes:
+The current FSM_Execution `development` documentation describes:
 
 - versioned task requests and validated lifecycle transitions;
 - fenced leases and append-only, fsync-backed local task, incident, and repair-attempt journals;
@@ -165,7 +165,7 @@ The current Foundry `development` documentation describes:
 - a signed, single-use host-issued receipt required at the guarded CODE RED recovery transition;
 - exact CI-attempt-bound repair decisions and a host notification interface.
 
-The signed recovery receipt is a narrow proof from the host to Foundry that the authenticated host-side approval step occurred for one exact recovery transition. The host authenticates the person, applies approval policy, and issues it. It is not a general-purpose bearer capability, does not move approval authority into CommandAi, and does not justify a second approval-receipt system.
+The signed recovery receipt is a narrow proof from the host to FSM_Execution that the authenticated host-side approval step occurred for one exact recovery transition. The host authenticates the person, applies approval policy, and issues it. It is not a general-purpose bearer capability, does not move approval authority into CommandAi, and does not justify a second approval-receipt system.
 
 The documented persistence remains local/single-process. Separate task and repair-attempt journals are not one atomic transaction; the documentation notes that a crash between appends can leave an orphan attempt record requiring reconciliation. Cross-process lease arbitration, a distributed journal, and the fully composed CiAi ingress → exact artifact verification → HeadlessAi turn → repair loop → draft-PR handoff are not established merely by the local contracts.
 
@@ -188,18 +188,18 @@ The following are the minimum host-boundary tests before the governed lifecycle 
 
 | Invariant | Adversarial test | Owning layer |
 |---|---|---|
-| Issuer cannot self-approve by default | Issuer submits a matching approval decision without a delegated authority grant; request remains pending/rejected | Foundry host authorization |
-| Evaluator is not authority by default | Evaluator returns Permit/Approved or a model asserts approval; no approval decision or capability is created | Foundry policy adapter |
-| Deferred is not authorized | Pending request is presented to dispatch; dispatch is denied and no capability is issued | Foundry lifecycle/capability boundary |
-| Approval cannot be replayed | Reuse same decision/request receipt concurrently and after consumption; exactly one valid consumption at most | Foundry host/core |
-| Approval cannot be broadened | Change invocation digest, target, arguments, action, executor, or policy version; grant validation fails | Foundry capability boundary |
-| Expired/revoked grant cannot execute | Expire or revoke between evaluation and dispatch; operation adapter rejects it | Foundry enforcement |
-| Stale state is revalidated | Change live precondition or policy version after approval; dispatch is blocked pending reevaluation | Application/Foundry adapter |
+| Issuer cannot self-approve by default | Issuer submits a matching approval decision without a delegated authority grant; request remains pending/rejected | FSM_Execution host authorization |
+| Evaluator is not authority by default | Evaluator returns Permit/Approved or a model asserts approval; no approval decision or capability is created | FSM_Execution policy adapter |
+| Deferred is not authorized | Pending request is presented to dispatch; dispatch is denied and no capability is issued | FSM_Execution lifecycle/capability boundary |
+| Approval cannot be replayed | Reuse same decision/request receipt concurrently and after consumption; exactly one valid consumption at most | FSM_Execution host/core |
+| Approval cannot be broadened | Change invocation digest, target, arguments, action, executor, or policy version; grant validation fails | FSM_Execution capability boundary |
+| Expired/revoked grant cannot execute | Expire or revoke between evaluation and dispatch; operation adapter rejects it | FSM_Execution enforcement |
+| Stale state is revalidated | Change live precondition or policy version after approval; dispatch is blocked pending reevaluation | Application/FSM_Execution adapter |
 | Disclosure is observer-specific | Issuer, evaluator, approver, executor, and auditor each receive only allowlisted fields; hidden request existence stays hidden | Host disclosure adapter; optional Profiles |
 | Profiles cannot confer authority | Untrusted ProfileId/group/external identity binding or unverified claim cannot authenticate or approve | Profiles host adapter |
 | Event identity is not authentication | Spoof producer field; reject at authenticated ingress despite valid envelope | ProtocolAi consumer host |
-| Duplicate event is safe | Same message ID/digest is idempotent; same ID/different digest quarantined | Foundry durable inbox/outbox |
-| Persistence recovers consistently | Inject crash between journal writes and reconcile without treating orphan records as committed authorization | Foundry persistence |
+| Duplicate event is safe | Same message ID/digest is idempotent; same ID/different digest quarantined | FSM_Execution durable inbox/outbox |
+| Persistence recovers consistently | Inject crash between journal writes and reconcile without treating orphan records as committed authorization | FSM_Execution persistence |
 
 ### Integration gap matrix
 
