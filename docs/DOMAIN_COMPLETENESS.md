@@ -43,7 +43,7 @@ The application retains ownership of actual memory, persistence, calculations, o
 | Older-reader compatibility | Older compact-only /1 readers reject AtomicCommand entries | Consumer upgrade required before enriched forms are emitted/accepted; not universal forward compatibility |
 | Canonical bytes, signatures, hashes | No canonical signing/digest contract | Not implemented |
 | Secret classification and redaction | No secret metadata or redaction API | Host/security layer; opaque does not mean secret-safe |
-| Authorization and execution | No policy, credential, dispatch, or execution API | FSM_Foundry / host |
+| Authorization and execution | No policy, credential, dispatch, or execution API | FSM_Execution / consuming host |
 
 These are representation guarantees. They do not establish that an ID exists in a host vocabulary, that a precondition is true, that an idempotency key has been enforced, or that execution is safe or authorized.
 
@@ -72,7 +72,7 @@ These are representation guarantees. They do not establish that an ID exists in 
 - **CiAi / consuming application:** domain-specific command/action definitions and mappings to grammar definitions and protocol categories.
 - **HeadlessAi:** configured model endpoint communication.
 - **AppAi (future):** composition of application programs, chaining, branching, and execution-plan representation.
-- **FSM_Foundry / host:** resolve identities against trusted capabilities and live state; policy, authorization, approval, replay/delivery, scheduling, dispatch, execution, lifecycle, and persistence.
+- **FSM_Execution / consuming host:** resolve identities against trusted capabilities and live state; policy, authorization, approval, replay/delivery, scheduling, dispatch, execution, lifecycle, and persistence. FSM_Execution is the current name for the former FSM_Foundry role.
 
 ## 5. Deliberate exclusions
 
