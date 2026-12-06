@@ -10,7 +10,7 @@ namespace TheSingularityWorkshop.CommandAi;
 /// </summary>
 public static class CommandExchangeTextCodec
 {
-    public const int MaxEnvelopeCharacters = 262144;
+    public const int MaxEnvelopeCharacters = CommandLimits.MaxEnvelopeCharacters;
     private const string Protocol = "CommandAi/1";
 
     public static string Encode(CommandExchange exchange)
