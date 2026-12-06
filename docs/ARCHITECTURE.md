@@ -52,7 +52,7 @@ A writable address may identify a grammar-governed body through its GrammarAi de
 - HeadlessAi owns configured LLM endpoint communication.
 - CiAi and consuming applications own their domain-specific definitions and mappings.
 - AppAi may later compose multi-step application programs and response plans.
-- FSM_Foundry / host owns live-state checks, policy, authorization, lifecycle, dispatch, and execution.
+- FSM_Execution / consuming host owns live-state checks, policy, authorization, lifecycle, dispatch, and execution. (FSM_Execution is the current name for the former FSM_Foundry role.)
 
 Exchange GUIDs correlate one local request and response; they are not a replacement for ProtocolAi's broader event/provenance model. CommandAi does not define workflows, branching, retries, cancellation, idempotent execution, or batch guarantees.
 
