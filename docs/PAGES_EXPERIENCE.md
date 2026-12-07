@@ -39,8 +39,8 @@ A navigation link is not an integration claim. The local browser response fixtur
 
 ## Evidence and publication
 
-- The last fully validated visual baseline before the five-beat arrival was de6c2a8d0c22d4172a5ec6666122be778bc439e9, validated by [CommandAi CI #578](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47703180804). Build/tests, quickstarts, package and clean-consumer audits, and Pages artifact validation/upload passed. NuGet publication and Pages deployment were skipped.
-- The current candidate source/documentation/workflow checkpoint is 69df0c868442f52ef23c3a8d464296e2bc6fa7f1. Its exact-head workflow must pass before this implementation is described as validated.
+- The current five-beat arrival candidate at bea9b29c8161a47640d09f01097d052f3f6c12a3 passed exact-head [CommandAi CI #586](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47736860513). Build/tests, both quickstarts, core package and clean-consumer audits, optional MicroBundle adapter package/consumer checks, and the five-beat Pages contract passed. The 10,204-byte Pages artifact uploaded. NuGet publication and Pages deployment were skipped.
+- The validated candidate source/documentation/workflow checkpoint is bea9b29c8161a47640d09f01097d052f3f6c12a3. Exact-head CI #586 passed; the artifact is validated but not deployed.
 - The public Pages route may continue to show the last deployed artifact. A successful CI artifact is not a public deployment. Deployment requires an explicit manual workflow dispatch on development with deploy_pages=true; leave publish=false.
 - The StoryBuilder roster and destination register remain StoryBuilder-owned. CommandAi is not yet registered there; CommandAi has requested canonical placement through [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). No local repository may invent or duplicate that canonical record.
 
