@@ -4,9 +4,9 @@
 # ✳️ 00 TheSingularityWorkshop.CommandAi
 
 [![Build](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
-[![Pages deployment](https://img.shields.io/badge/Pages-after%20full%20CI-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
+[![Pages deployment](https://img.shields.io/badge/Pages-manual%20gate-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
 
-**[Enter the CommandAi Exchange Console](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/)** · Published only after the complete CommandAi CI workflow succeeds.
+**[Enter the CommandAi Exchange Console](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/)** · The public route may show the last deployed artifact; each new revision requires a separate owner-authorized manual Pages dispatch.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/LICENSE.txt)
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CommandAi/development/docs/images/command-ai-boundary.svg" alt="CommandAi represents untrusted proposals and correlated application address-space exchanges; the host retains authority and execution." width="100%"></p>
@@ -39,6 +39,8 @@ dotnet run --project examples/CommandAi.QuickStart/CommandAi.QuickStart.csproj
 The quickstart demonstrates the compact proposal API. Enriched atomic proposals and address-space exchanges remain separate API surfaces, each with its own model and codec. The [SingularityBot LLM proposal quickstart](examples/CommandAi.SingularityBot.QuickStart/README.md) demonstrates how a model emits a bounded bot proposal without acquiring execution authority.
 
 ## 05 Documentation and theory
+
+- [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md)
 
 - [Documentation index](DOCUMENTATION_INDEX.md)
 - [Problem domain](docs/PROBLEM_DOMAIN.md)
