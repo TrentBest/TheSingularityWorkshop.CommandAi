@@ -3,13 +3,14 @@
 
 # CommandAi status and release-readiness evidence
 
-## Current implementation and Pages evidence — 2026-12-06
+## Current implementation and Pages evidence — 2026-12-07
 
-- Exact source commit [770f6b231603935bbdda0e47e15ed88970bcc343](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/770f6b231603935bbdda0e47e15ed88970bcc343) passed [CommandAi CI run 47557417355](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47557417355). Build, tests/coverage, both quickstarts, package creation, packed-package consumer audits, and Pages artifact packaging succeeded. The NuGet publication and Pages deployment jobs were skipped.
-- The Pages artifact validates the visible Jazz Hands signature and StoryBuilder return link. A successful artifact build is not a public deployment; publication remains behind the explicit `workflow_dispatch` `deploy_pages=true` owner gate.
-- The Exchange Console is a local teaching fixture for the CommandAi/1 exchange/response shape. It is not live model output, an invocation of the .NET codec in the browser, or proof of host authorization/dispatch/runtime integration.
-- The current source and documentation continue to describe CommandAi as a bounded representation layer. CommandAi does not grant authority or execute proposals. The consuming host / FSM_Execution owns live-state checks, policy, authorization, approval, dispatch, and execution.
-- The package remains `0.1.0-alpha.2`; no protocol version increment, package publication, merge, master update, or release is implied by this evidence.
+- Exact source commit [bea9b29c8161a47640d09f01097d052f3f6c12a3](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/bea9b29c8161a47640d09f01097d052f3f6c12a3) passed [CommandAi CI #586](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47736860513). Build/tests, both quickstarts, core package and clean-consumer audits, optional MicroBundle adapter package/consumer checks, and the new five-beat Pages contract passed.
+- The Pages job uploaded a 10,204-byte artifact. Its validation checks the visible Jazz Hands signature and StoryBuilder return link, ordered Arrival → Purpose → Composition → Proof → Handoff beats, skip/replay controls, session gating, accessible live captions, and reduced-motion behavior.
+- NuGet publication and Pages deployment were skipped. A validated artifact is not a public deployment; publication remains behind the explicit manual workflow-dispatch `deploy_pages=true` owner gate.
+- The arrival is silent and user-paced. With reduced motion enabled it does not auto-advance. The browser exchange builder remains a teaching fixture—not live model output, .NET codec execution, or proof of host authorization/dispatch/runtime integration.
+- StoryBuilder still owns the canonical destination roster/register. CommandAi's destination request is recorded in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21); no StoryBuilder canon/register was edited.
+- The consuming host / FSM_Execution owns live-state checks, policy, authorization, approval, dispatch, and execution. Package version remains `0.1.0-alpha.2`; CommandAi/1 remains the protocol identity. No package publication, merge, master update, or release is implied.
 
 
 ## Owner-selected CommandAi/1 alignment — 2026-11-15
