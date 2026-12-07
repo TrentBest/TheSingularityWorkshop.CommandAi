@@ -18,6 +18,7 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Extend the generic builder | [Builder integration](docs/BUILDER_INTEGRATION.md) |
 | Review historical compatibility notes | [Legacy reference](docs/LEGACY_COMPATIBILITY.md) |
 | Review current maturity and evidence | [Status](docs/REFLECTION.md) |
+| Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
 | Inspect source-backed types and diagrams | [Type guides](docs/types/) · [UML](docs/UML/) |
 | Read agent instructions | [AGENTS.md](AGENTS.md) |
 | Shared documentation rules | [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md) |
