@@ -117,16 +117,55 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
  .trust-strip{grid-template-columns:1fr}.boundary{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.arrival[hidden]{display:none}
+.arrival{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:clamp(14px,4vw,48px);background:radial-gradient(ellipse at 50% 30%,rgba(38,102,112,.42),transparent 55%),rgba(3,9,14,.97);backdrop-filter:blur(14px)}
+.arrival-panel{width:min(900px,100%);border:1px solid #52717a;border-radius:22px;padding:clamp(22px,5vw,56px);background:linear-gradient(145deg,#132d39,#091720 72%);box-shadow:0 30px 100px #000b;position:relative;overflow:hidden}
+.arrival-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(115,179,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(115,179,184,.07) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(120deg,#000,transparent 78%)}
+.arrival-content,.arrival-controls{position:relative;z-index:1}
+.arrival-kicker{font:700 .7rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.arrival-count{float:right;color:var(--muted);font:.72rem var(--mono)}
+.arrival-title{font-size:clamp(2.8rem,8vw,6.8rem);line-height:.88;letter-spacing:-.08em;margin:1.2rem 0 1rem;max-width:760px}
+.arrival-title span{color:var(--cyan)}
+.arrival-copy{font-size:clamp(1rem,2vw,1.35rem);line-height:1.55;color:#c2d4d5;max-width:690px;min-height:5.5em}
+.arrival-proof{font:.72rem var(--mono);color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-top:1.5rem}
+.arrival-progress{height:3px;background:#294654;margin:2rem 0 1.2rem;overflow:hidden}
+.arrival-progress span{display:block;height:100%;width:20%;background:var(--amber);transition:width .25s ease}
+.arrival-controls{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.arrival-controls button,.arrival-controls a{border:1px solid #52717a;border-radius:8px;padding:10px 14px;background:#102a35;color:var(--ink);font-weight:750;font-size:.78rem;text-decoration:none;cursor:pointer}
+.arrival-controls #arrival-explore{background:var(--cyan);color:#092026;border-color:var(--cyan)}
+.arrival-controls a{margin-left:auto;color:var(--amber)}
+.arrival-controls button:focus-visible,.arrival-controls a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.arrival-replay{border:1px solid #9a7841!important;background:rgba(38,30,17,.72)!important;color:#f2c879!important;border-radius:999px;padding:5px 9px!important;font:700 .64rem var(--mono)!important;letter-spacing:.1em;cursor:pointer}
+@media(max-width:620px){.arrival-panel{padding:24px 20px}.arrival-title{font-size:clamp(2.5rem,14vw,4.4rem)}.arrival-copy{min-height:7em}.arrival-controls a{margin-left:0}}
 </style>
 </head>
 <body>
 <div class="shell">
+<div class="arrival" id="arrival" role="dialog" aria-modal="true" aria-labelledby="arrival-title" hidden>
+ <div class="arrival-panel">
+  <div class="arrival-content">
+   <span class="arrival-kicker">The Singularity Workshop · First contact</span><span class="arrival-count" id="arrival-count">01 / 05</span>
+   <h1 class="arrival-title" id="arrival-title">Intent has a shape.<br><span>Authority stays elsewhere.</span></h1>
+   <p class="arrival-copy" id="arrival-copy" aria-live="polite">Welcome to the Exchange Console: a place to inspect how an application shapes proposed intent without surrendering control.</p>
+   <div class="arrival-proof" id="arrival-proof">Arrival · Enter the instrument</div>
+  </div>
+  <div class="arrival-progress" aria-hidden="true"><span id="arrival-progress"></span></div>
+  <div class="arrival-controls">
+   <button type="button" id="arrival-next">Continue</button>
+   <button type="button" id="arrival-explore">Explore now</button>
+   <a href="https://trentbest.github.io/StoryBuilder/">Workshop archive ↗</a>
+  </div>
+ </div>
+</div>
+
 <header>
  <a class="brand" href="https://trentbest.github.io/WebPage/"><span class="sig" aria-hidden="true">✳</span><span>The Singularity Workshop<small>Exchange Console / CommandAi</small></span></a>
  <nav class="topnav" aria-label="Workshop navigation">
   <a href="https://trentbest.github.io/StoryBuilder/archive.html">Archive</a>
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">Source</a>
   <a href="https://trentbest.github.io/StoryBuilder/">Workshop map</a>
+  <button class="arrival-replay" type="button" id="replay-arrival">REPLAY ARRIVAL</button>
   <a class="jazz-hands" href="https://trentbest.github.io/StoryBuilder/archive.html" aria-label="JAZZ HANDS — return to StoryBuilder"><span class="hands" aria-hidden="true">👐</span><span>JAZZ HANDS</span></a>
  </nav>
 </header>
