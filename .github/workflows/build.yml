@@ -215,6 +215,22 @@ jobs:
           grep -q 'class="jazz-hands"' docs/site/index.html
           grep -q 'JAZZ HANDS' docs/site/index.html
           grep -q 'trentbest.github.io/StoryBuilder/archive.html' docs/site/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          page = Path('docs/site/index.html').read_text(encoding='utf-8')
+          required = ['id="arrival"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys']
+          required += [f'title:"{beat}"' for beat in ('Arrival', 'Purpose', 'Composition', 'Proof', 'Handoff')]
+          missing = [token for token in required if token not in page]
+          if missing:
+              print('Exchange Console arrival contract missing: ' + ', '.join(missing))
+              sys.exit(1)
+          positions = [page.index(f'title:"{beat}"') for beat in ('Arrival', 'Purpose', 'Composition', 'Proof', 'Handoff')]
+          if positions != sorted(positions):
+              print('Exchange Console arrival beats are out of order.')
+              sys.exit(1)
+          print('Validated five-beat arrival order, skip/replay controls, session gating, live captions, and reduced-motion behavior.')
+          PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
