@@ -177,7 +177,7 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
  <div class="identity">
   <div>
    <div class="eyebrow">A well-formed response is still only intent</div>
-   <h1>Intent has a shape.<br><span>Authority stays elsewhere.</span></h1>
+   <h1 tabindex="-1">Intent has a shape.<br><span>Authority stays elsewhere.</span></h1>
    <p class="lead">CommandAi gives applications a bounded, provider-neutral contract for describing context and representing proposed actions—without handing the model the keys.</p>
   </div>
   <div class="protocol-mark">PROTOCOL IDENTITY<strong>CommandAi/1</strong></div>
@@ -328,6 +328,58 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
 </div>
 <script>
 (()=>{
+ const arrival=document.getElementById("arrival");
+ const arrivalCopy=document.getElementById("arrival-copy");
+ const arrivalProof=document.getElementById("arrival-proof");
+ const arrivalCount=document.getElementById("arrival-count");
+ const arrivalProgress=document.getElementById("arrival-progress");
+ const arrivalNext=document.getElementById("arrival-next");
+ const arrivalExplore=document.getElementById("arrival-explore");
+ const arrivalBeats=[
+  {title:"Arrival",copy:"Welcome to the Exchange Console: a place to inspect how an application shapes proposed intent without surrendering control.",proof:"Enter the instrument"},
+  {title:"Purpose",copy:"A well-formed response is still only intent. CommandAi makes proposed actions and application context inspectable; it does not grant permission or perform work.",proof:"Representation is not authority"},
+  {title:"Composition",copy:"Follow two complementary instruments: atomic proposals describe bounded action intent; address-space exchanges describe typed context and correlated response values. ProtocolAi, GrammarAi, HeadlessAi, and the consuming host retain their own boundaries.",proof:"CommandAi/1 · provider-neutral"},
+  {title:"Proof",copy:"Inspect the source, regression tests, package-consumer audits, and exact-revision CI. The browser fixture is a teaching model—not live provider output, .NET codec execution, or host dispatch.",proof:"Exact-head evidence · no execution claim"},
+  {title:"Handoff",copy:"The host resumes control: it resolves trusted identities, checks live state, applies policy and authorization, and owns approval and execution. Continue into the Exchange Console, or return to the Workshop Archive.",proof:"The host keeps the keys"}
+ ];
+ let arrivalIndex=0,arrivalTimer=null;
+ const arrivalReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function stopArrivalTimer(){if(arrivalTimer!==null){clearTimeout(arrivalTimer);arrivalTimer=null;}}
+ function paintArrival(){
+  const beat=arrivalBeats[arrivalIndex];
+  arrivalCopy.textContent=beat.copy;arrivalProof.textContent=beat.title+" · "+beat.proof;
+  arrivalCount.textContent=String(arrivalIndex+1).padStart(2,"0")+" / 05";
+  arrivalProgress.style.width=((arrivalIndex+1)*20)+"%";
+  arrivalNext.textContent=arrivalIndex===arrivalBeats.length-1?"Enter the Console":"Continue";
+ }
+ function closeArrival(){
+  stopArrivalTimer();arrival.hidden=true;
+  try{sessionStorage.setItem("commandai-arrival-seen","1");}catch{}
+  document.querySelector("h1")?.focus();
+ }
+ function advanceArrival(){
+  stopArrivalTimer();
+  if(arrivalIndex===arrivalBeats.length-1){closeArrival();return;}
+  arrivalIndex++;paintArrival();scheduleArrival();
+ }
+ function scheduleArrival(){
+  stopArrivalTimer();
+  if(!arrivalReduced&&!arrival.hidden)arrivalTimer=setTimeout(advanceArrival,5000);
+ }
+ function startArrival(){
+  stopArrivalTimer();arrivalIndex=0;paintArrival();arrival.hidden=false;
+  arrivalNext.focus();scheduleArrival();
+ }
+ arrivalNext.addEventListener("click",advanceArrival);
+ arrivalExplore.addEventListener("click",closeArrival);
+ document.getElementById("replay-arrival").addEventListener("click",startArrival);
+ arrival.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){event.preventDefault();closeArrival();}
+  if(event.key==="ArrowRight"){event.preventDefault();advanceArrival();}
+ });
+ let arrivalSeen=false;try{arrivalSeen=sessionStorage.getItem("commandai-arrival-seen")==="1";}catch{}
+ if(!arrivalSeen)startArrival();
+
  const tabs=[...document.querySelectorAll("[data-station]")];
  const copies=[...document.querySelectorAll("[data-copy]")];
  const nodes=[...document.querySelectorAll("[data-node]")];
