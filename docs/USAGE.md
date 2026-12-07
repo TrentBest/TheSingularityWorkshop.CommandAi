@@ -35,6 +35,32 @@ Command=100 200=42 201="diagnostic stream"
 
 Each command line starts with a positive action ID, followed by zero or more ordered parameter/value pairs. Values are positive integer identifiers or JSON-quoted literal strings.
 
+## Address-space exchange and correlated response
+
+An exchange declares the exact context slots the application is willing to supply and the typed output slots it accepts. Address IDs are contract identifiers, not pointers or memory permissions.
+
+~~~csharp
+var addressSpace = new CommandAddressSpace([
+    new CommandAddressDescriptor(1, "resource-context", CommandAddressAccess.Read, CommandValueKind.LiteralText, requiredInput: true),
+    new CommandAddressDescriptor(2, "diagnostic-code", CommandAddressAccess.Write, CommandValueKind.IntegerIdentifier, requiredOutput: true)
+]);
+var exchangeId = Guid.NewGuid();
+var exchange = new CommandExchange(exchangeId, addressSpace, [
+    new CommandAddressValue(1, CommandValue.FromText("resource"))
+]);
+var requestWire = CommandExchangeTextCodec.Encode(exchange);
+var decodedRequest = CommandExchangeTextCodec.DecodeExchange(requestWire);
+
+var response = new CommandResponse(exchangeId, addressSpace, [
+    new CommandAddressValue(2, CommandValue.FromIdentifier(7001))
+]);
+var responseWire = CommandExchangeTextCodec.Encode(response);
+var decodedResponse = CommandExchangeTextCodec.DecodeResponse(responseWire);
+decodedResponse.ValidateFor(decodedRequest);
+~~~
+
+The JSON codec preserves descriptor order and validates protocol/kind, typed values, required slots, duplicate/unknown properties, and bounded envelope size. `ValidateFor` additionally checks the exchange ID and exact ordered descriptor snapshot. This is local structural correlation—not provider transport, address dereferencing, authorization, or execution. See the [quickstart](../examples/CommandAi.QuickStart/Program.cs) for a runnable end-to-end representation example.
+
 ## Enriched atomic commands
 
 The original compact constructor and `Command=` wire entry remain available. When a consumer needs a generic atomic-command declaration, use the enriched builder overload:
