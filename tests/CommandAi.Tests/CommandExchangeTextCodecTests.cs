@@ -90,7 +90,9 @@ public sealed class CommandExchangeTextCodecTests
     }
 
     private static string Envelope(string kind, string valueName, string addresses, string values) =>
-        $"""{{"protocol":"CommandAi/1","kind":"{kind}","exchangeId":"6e54ec9e-7d38-4f40-b2a1-4b1770d15c02","addresses":[{addresses}],"{valueName}":[{values}]}}""";
+        "{\"protocol\":\"CommandAi/1\",\"kind\":\"" + kind +
+        "\",\"exchangeId\":\"6e54ec9e-7d38-4f40-b2a1-4b1770d15c02\",\"addresses\":[" +
+        addresses + "],\"" + valueName + "\":[" + values + "]}";
 
     [Fact]
     public void DecodeExchange_RejectsInvalidAddressValueSetsAtTheWireBoundary()
