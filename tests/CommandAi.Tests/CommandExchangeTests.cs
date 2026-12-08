@@ -127,6 +127,45 @@ public sealed class CommandExchangeTests
     }
 
     [Fact]
+    public void Response_RejectsReorderedDescriptorSnapshot()
+    {
+        var requestSpace = Space();
+        var reorderedSpace = new CommandAddressSpace(requestSpace.Addresses.Reverse());
+        var id = Guid.NewGuid();
+        var request = new CommandExchange(id, requestSpace, [
+            new CommandAddressValue(1, CommandValue.FromText("context"))
+        ]);
+        var response = new CommandResponse(id, reorderedSpace, [
+            new CommandAddressValue(2, CommandValue.FromIdentifier(10)),
+            new CommandAddressValue(3, CommandValue.FromText("result"))
+        ]);
+
+        Assert.Throws<ArgumentException>(() => response.ValidateFor(request));
+    }
+
+    [Fact]
+    public void Response_RejectsChangedDescriptorMetadata()
+    {
+        var requestSpace = Space();
+        var changedSpace = new CommandAddressSpace([
+            new CommandAddressDescriptor(1, "context", CommandAddressAccess.Read, CommandValueKind.LiteralText, requiredInput: true),
+            new CommandAddressDescriptor(2, "intent", CommandAddressAccess.Write, CommandValueKind.IntegerIdentifier, requiredOutput: true),
+            new CommandAddressDescriptor(3, "different-name", CommandAddressAccess.Write, CommandValueKind.LiteralText,
+                grammarDefinitionId: 42, grammarSchemaVersion: 3)
+        ]);
+        var id = Guid.NewGuid();
+        var request = new CommandExchange(id, requestSpace, [
+            new CommandAddressValue(1, CommandValue.FromText("context"))
+        ]);
+        var response = new CommandResponse(id, changedSpace, [
+            new CommandAddressValue(2, CommandValue.FromIdentifier(10)),
+            new CommandAddressValue(3, CommandValue.FromText("result"))
+        ]);
+
+        Assert.Throws<ArgumentException>(() => response.ValidateFor(request));
+    }
+
+    [Fact]
     public void ExchangeAndResponse_TakeImmutableSnapshots()
     {
         var space = Space();
