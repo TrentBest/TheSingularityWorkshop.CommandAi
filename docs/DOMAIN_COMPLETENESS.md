@@ -64,6 +64,8 @@ These are representation guarantees. They do not establish that an ID exists in 
 | Resource bounds | At most 1,024 descriptors and values; literals at most 16,384 UTF-16 characters; encoded exchange/response envelope at most 262,144 UTF-16 characters; transient UTF-8 serialization buffer bounded before final character-count validation |
 | Wire format | Deterministic compact JSON; strict protocol/kind, field, duplicate-property, type, and structural validation |
 
+The regression suite verifies that `CommandResponse.ValidateFor` rejects both a reordered descriptor snapshot and changed descriptor metadata, not merely a mismatched exchange ID. Equivalent independently constructed snapshots remain valid when every descriptor and its order match exactly.
+
 ## 4. Explicit ownership
 
 - **CommandAi:** immutable atomic proposal data, exchange descriptors and values, direction/type-shape checks, required-slot checks, local exchange correlation, bounded collections, and proposal/exchange codecs.
