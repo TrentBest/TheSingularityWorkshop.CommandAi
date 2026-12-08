@@ -39,10 +39,12 @@ A navigation link is not an integration claim. The local browser response fixtur
 
 ## Evidence and publication
 
-- The five-beat arrival and evidence/documentation checkpoint at 2b1f50686ec1f287ab40b1a03e9b8c443760f384 passed exact-head [CommandAi CI #587](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47737027978). Build/tests, both quickstarts, core package and clean-consumer audits, optional MicroBundle adapter package/consumer checks, and the five-beat Pages contract passed. The 10,205-byte Pages artifact uploaded. NuGet publication and Pages deployment were skipped.
-- The validated source/documentation checkpoint is 2b1f50686ec1f287ab40b1a03e9b8c443760f384. Exact-head CI #587 passed; the artifact is validated but not deployed.
-- The public Pages route may continue to show the last deployed artifact. A successful CI artifact is not a public deployment. Deployment requires an explicit manual workflow dispatch on development with deploy_pages=true; leave publish=false.
-- The StoryBuilder roster and destination register remain StoryBuilder-owned. CommandAi is not yet registered there; CommandAi has requested canonical placement through [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). No local repository may invent or duplicate that canonical record.
+- The current source/documentation checkpoint is [63a0acbf3aaca4b33dacaf3051ceacb43fede27a](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/63a0acbf3aaca4b33dacaf3051ceacb43fede27a). The primary C# quickstart exercises both compact proposals and the typed address-space exchange/response codecs, including encode/decode round trips and `ValidateFor` against the originating exchange ID and ordered descriptor snapshot.
+- Exact-head [CommandAi CI #595](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47941102317) passed on that revision: Markdown branding, restore/build/tests, both quickstarts, core package creation, packed-package consumer audit, optional MicroBundle adapter package and package-only consumer checks, and Pages artifact validation/upload.
+- CI uploaded the `github-pages` artifact (10,214 bytes), plus package and coverage artifacts. NuGet publication and Pages deployment were skipped. This is validated source and an uploadable artifact—not a public deployment.
+- The quickstart proves local representation and correlation only. It does not establish provider communication, address dereferencing, host-memory access, authorization, dispatch, or execution.
+- The public Pages route may continue to show the last deployed artifact. A new revision requires an explicit owner-authorized manual workflow dispatch on `development` with `deploy_pages=true`; leave `publish=false`.
+- StoryBuilder owns the shared visitor journey, destination identity, placement, and destination register. CommandAi's current evidence and placement request are recorded in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [CommandAi #15](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/15). The canonical CommandAi destination ID is still awaiting StoryBuilder's selection; no local repository should invent or duplicate that record.
 
 ## Verification contract
 
