@@ -5,14 +5,13 @@
 
 ## Current implementation and Pages evidence — 2026-12-08
 
-- The current executable-contract checkpoint [eb82739a86896e1d450593da5d8613c3a0a92d88](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/eb82739a86896e1d450593da5d8613c3a0a92d88) passed exact-head [CommandAi CI #596](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47951871021).
-- Exact-head validation passed Markdown branding, restore/build/tests, both quickstarts, core package creation, packed-package consumer audit, optional MicroBundle adapter package and package-only consumer checks, and Pages artifact validation/upload.
-- The primary C# quickstart demonstrates compact proposal encoding/decoding and a typed address-space exchange/response JSON round trip using the actual .NET library. It validates the decoded response against the originating exchange ID and exact ordered descriptor snapshot.
-- The exchange regression suite explicitly rejects both reordered response descriptor snapshots and changed descriptor metadata.
-- CI uploaded the 10,214-byte `github-pages` artifact, a 46,686-byte NuGet package artifact, and a 13,782-byte coverage artifact. The package is an artifact only: NuGet publication and Pages deployment were skipped.
-- The exchange example proves local representation and correlation only. It does not call a provider, access application memory, authorize, dispatch, or execute.
+- Current `development` source [41ba4078c851ed80a97724bf9f5c8c3dbd4b91bc](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/41ba4078c851ed80a97724bf9f5c8c3dbd4b91bc) passed exact-head [CommandAi CI #603](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47979765076).
+- Build, tests/coverage, both quickstarts, core package and packed-consumer audit, optional MicroBundle adapter package/consumer checks, and Pages artifact validation/upload all passed.
+- The exchange codec regression suite now exercises malformed JSON exchange and response payloads directly: missing required slots, duplicate and undeclared address IDs, invalid direction, mismatched value kind, and unknown value properties are rejected at the decode boundary. Existing response-correlation tests reject reordered descriptor snapshots and changed descriptor metadata.
+- Artifacts: `github-pages` 10,214 bytes; NuGet package 46,666 bytes; coverage 13,845 bytes. NuGet publication and Pages deployment were skipped.
+- The primary C# quickstart still proves compact proposal and typed exchange/response round trips using the actual .NET library. It does not call a provider, access application memory, authorize, dispatch, or execute.
 - The five-beat arrival remains silent, skippable, replayable, keyboard-progressable, session-scoped, captioned, focus-managed, and reduced-motion aware. The browser exchange builder remains a teaching fixture—not live model output, .NET codec execution, or proof of host authorization/dispatch/runtime integration.
-- StoryBuilder owns the canonical destination roster/register. CommandAi's latest exact-head handoff is recorded in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [CommandAi #15](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/15); the canonical CommandAi destination ID remains awaiting StoryBuilder selection.
+- StoryBuilder owns the canonical destination roster/register. CommandAi's latest handoff remains recorded in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [CommandAi #15](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/15); the canonical CommandAi destination ID remains awaiting StoryBuilder selection.
 - Package version remains `0.1.0-alpha.2`; CommandAi/1 remains the protocol identity. No package publication, merge, master update, branch deletion, or release is implied.
 
 ## Owner-selected CommandAi/1 alignment — 2026-11-15
