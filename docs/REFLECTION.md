@@ -5,10 +5,11 @@
 
 ## Current implementation and Pages evidence — 2026-12-08
 
-- Exact source/documentation checkpoint [63a0acbf3aaca4b33dacaf3051ceacb43fede27a](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/63a0acbf3aaca4b33dacaf3051ceacb43fede27a) passed [CommandAi CI #595](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47941102317).
+- The current executable-contract checkpoint [eb82739a86896e1d450593da5d8613c3a0a92d88](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/eb82739a86896e1d450593da5d8613c3a0a92d88) passed exact-head [CommandAi CI #596](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47951871021).
 - Exact-head validation passed Markdown branding, restore/build/tests, both quickstarts, core package creation, packed-package consumer audit, optional MicroBundle adapter package and package-only consumer checks, and Pages artifact validation/upload.
-- The primary C# quickstart now demonstrates compact proposal encoding/decoding and a typed address-space exchange/response JSON round trip using the actual .NET library. It validates the decoded response against the originating exchange ID and exact ordered descriptor snapshot.
-- CI uploaded the 10,214-byte `github-pages` artifact, a 46,636-byte NuGet package artifact, and a 13,782-byte coverage artifact. The package is an artifact only: NuGet publication and Pages deployment were skipped.
+- The primary C# quickstart demonstrates compact proposal encoding/decoding and a typed address-space exchange/response JSON round trip using the actual .NET library. It validates the decoded response against the originating exchange ID and exact ordered descriptor snapshot.
+- The exchange regression suite explicitly rejects both reordered response descriptor snapshots and changed descriptor metadata.
+- CI uploaded the 10,214-byte `github-pages` artifact, a 46,686-byte NuGet package artifact, and a 13,782-byte coverage artifact. The package is an artifact only: NuGet publication and Pages deployment were skipped.
 - The exchange example proves local representation and correlation only. It does not call a provider, access application memory, authorize, dispatch, or execute.
 - The five-beat arrival remains silent, skippable, replayable, keyboard-progressable, session-scoped, captioned, focus-managed, and reduced-motion aware. The browser exchange builder remains a teaching fixture—not live model output, .NET codec execution, or proof of host authorization/dispatch/runtime integration.
 - StoryBuilder owns the canonical destination roster/register. CommandAi's latest exact-head handoff is recorded in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [CommandAi #15](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/15); the canonical CommandAi destination ID remains awaiting StoryBuilder selection.
