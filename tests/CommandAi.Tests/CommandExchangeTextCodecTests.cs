@@ -88,4 +88,51 @@ public sealed class CommandExchangeTextCodecTests
 
         Assert.Throws<ArgumentException>(() => CommandExchangeTextCodec.Encode(exchange));
     }
+
+    private static string Envelope(string kind, string valueName, string addresses, string values) =>
+        $"""{{"protocol":"CommandAi/1","kind":"{kind}","exchangeId":"6e54ec9e-7d38-4f40-b2a1-4b1770d15c02","addresses":[{addresses}],"{valueName}":[{values}]}}""";
+
+    [Fact]
+    public void DecodeExchange_RejectsInvalidAddressValueSetsAtTheWireBoundary()
+    {
+        const string requiredRead = """{"addressId":1,"name":"context","access":"read","valueKind":"literalText","requiredInput":true,"requiredOutput":false}""";
+        const string optionalRead = """{"addressId":1,"name":"context","access":"read","valueKind":"literalText","requiredInput":false,"requiredOutput":false}""";
+        const string writeOnly = """{"addressId":1,"name":"result","access":"write","valueKind":"literalText","requiredInput":false,"requiredOutput":false}""";
+        const string validText = """{"addressId":1,"kind":"literalText","text":"value"}""";
+
+        var invalid = new[]
+        {
+            Envelope("exchange", "inputs", requiredRead, ""),
+            Envelope("exchange", "inputs", optionalRead, validText + "," + validText),
+            Envelope("exchange", "inputs", optionalRead, """{"addressId":99,"kind":"literalText","text":"unknown"}"""),
+            Envelope("exchange", "inputs", writeOnly, validText),
+            Envelope("exchange", "inputs", optionalRead, """{"addressId":1,"kind":"integerIdentifier","identifier":7}"""),
+            Envelope("exchange", "inputs", optionalRead, """{"addressId":1,"kind":"literalText","text":"value","extra":true}""")
+        };
+
+        foreach (var json in invalid)
+            Assert.Throws<FormatException>(() => CommandExchangeTextCodec.DecodeExchange(json));
+    }
+
+    [Fact]
+    public void DecodeResponse_RejectsInvalidAddressValueSetsAtTheWireBoundary()
+    {
+        const string requiredWrite = """{"addressId":1,"name":"result","access":"write","valueKind":"integerIdentifier","requiredInput":false,"requiredOutput":true}""";
+        const string optionalWrite = """{"addressId":1,"name":"result","access":"write","valueKind":"integerIdentifier","requiredInput":false,"requiredOutput":false}""";
+        const string readOnly = """{"addressId":1,"name":"context","access":"read","valueKind":"integerIdentifier","requiredInput":false,"requiredOutput":false}""";
+        const string validIdentifier = """{"addressId":1,"kind":"integerIdentifier","identifier":7}""";
+
+        var invalid = new[]
+        {
+            Envelope("response", "outputs", requiredWrite, ""),
+            Envelope("response", "outputs", optionalWrite, validIdentifier + "," + validIdentifier),
+            Envelope("response", "outputs", optionalWrite, """{"addressId":99,"kind":"integerIdentifier","identifier":7}"""),
+            Envelope("response", "outputs", readOnly, validIdentifier),
+            Envelope("response", "outputs", optionalWrite, """{"addressId":1,"kind":"literalText","text":"wrong-kind"}""")
+        };
+
+        foreach (var json in invalid)
+            Assert.Throws<FormatException>(() => CommandExchangeTextCodec.DecodeResponse(json));
+    }
+
 }
