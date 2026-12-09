@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 ## Current implementation, Pages, and readiness evidence — 2026-12-09
 
 - Current implementation candidate: [`402f080ae8629845002eacc1be70313b8954524f`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/402f080ae8629845002eacc1be70313b8954524f) on `development`. Exact-head [CommandAi CI #48235335469](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48235335469) passed.
