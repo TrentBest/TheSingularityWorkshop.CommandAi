@@ -204,9 +204,12 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
    <div class="kicker">Station 02 · Intent becomes inspectable data</div>
    <h2>Represent without interpreting.</h2>
    <p class="thesis">A proposal is an ordered description of intended work—not a transaction, permission, or promise of success.</p>
-   <p>Compact and enriched atomic instructions coexist within <code>CommandAi/1</code>. Enriched commands can carry identity, target, scope, preconditions, idempotency identity, and an expected-outcome contract. These fields remain data; the host decides what they mean.</p>
+   <p>Compact and enriched atomic instructions coexist within <code>CommandAi/1</code>. Enriched commands carry command identity, target, scope, typed arguments, preconditions, idempotency identity, and an expected-outcome contract. These fields remain data; the host decides what they mean.</p>
+   <p>An optional GrammarAi body travels as a bounded, versioned opaque byte payload. CommandAi preserves it without parsing grammar nodes or deciding whether the body is valid. GrammarAi owns structural validation; the host still owns live-state checks and authority.</p>
    <div class="code-link">
-    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandProposal.cs">Proposal model</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandInstruction.cs">Atomic command model</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandGrammarBody.cs">Opaque body transport</a>
+    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/tests/CommandAi.Tests/CommandGrammarBodyTests.cs">Body boundary tests</a>
     <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/THEORY.md">Proposal theory</a>
    </div>
   </section>
