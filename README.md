@@ -70,7 +70,7 @@ CommandAi has no runtime dependency on sibling packages. It does not dereference
 
 ## Verification and release status
 
-The repository workflow restores, builds, tests, runs the quickstart, packs, and audits the package artifact. Package version remains `0.1.0-alpha.2`. NuGet publication remains disabled and requires explicit owner authorization.
+The repository workflow restores, builds, tests, runs both quickstarts, packs and audits the core and optional MicroBundle package artifacts, validates the Pages artifact, and runs a pinned Playwright/Chromium browser-acceptance suite on `development`. The browser suite covers arrival focus behavior, reduced motion, station/fixture interaction, JavaScript-disabled fallback, and a narrow mobile viewport. Pages deployment requires both artifact and browser acceptance and remains a separate manual owner gate. Package version remains `0.1.0-alpha.2`; NuGet publication remains disabled and requires explicit owner authorization.
 
 ---
 
