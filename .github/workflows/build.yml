@@ -54,6 +54,45 @@ jobs:
               sys.exit(1)
           print(f'Validated animated moniker and canonical footer in all {len(pages)} Markdown files.')
           PY
+      - name: Verify active package ownership documentation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          checks = {
+              'docs/AI_SERIES.md': [
+                  'FSM_Execution and the consuming host own trusted configuration',
+                  'FSM_Execution / host authorizes and executes accepted work',
+                  'its own automation vocabulary and proposal composition',
+              ],
+              'docs/ARCHITECTURE.md': [
+                  'Consuming applications own their domain-specific definitions and mappings',
+                  'CiAi owns only its own automation vocabulary and mappings',
+                  'FSM_Execution / consuming host owns live-state checks',
+              ],
+              'docs/DOMAIN_COMPLETENESS.md': [
+                  'Consuming application:',
+                  'CiAi owns only its own automation vocabulary and policy',
+                  'FSM_Execution / consuming host',
+              ],
+          }
+          failures = []
+          for filename, required in checks.items():
+              content = Path(filename).read_text(encoding='utf-8')
+              missing = [phrase for phrase in required if phrase not in content]
+              if missing:
+                  failures.append(f'{filename}: missing {missing}')
+          ai_series = Path('docs/AI_SERIES.md').read_text(encoding='utf-8')
+          if 'FSM_Foundry' in ai_series:
+              failures.append('docs/AI_SERIES.md: active ownership text still uses retired FSM_Foundry name')
+          if failures:
+              print('Package ownership documentation contract failed:')
+              print('\\n'.join(failures))
+              sys.exit(1)
+          print('Validated CommandAi, consuming-application, CiAi, and FSM_Execution ownership boundaries.')
+          PY
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
