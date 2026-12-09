@@ -178,3 +178,20 @@ No downstream source was changed. No PR was merged or closed, no branch was dele
 - **Release decision:** CommandAi is a strong, thoroughly tested alpha candidate for owner review, but **not yet ready for a stable/public release or for a claim of end-to-end Workshop command execution**. Remaining gates are downstream consumer/runtime proofs, a supported target-framework decision beyond the current .NET 10-only package, release-lineage reconciliation, browser/device acceptance, and StoryBuilder's canonical destination assignment.
 
 No NuGet publication, release, Pages deployment, merge, master mutation, branch deletion, or secret change occurred.
+
+
+---
+
+## Chromium Pages acceptance and release-lineage audit (2026-12-09)
+
+- **Exact tested source/workflow revision:** [`749687cfafa1a52828619c1d4822fedc000395be`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/749687cfafa1a52828619c1d4822fedc000395be) on `development`.
+- **Exact-head CI:** [CommandAi CI #641](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48256742537) passed `build-and-test`, `pages-package`, and `pages-browser-acceptance`. `publish_nuget` and `pages-deploy` were skipped.
+- **Artifacts:** Pages 10,944 bytes; core NuGet package 46,734 bytes; coverage 13,846 bytes. They are validation artifacts only.
+- **Real-browser acceptance:** pinned Playwright 1.56.1 with Chromium 141 passed all five checks: arrival focus loop/restoration and inert background; reduced-motion keyboard progression; station navigation and local response fixture; JavaScript-disabled fallback; and 390px mobile layout without horizontal overflow. Source: [`tests/pages/exchange-console.spec.js`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/tests/pages/exchange-console.spec.js). This is headless Chromium evidence, not a full browser/device/screen-reader matrix.
+- **Deployment gate:** `pages-deploy` now depends on both `pages-package` and `pages-browser-acceptance`. A valid artifact alone cannot pass the deployment dependency graph. No deployment was dispatched.
+- **Documentation ownership:** the active AI-series page now names FSM_Execution rather than the retired FSM_Foundry name and assigns CiAi only its own automation vocabulary/composition. CI #638 added a regression check for these active ownership boundaries.
+- **NuGet publication classification:** **unknown**. The current project version is `0.1.0-alpha.2`; recent workflows skip publication and the public profile/search did not surface this package, but the authoritative package index was not accessible in this audit. Per repository policy, do not classify the package as never-published or published without authoritative feed evidence.
+- **Branch lineage:** `development` is 499 commits ahead and 5 behind `master`; current inspected `master` SHA is `106e516dd556cab4883b511d1d9bcb785a406c5a`, and the merge base is `77441b0194c6f3160f276f0dfb211098c5abfa91`. The divergence does not prove publication history. Both refs remain untouched while publication state is unknown.
+- **Review disposition:** the development candidate is ready for owner review of the implementation, docs, and Exchange Console artifact. It is **not yet ready for stable publication or deployment**. Remaining gates include authoritative NuGet publication classification, downstream runtime/consumer proofs, framework support policy beyond the current `net10.0` package target, owner-controlled branch reconciliation, StoryBuilder's canonical destination assignment, and broader device/accessibility acceptance.
+
+No package publication, release, Pages deployment, merge, master write, branch reset, force-push, branch deletion, or secret change occurred.
