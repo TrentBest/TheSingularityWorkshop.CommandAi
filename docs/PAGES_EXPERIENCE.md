@@ -50,7 +50,7 @@ A navigation link is not an integration claim. The local browser response fixtur
 
 ## Verification contract
 
-The Pages workflow checks the visible Jazz Hands signature and StoryBuilder return link, then validates the five-beat arrival order, skip/replay controls, session gate, accessible live captions, and reduced-motion behavior before uploading the artifact. It does not deploy on ordinary pushes or pull requests.
+The Pages artifact validation checks the visible Jazz Hands signature and StoryBuilder return link, then checks the five-beat arrival contract, skip/replay controls, keyboard focus containment and restoration, session gate, accessible live captions, and reduced-motion behavior before uploading the artifact. These are static artifact-contract checks, not a substitute for browser/device acceptance. It does not deploy on ordinary pushes or pull requests.
 
 ---
 
