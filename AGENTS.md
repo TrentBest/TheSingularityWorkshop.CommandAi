@@ -23,7 +23,7 @@ Do not modify `master`, merge pull requests, publish to NuGet, deploy, or releas
 - GrammarAi owns grammar definitions and grammar-specific structural validation.
 - CommandAi owns generic proposal/exchange representations, descriptors, typed values, structural bounds, and local request/response correlation.
 - HeadlessAi owns configured endpoint communication.
-- CiAi and consuming applications own domain-specific definitions and mappings.
+- Consuming applications own their domain-specific definitions and mappings; CiAi owns only its own automation vocabulary and policy.
 - AppAi may later own application-program composition and response planning.
 - FSM_Execution / consuming host owns live-state resolution, policy, authorization, approval, lifecycle, dispatch, and execution. (FSM_Execution is the current name for the former FSM_Foundry role.)
 
