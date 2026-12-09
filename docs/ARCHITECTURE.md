@@ -50,7 +50,7 @@ A writable address may identify a grammar-governed body through its GrammarAi de
 - ProtocolAi owns shared vocabulary identities and broader causal/event/outcome provenance.
 - GrammarAi owns grammar definitions and grammar-specific structural validation.
 - HeadlessAi owns configured LLM endpoint communication.
-- CiAi and consuming applications own their domain-specific definitions and mappings.
+- Consuming applications own their domain-specific definitions and mappings; CiAi owns only its own automation vocabulary and mappings.
 - AppAi may later compose multi-step application programs and response plans.
 - FSM_Execution / consuming host owns live-state checks, policy, authorization, lifecycle, dispatch, and execution. (FSM_Execution is the current name for the former FSM_Foundry role.)
 
