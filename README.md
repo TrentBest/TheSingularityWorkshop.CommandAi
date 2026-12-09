@@ -62,7 +62,7 @@ The quickstart demonstrates compact and enriched atomic commands in one ordered 
 | GrammarAi | Grammar definitions and structural validation |
 | CommandAi | Compact/enriched atomic proposals, address descriptors, typed exchange values, correlation, representation bounds |
 | HeadlessAi | Configured endpoint communication |
-| CiAi | CI evidence, verdicts, and domain-specific mappings |
+| CiAi | CI evidence and verdicts; its own automation vocabulary and mappings |
 | AppAi (future) | Application-program composition and response planning |
 | FSM_Execution / host | Live-state checks, policy, authorization, approval, scheduling, dispatch, execution |
 
