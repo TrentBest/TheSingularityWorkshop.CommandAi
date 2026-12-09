@@ -219,7 +219,7 @@ jobs:
           from pathlib import Path
           import sys
           page = Path('docs/site/index.html').read_text(encoding='utf-8')
-          required = ['id="arrival"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys']
+          required = ['id="arrival"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys', 'arrivalReturnFocus', 'event.key==="Tab"', 'focusables[0]', 'returnTarget?.isConnected']
           required += [f'title:"{beat}"' for beat in ('Arrival', 'Purpose', 'Composition', 'Proof', 'Handoff')]
           missing = [token for token in required if token not in page]
           if missing:
