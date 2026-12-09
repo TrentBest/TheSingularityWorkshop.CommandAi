@@ -219,7 +219,7 @@ jobs:
           from pathlib import Path
           import sys
           page = Path('docs/site/index.html').read_text(encoding='utf-8')
-          required = ['id="arrival"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys', 'arrivalReturnFocus', 'event.key==="Tab"', 'focusables[0]', 'returnTarget?.isConnected']
+          required = ['id="arrival"', 'role="dialog"', 'aria-modal="true"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys', 'arrivalReturnFocus', 'event.key==="Escape"', 'event.key==="ArrowRight"', 'event.key==="Tab"', 'event.shiftKey&&document.activeElement===first', 'focusables[0]', 'focusables[focusables.length-1]', 'last.focus()', 'first.focus()', 'returnTarget?.isConnected', 'document.querySelector("main h1")?.focus()', 'arrivalNext.focus()', 'tabindex="-1"']
           required += [f'title:"{beat}"' for beat in ('Arrival', 'Purpose', 'Composition', 'Proof', 'Handoff')]
           missing = [token for token in required if token not in page]
           if missing:
@@ -229,7 +229,7 @@ jobs:
           if positions != sorted(positions):
               print('Exchange Console arrival beats are out of order.')
               sys.exit(1)
-          print('Validated five-beat arrival order, skip/replay controls, session gating, live captions, and reduced-motion behavior.')
+          print('Validated five-beat arrival order, skip/replay, keyboard focus containment/restoration, session gating, live captions, and reduced-motion behavior.')
           PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
