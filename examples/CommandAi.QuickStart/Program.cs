@@ -6,11 +6,32 @@ var proposal = new CommandProposalBuilder()
         .WithIdentifier(parameterId: 2001, valueId: 42)
         .WithText(parameterId: 2002, value: "resource"))
     .AddCommand(1002, command => command.WithText(parameterId: 2003, value: "Diagnostics"))
+    .AddCommand(
+        commandId: Guid.Parse("2d2c4f5e-5e0c-4e8f-a57a-7d31e12d4b10"),
+        actionId: 1003,
+        target: CommandValue.FromText("repository-id"),
+        scope: CommandValue.FromText("isolated-feature-branch"),
+        idempotencyKey: "quickstart-operation-001",
+        outcomeContract: new CommandOutcomeContract(700, [
+            new CommandOutcomeField(701, CommandValueKind.LiteralText)
+        ]),
+        configure: command => command
+            .WithText(parameterId: 2004, value: "src/Program.cs")
+            .WithPrecondition("TheSingularityWorkshop.GrammarAi.Observer@1", "candidate.sha == expected.sha")
+            // Opaque transport fixture only; this sample does not claim grammar validity.
+            .WithGrammarBody(new CommandGrammarBody(1, [0x01, 0x02, 0x03, 0x04])))
     .Build();
 
 var proposalWire = CommandAiTextCodec.Encode(proposal);
+var decodedProposal = CommandAiTextCodec.Decode(proposalWire);
+var decodedBody = decodedProposal.Commands[2].GrammarBody
+    ?? throw new InvalidOperationException("Expected the enriched command's opaque body.");
+if (!decodedBody.Payload.Span.SequenceEqual(new byte[] { 0x01, 0x02, 0x03, 0x04 }))
+    throw new InvalidOperationException("The opaque GrammarAi body bytes did not round-trip.");
+
 Console.WriteLine(proposalWire);
-Console.WriteLine($"Decoded {CommandAiTextCodec.Decode(proposalWire).Commands.Count} proposed command(s).");
+Console.WriteLine($"Decoded {decodedProposal.Commands.Count} proposed command(s), including {decodedProposal.Commands.Count(command => command.HasAtomicContract)} enriched atomic command(s).");
+Console.WriteLine($"Opaque GrammarAi wire version {decodedBody.GrammarWireVersion} preserved {decodedBody.Payload.Length} bytes without parsing them.");
 
 // Declare the context the application exposes and the typed response slot it accepts.
 var addressSpace = new CommandAddressSpace([
