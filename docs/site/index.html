@@ -341,6 +341,14 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
  const arrivalProgress=document.getElementById("arrival-progress");
  const arrivalNext=document.getElementById("arrival-next");
  const arrivalExplore=document.getElementById("arrival-explore");
+ const backgroundRegions=[...document.querySelectorAll(".shell > header, .shell > .breadcrumb, .shell > main, .shell > footer")];
+ function setBackgroundInert(value){
+  backgroundRegions.forEach(region=>{
+   region.inert=value;
+   if(value)region.setAttribute("aria-hidden","true");
+   else region.removeAttribute("aria-hidden");
+  });
+ }
  const arrivalBeats=[
   {title:"Arrival",copy:"Welcome to the Exchange Console: a place to inspect how an application shapes proposed intent without surrendering control.",proof:"Enter the instrument"},
   {title:"Purpose",copy:"A well-formed response is still only intent. CommandAi makes proposed actions and application context inspectable; it does not grant permission or perform work.",proof:"Representation is not authority"},
@@ -359,7 +367,7 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
   arrivalNext.textContent=arrivalIndex===arrivalBeats.length-1?"Enter the Console":"Continue";
  }
  function closeArrival(){
-  stopArrivalTimer();arrival.hidden=true;
+  stopArrivalTimer();arrival.hidden=true;setBackgroundInert(false);
   try{sessionStorage.setItem("commandai-arrival-seen","1");}catch{}
   const returnTarget=arrivalReturnFocus;arrivalReturnFocus=null;
   if(returnTarget?.isConnected)returnTarget.focus();
@@ -378,6 +386,7 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
   stopArrivalTimer();
   const active=document.activeElement;
   arrivalReturnFocus=active&&active!==document.body?active:null;
+  setBackgroundInert(true);
   arrivalIndex=0;paintArrival();arrival.hidden=false;
   arrivalNext.focus();scheduleArrival();
  }
