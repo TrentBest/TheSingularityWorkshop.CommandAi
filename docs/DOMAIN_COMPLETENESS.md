@@ -71,7 +71,7 @@ The regression suite verifies that `CommandResponse.ValidateFor` rejects both a 
 - **CommandAi:** immutable atomic proposal data, exchange descriptors and values, direction/type-shape checks, required-slot checks, local exchange correlation, bounded collections, and proposal/exchange codecs.
 - **GrammarAi:** grammar definitions and structural validation of grammar-governed content; it does not establish live-state truth.
 - **ProtocolAi:** shared vocabulary identity and broader causal/event/outcome provenance.
-- **CiAi / consuming application:** domain-specific command/action definitions and mappings to grammar definitions and protocol categories.
+- **Consuming application:** owns its domain-specific command/action definitions and mappings to grammar definitions and protocol categories; CiAi owns only its own automation vocabulary and policy.
 - **HeadlessAi:** configured model endpoint communication.
 - **AppAi (future):** composition of application programs, chaining, branching, and execution-plan representation.
 - **FSM_Execution / consuming host:** resolve identities against trusted capabilities and live state; policy, authorization, approval, replay/delivery, scheduling, dispatch, execution, lifecycle, and persistence. FSM_Execution is the current name for the former FSM_Foundry role.
