@@ -306,7 +306,7 @@ jobs:
 
   pages-deploy:
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
-    needs: pages-package
+    needs: [pages-package, pages-browser-acceptance]
     permissions:
       pages: write
       id-token: write
