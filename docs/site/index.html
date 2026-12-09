@@ -317,10 +317,12 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/tree/development/docs">Theory, architecture, and usage</a>
    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchange.cs">Address-space and response model · source</a>
    <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/CommandExchangeTextCodec.cs">Deterministic exchange codec · source</a>
-   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/2b1f50686ec1f287ab40b1a03e9b8c443760f384">Last fully validated Console checkpoint · 2b1f506</a>
-   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47737027978">Build/test/package + Pages artifact · run 47737027978</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/402f080ae8629845002eacc1be70313b8954524f">Last fully validated implementation checkpoint · 402f080</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48235335469">Exact-head build/test/package + Pages artifact · run 48235335469</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/tests/CommandAi.Tests/CommandAiAtomicCommandTests.cs">Atomic proposal regression tests</a>
+   <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/PAGES_EXPERIENCE.md">Pages experience and ownership brief</a>
   </div>
-  <p style="font-size:.68rem;margin-top:10px">Last fully validated checkpoint <code>2b1f50686ec1f287ab40b1a03e9b8c443760f384</code> passed build/tests, both quickstarts, package and clean-consumer audits, optional MicroBundle adapter package/consumer checks, and the five-beat Pages contract in <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/47737027978">CI run 47737027978</a>. The 10,205-byte Pages artifact uploaded successfully. Pages deployment and NuGet publication were skipped.</p>
+  <p style="font-size:.68rem;margin-top:10px">Implementation checkpoint <code>402f080ae8629845002eacc1be70313b8954524f</code> passed exact-head <a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48235335469">CI run 48235335469</a>: .NET restore/build/tests, both quickstarts, core and optional MicroBundle package-consumer audits, and Pages artifact validation. The uploaded Pages artifact was 10,378 bytes. NuGet publication and Pages deployment were skipped. This is validated source/artifact evidence, not a live deployment.</p>
  </div>
 </aside>
 </main>
@@ -345,7 +347,7 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
   {title:"Proof",copy:"Inspect the source, regression tests, package-consumer audits, and exact-revision CI. The browser fixture is a teaching model—not live provider output, .NET codec execution, or host dispatch.",proof:"Exact-head evidence · no execution claim"},
   {title:"Handoff",copy:"The host resumes control: it resolves trusted identities, checks live state, applies policy and authorization, and owns approval and execution. Continue into the Exchange Console, or return to the Workshop Archive.",proof:"The host keeps the keys"}
  ];
- let arrivalIndex=0,arrivalTimer=null;
+ let arrivalIndex=0,arrivalTimer=null,arrivalReturnFocus=null;
  const arrivalReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  function stopArrivalTimer(){if(arrivalTimer!==null){clearTimeout(arrivalTimer);arrivalTimer=null;}}
  function paintArrival(){
@@ -358,7 +360,9 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
  function closeArrival(){
   stopArrivalTimer();arrival.hidden=true;
   try{sessionStorage.setItem("commandai-arrival-seen","1");}catch{}
-  document.querySelector("h1")?.focus();
+  const returnTarget=arrivalReturnFocus;arrivalReturnFocus=null;
+  if(returnTarget?.isConnected)returnTarget.focus();
+  else document.querySelector("main h1")?.focus();
  }
  function advanceArrival(){
   stopArrivalTimer();
@@ -370,15 +374,25 @@ footer .return{color:var(--cyan);text-decoration:none;font-weight:800;letter-spa
   if(!arrivalReduced&&!arrival.hidden)arrivalTimer=setTimeout(advanceArrival,5000);
  }
  function startArrival(){
-  stopArrivalTimer();arrivalIndex=0;paintArrival();arrival.hidden=false;
+  stopArrivalTimer();
+  const active=document.activeElement;
+  arrivalReturnFocus=active&&active!==document.body?active:null;
+  arrivalIndex=0;paintArrival();arrival.hidden=false;
   arrivalNext.focus();scheduleArrival();
  }
  arrivalNext.addEventListener("click",advanceArrival);
  arrivalExplore.addEventListener("click",closeArrival);
  document.getElementById("replay-arrival").addEventListener("click",startArrival);
  arrival.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){event.preventDefault();closeArrival();}
-  if(event.key==="ArrowRight"){event.preventDefault();advanceArrival();}
+  if(event.key==="Escape"){event.preventDefault();closeArrival();return;}
+  if(event.key==="ArrowRight"){event.preventDefault();advanceArrival();return;}
+  if(event.key==="Tab"){
+   const focusables=[...arrival.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(element=>!element.hidden);
+   if(!focusables.length){event.preventDefault();return;}
+   const first=focusables[0],last=focusables[focusables.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
  });
  let arrivalSeen=false;try{arrivalSeen=sessionStorage.getItem("commandai-arrival-seen")==="1";}catch{}
  if(!arrivalSeen)startArrival();
