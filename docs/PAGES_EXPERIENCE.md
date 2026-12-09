@@ -19,7 +19,7 @@ The exhibit adopts StoryBuilder's shared five-beat arrival proposal from [StoryB
 4. **Proof** — lead to source, tests, exact-revision CI, package-consumer audits, and Pages artifact evidence. Label the browser fixture as a teaching model.
 5. **Handoff** — return authority to the consuming host and provide a clear passage back to the StoryBuilder Archive / Workshop map.
 
-The arrival is silent, user-skippable, replayable, keyboard-progressable, and session-scoped. Keyboard focus is contained within the modal while it is open and returns to the invoking control (or the Console heading on first entry) when it closes. It respects the reduced-motion preference; in that mode it does not auto-advance. Captions are exposed through a polite live region. The exhibit remains usable when JavaScript is unavailable because the arrival layer is hidden by default and the underlying Console remains present.
+The arrival is silent, user-skippable, replayable, keyboard-progressable, and session-scoped. Keyboard focus is contained within the modal while it is open; the underlying header, visitor path, Console, and footer are inert and hidden from the accessibility tree. Focus returns to the invoking control (or the Console heading on first entry) when the dialog closes. It respects the reduced-motion preference; in that mode it does not auto-advance. Captions are exposed through a polite live region. The exhibit remains usable when JavaScript is unavailable because the arrival layer is hidden by default and the underlying Console remains present.
 
 The Console's five technical stations remain available after arrival: Declare, Represent, Correlate, Withhold, and Decide. The arrival explains why the visitor is here; the stations are the actual repository-owned instrument.
 
@@ -51,7 +51,7 @@ A navigation link is not an integration claim. The local browser response fixtur
 
 ## Verification contract
 
-The Pages artifact validation checks the visible Jazz Hands signature and StoryBuilder return link, then checks the five-beat arrival contract, skip/replay controls, keyboard focus containment and restoration, session gate, accessible live captions, and reduced-motion behavior before uploading the artifact. These are static artifact-contract checks, not a substitute for browser/device acceptance. It does not deploy on ordinary pushes or pull requests.
+The Pages artifact validation checks the visible Jazz Hands signature and StoryBuilder return link, then checks the five-beat arrival contract, skip/replay controls, keyboard focus containment/restoration and inert background regions, session gate, accessible live captions, and reduced-motion behavior before uploading the artifact. These are static artifact-contract checks, not a substitute for browser/device acceptance. It does not deploy on ordinary pushes or pull requests.
 
 ---
 
