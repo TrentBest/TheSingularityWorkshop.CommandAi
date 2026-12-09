@@ -3,7 +3,7 @@
 
 # CommandAi gallery
 
-The console quickstart demonstrates the approved CommandAi/1 flow: create an immutable proposal with the generic builder, encode it, decode it, and inspect the resulting data. It does not execute commands.
+The console quickstart demonstrates the approved CommandAi/1 flow end to end: compact and enriched atomic commands coexist in one ordered proposal; an optional opaque GrammarAi body preserves its exact bytes through encode/decode; and a typed address-space exchange/response pair validates local correlation. The opaque fixture is not claimed to be grammar-valid, and no command is executed.
 
 - [Quickstart source](../examples/CommandAi.QuickStart/Program.cs) — reproduce with the command in [Usage](USAGE.md).
 - [Wire format and design rationale](THEORY.md) — understand the contract and its limits.
