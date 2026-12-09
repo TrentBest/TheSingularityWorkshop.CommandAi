@@ -36,7 +36,7 @@ The line-oriented proposal codec reads and writes both compact `Command=` entrie
 dotnet run --project examples/CommandAi.QuickStart/CommandAi.QuickStart.csproj
 ~~~
 
-The quickstart demonstrates the compact proposal API and a complete typed address-space exchange/response JSON round trip, including local response correlation. Enriched atomic proposals remain a separate API surface with their own model and codec. The [SingularityBot LLM proposal quickstart](examples/CommandAi.SingularityBot.QuickStart/README.md) demonstrates how a model emits a bounded bot proposal without acquiring execution authority.
+The quickstart demonstrates compact and enriched atomic commands in one ordered proposal, including an opaque GrammarAi body transport round trip, followed by a complete typed address-space exchange/response JSON round trip with local response correlation. The body fixture proves byte preservation only; GrammarAi owns grammar decoding and structural validation. The [SingularityBot LLM proposal quickstart](examples/CommandAi.SingularityBot.QuickStart/README.md) demonstrates how a model emits a bounded bot proposal without acquiring execution authority.
 
 ## 05 Documentation and theory
 
