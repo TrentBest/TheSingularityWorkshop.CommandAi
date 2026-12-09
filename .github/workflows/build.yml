@@ -62,6 +62,9 @@ jobs:
           import sys
 
           checks = {
+              'AGENTS.md': [
+                  'Consuming applications own their domain-specific definitions and mappings; CiAi owns only its own automation vocabulary and policy.',
+              ],
               'docs/AI_SERIES.md': [
                   'FSM_Execution and the consuming host own trusted configuration',
                   'FSM_Execution / host authorizes and executes accepted work',
