@@ -129,7 +129,7 @@ The current limits are measured in UTF-16 characters unless otherwise stated:
 | Grammar body bytes per command (decoded) | 32 KiB |
 | Grammar body bytes per proposal (decoded) | 128 KiB |
 
-Grammar body byte bounds are enforced independently of the serialized envelope and aggregate literal limits. The model aggregate literal limit is independent of the smaller transport envelope limit. A proposal may be valid in memory and still be too large to encode; this is not a guarantee that every constructible model has a wire representation. A proposal may be valid as in-memory data and still be too large to encode. The model bound limits aggregate literal storage; the codec bound limits the serialized transport representation. This is not a promise that every constructible model has a wire representation.
+Grammar body byte bounds are enforced independently of the serialized envelope and aggregate literal limits. The model aggregate-literal cap and codec envelope cap are separate safeguards: a proposal may be valid in memory yet too large to encode. Not every constructible model is guaranteed to have a wire representation.
 
 Failure categories are also distinct:
 - Empty caller input is an `ArgumentException`.
