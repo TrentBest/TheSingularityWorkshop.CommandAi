@@ -219,7 +219,7 @@ jobs:
           from pathlib import Path
           import sys
           page = Path('docs/site/index.html').read_text(encoding='utf-8')
-          required = ['id="arrival"', 'role="dialog"', 'aria-modal="true"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys', 'arrivalReturnFocus', 'event.key==="Escape"', 'event.key==="ArrowRight"', 'event.key==="Tab"', 'event.shiftKey&&document.activeElement===first', 'focusables[0]', 'focusables[focusables.length-1]', 'last.focus()', 'first.focus()', 'returnTarget?.isConnected', 'document.querySelector("main h1")?.focus()', 'arrivalNext.focus()', 'tabindex="-1"']
+          required = ['id="arrival"', 'role="dialog"', 'aria-modal="true"', 'id="arrival-next"', 'id="arrival-explore"', 'id="replay-arrival"', 'aria-live="polite"', 'sessionStorage', 'window.matchMedia("(prefers-reduced-motion: reduce)")', 'The host keeps the keys', 'arrivalReturnFocus', 'event.key==="Escape"', 'event.key==="ArrowRight"', 'event.key==="Tab"', 'event.shiftKey&&document.activeElement===first', 'focusables[0]', 'focusables[focusables.length-1]', 'last.focus()', 'first.focus()', 'returnTarget?.isConnected', 'document.querySelector("main h1")?.focus()', 'arrivalNext.focus()', 'tabindex="-1"', 'backgroundRegions', 'setBackgroundInert(true)', 'setBackgroundInert(false)', 'region.inert=value', 'region.setAttribute("aria-hidden","true")', 'region.removeAttribute("aria-hidden")']
           required += [f'title:"{beat}"' for beat in ('Arrival', 'Purpose', 'Composition', 'Proof', 'Handoff')]
           missing = [token for token in required if token not in page]
           if missing:
