@@ -380,6 +380,13 @@ jobs:
               print('Exchange Console arrival beats are out of order.')
               sys.exit(1)
           print('Validated five-beat arrival order, skip/replay, keyboard focus containment/restoration, session gating, live captions, and reduced-motion behavior.')
+          factory = Path('docs/site/factory.html').read_text(encoding='utf-8')
+          factory_required = ['id="graph"', 'id="connect"', 'id="run"', 'id="robot"', 'id="product"', 'data-action="fetch"', 'data-action="drill"', 'data-action="weld"', 'data-action="install"', 'data-action="inspect"', 'data-action="pack"', 'GRAPH VALIDATED', 'local browser fixture only', 'AppAi']
+          factory_missing = [token for token in factory_required if token not in factory]
+          if factory_missing:
+              print('Command Foundry graph simulation contract missing: ' + ', '.join(factory_missing))
+              sys.exit(1)
+          print('Validated Command Foundry action palette, graph controls, robot/product simulation, and explicit local-only authority boundary.')
           PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -413,7 +420,7 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:4173/ >/dev/null
-          npx playwright test tests/pages/exchange-console.spec.js --reporter=line
+          npx playwright test tests/pages/exchange-console.spec.js tests/pages/factory-graph.spec.js --reporter=line
 
   pages-deploy:
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
