@@ -5,6 +5,7 @@
 
 [![Build](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
 [![Pages deployment](https://img.shields.io/badge/Pages-manual%20gate-247a9b)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/build.yml)
+[![Sith Policy](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CommandAi/development/assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/workflows/sith-policy.yml)
 
 **[Enter the CommandAi Exchange Console](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/)** · The public route may show the last deployed artifact; each new revision requires a separate owner-authorized manual Pages dispatch.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/LICENSE.txt)
@@ -43,14 +44,16 @@ The quickstart demonstrates compact and enriched atomic commands in one ordered 
 - [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md)
 
 - [Documentation index](DOCUMENTATION_INDEX.md)
+- [Documentation conformance against FSM_COS standard](docs/DOCUMENTATION_CONFORMANCE.md)
+- [Theory learning path](docs/theory/README.md)
 - [Problem domain](docs/PROBLEM_DOMAIN.md)
 - [Domain completeness and ownership](docs/DOMAIN_COMPLETENESS.md)
 - [Theory and wire contract](docs/THEORY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Usage guide](docs/USAGE.md)
 - [Builder integration](docs/BUILDER_INTEGRATION.md)
-- [Type guides](docs/types/)
-- [UML and use cases](docs/UML/)
+- [Type guides](docs/types/) — including the address-space descriptor, exchange, response, and codec family
+- [UML and use cases](docs/UML/) — source-checked, human-authored diagrams
 - [Status and verification](docs/REFLECTION.md)
 - [Historical reference](docs/LEGACY_COMPATIBILITY.md)
 
