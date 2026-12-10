@@ -37,3 +37,8 @@ classDiagram
 ## Limits
 
 The contract is not a result, verdict, or proof that execution occurred. See [type guide](../types/CommandOutcomeContract.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
