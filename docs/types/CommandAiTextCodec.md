@@ -3,21 +3,34 @@
 
 # CommandAiTextCodec
 
-Encoder and decoder for the line-oriented CommandAi/1 envelope.
+## 01 — What it is
 
-## Contract
+The line-oriented text encoder/decoder for ordered compact and enriched proposals under the `CommandAi/1` protocol identity.
 
-- `Encode(proposal)` serializes the protocol header and ordered command lines.
-- `Decode(text)` validates the envelope and reconstructs typed immutable data.
-- Encoding emits LF line endings; decoding accepts LF or CRLF.
-- Decoding removes empty lines and trims remaining lines. Whitespace-only lines are ignored as entries but still count toward the maximum-line guard; the opening and closing markers must be the first and last non-empty entries.
-- Integer values are positive decimal identifiers.
-- Literal values are JSON-quoted strings.
-- Malformed input, unsupported versions, duplicate protocol declarations, duplicate parameters, invalid identifiers, and resource-limit violations are rejected.
+## 02 — Why it exists
 
-Empty caller input is an argument error. Malformed non-empty wire input is a format error. Parsing does not authorize or execute.
+A consumer needs a bounded transport representation that preserves proposal order and distinguishes the original compact command shape from the enriched atomic-command contract without turning either into an execution instruction.
 
-Source: [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
+## 03 — How it works
+
+- `Encode(proposal)` writes the protocol envelope and ordered entries.
+- `Decode(text)` reconstructs immutable typed values after strict structural validation.
+- Compact entries use `Command=`; enriched entries use `AtomicCommand=` JSON records. Mixed proposals preserve order.
+- Enriched records can carry command identity, typed target/scope, idempotency identity, expected-outcome shape, optional grammar-versioned preconditions, and an optional bounded opaque GrammarAi body.
+- Encoding emits LF line endings; decoding accepts LF and CRLF. Empty lines are ignored; whitespace-only lines count toward the parser's line guard.
+- Malformed/unknown entries, unsupported protocol versions, duplicate identities/parameters, invalid fields, malformed literals, and resource-limit violations are rejected.
+
+The proposal codec is distinct from [CommandExchangeTextCodec](CommandExchangeTextCodec.md), which handles address-space exchange/response JSON. A decoded proposal remains untrusted intent; the codec does not resolve IDs, validate grammar, authorize, dispatch, or execute.
+
+Source: [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs) and [CommandGrammarBodyTests.cs](../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs).
+
+## 04 — See it in a minute
+
+Run [CommandAi.QuickStart](../../examples/CommandAi.QuickStart/Program.cs) to round-trip compact and enriched entries in one proposal, including the opaque body fixture.
+
+## 05 — Choose your next step
+
+See [codec UML/use cases](../UML/CommandAiTextCodecUML.md), [wire architecture](../ARCHITECTURE.md), and [compatibility notes](../LEGACY_COMPATIBILITY.md).
 
 ---
 
