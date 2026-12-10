@@ -5,6 +5,10 @@
 
 All diagrams in this directory are human-authored and source-checked. They describe static declarations and selected use cases; they are not generated ASTs, complete call graphs, runtime traces, or proof of execution.
 
+## Optional MicroBundle adapter
+
+- [CommandAiMicroBundle](CommandAiMicroBundleUML.md)
+
 ## Proposal and atomic-command family
 
 - [CommandProposal](CommandProposalUML.md)
