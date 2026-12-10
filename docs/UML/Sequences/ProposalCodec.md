@@ -32,11 +32,11 @@ sequenceDiagram
 
 ## Source and evidence
 
-- [CommandAiTextCodec.cs](../../../../CommandAiTextCodec.cs)
-- [CommandProposal.cs](../../../../CommandProposal.cs)
-- [CommandInstruction.cs](../../../../CommandInstruction.cs)
-- [CommandAiTextCodecTests.cs](../../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs)
-- [CommandGrammarBodyTests.cs](../../../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs)
+- [CommandAiTextCodec.cs](../../../CommandAiTextCodec.cs)
+- [CommandProposal.cs](../../../CommandProposal.cs)
+- [CommandInstruction.cs](../../../CommandInstruction.cs)
+- [CommandAiTextCodecTests.cs](../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs)
+- [CommandGrammarBodyTests.cs](../../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs)
 
 ## Limits
 
