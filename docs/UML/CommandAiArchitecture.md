@@ -46,6 +46,14 @@ flowchart LR
 - HeadlessAi owns configured provider communication; no endpoint is called by CommandAi.
 - The consuming host owns trusted vocabulary resolution, live-state checks, policy, authorization, approval, dispatch, execution, and persistence.
 
+## Source and evidence
+
+- Core project boundary: [TheSingularityWorkshop.CommandAi.csproj](../../TheSingularityWorkshop.CommandAi.csproj).
+- Core proposal codec: [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs).
+- Address-space codec: [CommandExchangeTextCodec.cs](../../CommandExchangeTextCodec.cs).
+- Optional adapter: [adapter project](../../microbundle/TheSingularityWorkshop.CommandAi.MicroBundle.csproj) and [implementation](../../microbundle/CommandAiMicroBundle.cs).
+- Ownership rationale: [architecture](../ARCHITECTURE.md) and [decision register](../DECISIONS.md).
+
 ## Limits
 
 The dashed relationships are ownership/integration context, not direct project references or implemented calls. This diagram is not a deployment topology.
