@@ -163,10 +163,30 @@ jobs:
           builder = Path("docs/types/CommandInstructionBuilder.md").read_text(encoding="utf-8")
           if "does not carry command GUID" in instruction or "does not accept command GUID" in builder:
               missing.append("stale compact-only CommandInstruction documentation")
+          import re
+
+          type_index = Path("docs/types/README.md")
+          uml_index = Path("docs/UML/README.md")
+          for index in (type_index, uml_index):
+              text = index.read_text(encoding="utf-8")
+              for target in re.findall(r"\]\(([^)]+)\)", text):
+                  if target.startswith(("http://", "https://", "#")):
+                      continue
+                  local = index.parent / target.split("#", 1)[0]
+                  if not local.is_file():
+                      missing.append(f"{index}: broken local link {target}")
+          type_text = type_index.read_text(encoding="utf-8")
+          for target in re.findall(r"\]\(([^)]+\.md)\)", type_text):
+              if target.startswith(("http://", "https://")):
+                  continue
+              guide = type_index.parent / target
+              companion = Path("docs/UML") / f"{guide.stem}UML.md"
+              if not companion.is_file():
+                  missing.append(f"{guide}: missing per-type UML companion {companion}")
           if missing:
               print("Documentation conformance check failed:", missing)
               sys.exit(1)
-          print(f"Validated {len(required)} conformance entrypoints and current enriched-command documentation.")
+          print(f"Validated {len(required)} conformance entrypoints, all indexed type/UML links, and current enriched-command documentation.")
           PY
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
