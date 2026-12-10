@@ -134,18 +134,26 @@ jobs:
           required = [
               "docs/DOCUMENTATION_CONFORMANCE.md",
               "docs/theory/README.md",
+              "docs/types/README.md",
+              "docs/UML/README.md",
+              "docs/types/CommandAddressAccess.md",
               "docs/types/CommandAddressDescriptor.md",
               "docs/types/CommandAddressSpace.md",
               "docs/types/CommandAddressValue.md",
               "docs/types/CommandExchange.md",
               "docs/types/CommandResponse.md",
               "docs/types/CommandExchangeTextCodec.md",
+              "docs/UML/CommandAddressAccessUML.md",
               "docs/UML/CommandAddressDescriptorUML.md",
               "docs/UML/CommandAddressSpaceUML.md",
               "docs/UML/CommandAddressValueUML.md",
               "docs/UML/CommandExchangeUML.md",
               "docs/UML/CommandResponseUML.md",
               "docs/UML/CommandExchangeTextCodecUML.md",
+              "docs/UML/CommandPreconditionUML.md",
+              "docs/UML/CommandOutcomeContractUML.md",
+              "docs/UML/CommandOutcomeFieldUML.md",
+              "docs/UML/CommandGrammarBodyUML.md",
           ]
           missing = [path for path in required if not Path(path).is_file()]
           instruction = Path("docs/types/CommandInstruction.md").read_text(encoding="utf-8")
