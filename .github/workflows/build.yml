@@ -133,6 +133,7 @@ jobs:
 
           required = [
               "docs/DOCUMENTATION_CONFORMANCE.md",
+              "docs/COMPLEXITY.md",
               "docs/MICROBUNDLE_INVENTORY.md",
               "docs/microbundles/CommandAiMicroBundle.md",
               "docs/UML/CommandAiMicroBundleUML.md",
