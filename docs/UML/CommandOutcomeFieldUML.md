@@ -33,3 +33,8 @@ classDiagram
 ## Limits
 
 Field metadata describes an expected shape, not an observed value or execution success. See [type guide](../types/CommandOutcomeField.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
