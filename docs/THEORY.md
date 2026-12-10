@@ -3,6 +3,8 @@
 
 # CommandAi theory: proposals and atomic commands
 
+> Learning path: [CommandAi theory index](theory/README.md). This page remains the canonical proposal/atomicity chapter; the index routes readers through address-space exchange and trust-boundary material without duplicating it.
+
 ## 1. Intuition: describe the action without granting permission
 
 Imagine writing an instruction on a work ticket: “inspect resource 42 and return its diagnostic stream.” The ticket communicates intent. It does not prove the requester owns the resource, establish that the resource still exists, authorize access, or perform the inspection.
