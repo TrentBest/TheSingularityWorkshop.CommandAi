@@ -3,9 +3,7 @@
 
 # CommandProposal — UML neighborhood and use cases
 
-> Relationships are authored from the approved source model; this is not a runtime trace or generated UML.
-
-## Neighborhood
+> Provenance: human-authored, source-checked against `CommandProposal.cs` and `CommandInstruction.cs`; not generated AST or runtime trace.
 
 ~~~mermaid
 classDiagram
@@ -15,51 +13,40 @@ classDiagram
     +CurrentProtocolVersion = CommandAi/1
   }
   class CommandInstruction {
+    +Guid? CommandId
     +ulong ActionId
-    +IReadOnlyList~CommandArgument~ Arguments
+    +CommandValue? Target
+    +CommandValue? Scope
+    +string? IdempotencyKey
+    +CommandOutcomeContract? OutcomeContract
+    +bool HasAtomicContract
   }
-  class CommandArgument {
-    +ulong ParameterId
-    +CommandValue Value
-  }
-  class CommandValue {
-    +CommandValueKind Kind
-    +ulong? Identifier
-    +string? Text
-  }
-  CommandProposal --> CommandInstruction : ordered commands
-  CommandInstruction --> CommandArgument : ordered parameters
-  CommandArgument --> CommandValue : typed value
+  class CommandLimits
+  CommandProposal o-- CommandInstruction : ordered immutable snapshot
+  CommandProposal ..> CommandLimits : bounded by
 ~~~
 
 ## Source-supported relationships
 
-- **Target source:** [CommandProposal.cs](../../CommandProposal.cs).
-- **Related source:** [CommandInstruction.cs](../../CommandInstruction.cs), [CommandArgument.cs](../../CommandArgument.cs), [CommandValue.cs](../../CommandValue.cs), and [CommandLimits.cs](../../CommandLimits.cs).
-- **Codec:** [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs) reads and writes the line-oriented CommandAi/1 envelope.
-- **Invariants:** proposals are non-empty, ordered, bounded; action and parameter identities are positive; duplicate parameter identities are rejected within a command.
+- Target: [CommandProposal.cs](../../CommandProposal.cs).
+- Dependencies: [CommandInstruction](../types/CommandInstruction.md), [CommandLimits](../types/CommandLimits.md).
+- Consumers: proposal builders and [CommandAiTextCodec](../types/CommandAiTextCodec.md).
+- Package: CommandAi; no runtime dependency on GrammarAi, ProtocolAi, provider transport, or host execution.
+
+## Invariants
+
+- Protocol identity is exactly `CommandAi/1`.
+- Proposals are non-empty, ordered, and capped at 256 commands.
+- Aggregate literal data and decoded GrammarAi body bytes have independent bounds.
+- Enriched command IDs and idempotency identities are unique within one proposal.
+- Compact and enriched instructions can coexist; no transaction/dependency semantics are implied by order.
 
 ## Use cases
 
-### UC-1 — Decode a proposed batch
-- **Actor:** consuming host.
-- **Trigger:** receive a candidate CommandAi/1 envelope.
-- **Outcome:** a structurally valid proposal is available for host-owned semantic validation.
-- **Failure:** malformed content, unsupported protocol, invalid identifiers, duplicates, or resource-limit violations are rejected.
+- Decode a bounded untrusted proposal for host-owned semantic checks.
+- Compose compact and enriched atomic intents while preserving order.
+- Reject duplicates and resource-limit violations before the proposal crosses the package boundary.
 
-### UC-2 — Compose atomic actions
-- **Actor:** application or host.
-- **Goal:** represent several ordered action proposals.
-- **Outcome:** the host receives an ordered list. The list does not imply transaction, dependency, retry, or rollback semantics.
+## Limits
 
-## Related pages
-
-- [Type page](../types/CommandProposal.md)
-- [Theory](../THEORY.md)
-- [Problem domain](../PROBLEM_DOMAIN.md)
-
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+The diagram is a static relationship model. It does not imply execution order or authorization. See [type guide](../types/CommandProposal.md).
