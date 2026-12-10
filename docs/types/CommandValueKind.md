@@ -3,38 +3,29 @@
 
 # CommandValueKind
 
-## Purpose
+## 01 — What it is
 
-Discriminator for the two value representations supported by CommandValue.
+A discriminator for the two typed value representations currently supported by CommandAi.
 
-## Why this type exists
+## 02 — Why it exists
 
-CommandAi separates a machine-readable proposal from the application policy that may eventually accept it. This type is a source-level part of that representation; it grants no authority by itself.
+A consumer must be able to distinguish an opaque integer identity from literal text without guessing from the underlying JSON or string representation.
 
-## Declaration and ownership
+## 03 — How it works
 
-- **Declaration:** public enum.
-- **Source:** [CommandValue.cs](../../CommandValue.cs).
-- **Source-supported consumers/related types:** CommandValue.cs; CommandAiTextCodec.cs.
-- **Responsibilities:** Defines IntegerIdentifier and LiteralText.
-- **Non-goals:** It does not define vocabulary semantics or additional value kinds.
+The public enum defines `IntegerIdentifier` and `LiteralText`. [CommandValue](CommandValue.md) exposes the selected kind alongside its corresponding nullable payload. The codec uses the kind as part of its strict typed representation. Adding another value kind requires an explicit contract, codec, validation, and compatibility decision.
 
-## Contract notes
+Source: [CommandValue.cs](../../CommandValue.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
 
-The current package uses opaque unsigned 64-bit action, parameter, and value identifiers. Literal strings remain explicitly typed and are JSON-quoted by the text codec. Identifiers are not globally meaningful unless the consuming host resolves them against the intended trusted vocabulary.
+## 04 — See it in a minute
 
-## Verification
+The [quickstart](../../examples/CommandAi.QuickStart/Program.cs) constructs both identifier and literal-text values and round-trips them through the proposal codec.
 
-The focused test suite is [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs). The current quickstart is [Program.cs](../../examples/CommandAi.QuickStart/Program.cs). These pages are human-authored and source-checked; they are not generated from reflection or a compiler AST.
+## 05 — Choose your next step
 
-## Related documentation
-
-- [Problem domain](../PROBLEM_DOMAIN.md)
-- [Architecture](../ARCHITECTURE.md)
-- [Theory and wire format](../THEORY.md)
-- [Companion UML and use cases](../UML/CommandValueKindUML.md)
+See [CommandValue](CommandValue.md), [UML and use cases](../UML/CommandValueKindUML.md), and [wire architecture](../ARCHITECTURE.md).
 
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
