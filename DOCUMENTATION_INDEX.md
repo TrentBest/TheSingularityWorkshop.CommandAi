@@ -10,16 +10,16 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Goal | Read |
 |---|---|
 | Understand the problem and boundaries | [README](README.md) · [Problem domain](docs/PROBLEM_DOMAIN.md) · [Domain completeness](docs/DOMAIN_COMPLETENESS.md) |
-| Understand command theory and atomicity | [Theory](docs/THEORY.md) |
+| Understand command theory and atomicity | [Theory overview](docs/THEORY.md) · [Theory learning path](docs/theory/README.md) |
 | Understand policy, authority, approval, disclosure, and execution ownership | [Governed command lifecycle](docs/GOVERNED_COMMAND_LIFECYCLE.md) |
 | Use the current API and wire format | [Usage guide](docs/USAGE.md) |
 | Understand package responsibilities | [Architecture](docs/ARCHITECTURE.md) · [AI series](docs/AI_SERIES.md) |
 | Understand the StarCraft II / SingularityBot integration concept | [SingularityBot integration](docs/SINGULARITYBOT_INTEGRATION.md) · [LLM proposal quickstart](examples/CommandAi.SingularityBot.QuickStart/README.md) |
 | Extend the generic builder | [Builder integration](docs/BUILDER_INTEGRATION.md) |
 | Review historical compatibility notes | [Legacy reference](docs/LEGACY_COMPATIBILITY.md) |
-| Review current maturity and evidence | [Status](docs/REFLECTION.md) |
+| Review current maturity and evidence | [Status](docs/REFLECTION.md) · [Documentation conformance](docs/DOCUMENTATION_CONFORMANCE.md) |
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
-| Inspect source-backed types and diagrams | [Type guides](docs/types/) · [UML](docs/UML/) |
+| Inspect source-backed types and diagrams | [Type guides](docs/types/) · [UML](docs/UML/) · [Address-space family](docs/types/CommandExchange.md) |
 | Read agent instructions | [AGENTS.md](AGENTS.md) |
 | Shared documentation rules | [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md) |
 
