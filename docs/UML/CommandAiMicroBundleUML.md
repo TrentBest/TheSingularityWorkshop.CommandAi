@@ -44,3 +44,8 @@ classDiagram
 ## Limits
 
 The adapter does not resolve external dependencies, retrieve remote content, authorize proposals, or execute commands. See [bundle guide](../microbundles/CommandAiMicroBundle.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
