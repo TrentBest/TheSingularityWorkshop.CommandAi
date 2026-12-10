@@ -50,3 +50,8 @@ classDiagram
 ## Limits
 
 The diagram is a static relationship model. It does not imply execution order or authorization. See [type guide](../types/CommandProposal.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
