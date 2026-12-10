@@ -23,11 +23,11 @@ Null lifecycle contexts are rejected. Codec argument/format/resource failures pr
 
 ## Evidence and status
 
-**Implemented / package-consumer tested.** See [bundle source](../../../../microbundle/CommandAiMicroBundle.cs), [package-only consumer](../../../../examples/CommandAi.MicroBundle.QuickStart/Program.cs), and [bundle inventory](../../../MICROBUNDLE_INVENTORY.md).
+**Implemented / package-consumer tested.** See [bundle source](../../../microbundle/CommandAiMicroBundle.cs), [package-only consumer](../../../examples/CommandAi.MicroBundle.QuickStart/Program.cs), and [bundle inventory](../../MICROBUNDLE_INVENTORY.md).
 
 ## Related views
 
-[MicroBundle UML](../CommandAiMicroBundleUML.md) · [MicroBundle package guide](../../../microbundles/CommandAiMicroBundle.md)
+[MicroBundle UML](../CommandAiMicroBundleUML.md) · [MicroBundle package guide](../../microbundles/CommandAiMicroBundle.md)
 
 
 ---
