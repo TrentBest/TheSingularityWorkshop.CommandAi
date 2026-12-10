@@ -37,6 +37,14 @@ The Console's five technical stations remain available after arrival: Declare, R
 
 A navigation link is not an integration claim. The local browser response fixture is not live provider output, actual execution of the .NET codec, a production runtime adapter, or host dispatch.
 
+## Command Foundry — graph-programmed robot floor
+
+The immersive companion destination is `factory.html`. It introduces a local robot assembly bay where visitors compose a directed node graph from the selected robot's exposed action set, connect the actions, validate the path, and run the graph. The robot's station movement, product stages, progress meter, and trace are driven by the graph interpreter. The first mission assembles a field beacon through six ordered actions: fetch chassis, drill mounts, weld frame, install core, quality check, and package product.
+
+The scene uses CSS perspective and 3D transforms rather than an external rendering engine. The factory is deliberately a bounded browser simulation: it does not invoke the .NET CommandAi codec, a provider, a physical robot, FSM_Execution, host authorization, or remote dispatch. Its graph interpreter is a teaching adapter, not a new CommandAi/1 feature. CommandAi's current proposal contract preserves ordered atomic intent but does not define arbitrary graph topology, branches, loops, or parallel execution. The broader program-composition and execution-plan direction remains AppAi's future domain; host execution and authority remain with FSM_Execution / the consuming application.
+
+The graph is currently a single-path introductory challenge, not a complete visual programming language. Later levels can introduce multiple robots, dependency edges, branch conditions, resource contention, parallel stations, recovery paths, and multi-product scheduling—but those should be introduced only alongside explicit application/orchestrator contracts and deterministic simulation evidence. Accessibility remains a requirement: the graph is built with semantic buttons and keyboard operation; reduced-motion preferences suppress decorative motion.
+
 ## Evidence and publication
 
 - **Latest validated Exchange Console source:** [`e294db8f1cd0400f5f149622ef0e0ae4f1337705`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/e294db8f1cd0400f5f149622ef0e0ae4f1337705) on `development`.
