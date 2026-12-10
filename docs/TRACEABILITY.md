@@ -1,0 +1,45 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
+# CommandAi requirement and test traceability
+
+## 01 — Scope
+
+This is a manually maintained traceability matrix from key public guarantees to implementation, tests, examples, and CI. It is not generated code coverage or a formal proof.
+
+## 02 — Why keep the links explicit?
+
+A passing test suite proves only the cases it exercises. This matrix lets maintainers see which contract claims have direct regression evidence and where source review or broader consumer proof is still needed.
+
+## 03 — Traceability matrix
+
+| Requirement / invariant | Owning implementation | Verification evidence | Evidence status |
+|---|---|---|---|
+| Compact CommandAi/1 proposal round-trip and ordered typed arguments | `CommandAiTextCodec`, `CommandProposal` | [CommandAiTextCodecTests](../tests/CommandAi.Tests/CommandAiTextCodecTests.cs), [quickstart](../examples/CommandAi.QuickStart/Program.cs) | Built/tested in CI |
+| Enriched atomic-command round-trip and mixed compact/enriched ordering | `CommandInstruction`, `CommandProposal`, `CommandAiTextCodec` | [CommandAiTextCodecTests](../tests/CommandAi.Tests/CommandAiTextCodecTests.cs), [builder integration](BUILDER_INTEGRATION.md) | Built/tested in CI |
+| Grammar body bytes are bounded, copied, and preserved without interpretation | `CommandGrammarBody`, proposal codec | [CommandGrammarBodyTests](../tests/CommandAi.Tests/CommandGrammarBodyTests.cs) | Built/tested in CI |
+| Proposal-wide command, literal, and body aggregate limits | `CommandProposal`, `CommandLimits` | [CommandAiTextCodecTests](../tests/CommandAi.Tests/CommandAiTextCodecTests.cs), [CommandGrammarBodyTests](../tests/CommandAi.Tests/CommandGrammarBodyTests.cs) | Built/tested in CI |
+| Exchange descriptors and inputs form an immutable typed snapshot | `CommandAddressDescriptor`, `CommandAddressSpace`, `CommandExchange` | [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs), [quickstart](../examples/CommandAi.QuickStart/Program.cs) | Built/tested in CI |
+| Responses require writable slots, correct kinds, unique values, and required outputs | `CommandResponse`, `CommandExchange.ValidateValues` | [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs) | Built/tested in CI |
+| Response correlation requires matching GUID and exact ordered descriptor snapshot | `CommandResponse.ValidateFor` | [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs) | Built/tested in CI |
+| Exchange/response JSON rejects malformed, duplicate, unknown, and over-limit data | `CommandExchangeTextCodec` | [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs) | Built/tested in CI |
+| Optional MicroBundle adapter exposes stable provider and delegates codec only | `CommandAiMicroBundle` | [package-only quickstart](../examples/CommandAi.MicroBundle.QuickStart/Program.cs), [adapter source](../microbundle/CommandAiMicroBundle.cs), [build workflow](../.github/workflows/build.yml) | Package restore/build/run verified in CI |
+| Exchange Console preserves accessible arrival and static fallback | Pages fixture | [Playwright suite](../tests/pages/exchange-console.spec.js), [Pages experience](PAGES_EXPERIENCE.md) | 5 browser tests passed on CI #646; newer docs-only changes require fresh exact-head CI |
+
+## 04 — What this matrix does not prove
+
+- It does not prove grammar validity, application-domain semantics, live-state truth, authorization, replay enforcement, or execution.
+- It does not prove every public member or branch is covered by tests.
+- It does not turn package-only consumer tests into a full MicroBundle host integration test.
+- It does not prove the current Pages artifact is deployed or that the deployed public route matches `development`.
+- It is manually maintained; CI currently verifies index links and companion-page presence, not every row's semantic accuracy.
+
+## 05 — Next step
+
+When adding a public contract, add its source/test mapping here, update the type and UML indexes, add or update a use case where a user goal changes, and keep the conformance inventory honest.
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
