@@ -3,18 +3,27 @@
 
 # CommandProposal
 
-An immutable, non-empty ordered collection of `CommandInstruction` records plus the protocol version.
+## 01 — What it is
 
-## Contract
+An immutable, non-empty, ordered collection of compact or enriched `CommandInstruction` values under the `CommandAi/1` protocol identity.
 
-- CurrentProtocolVersion is `CommandAi/1`.
-- Commands preserve insertion order.
-- The proposal enforces the source-defined maximum command count.
-- Empty proposals and unsupported protocol versions are rejected.
+## 02 — Why it exists
 
-A proposal is an ordered representation, not a transaction or workflow. It does not imply dependency, rollback, retry, or all-or-nothing execution.
+A proposal packages one or more candidate actions into a bounded representation that a consuming host can inspect. It does not imply that the actions form a transaction, workflow, dependency chain, or authorized batch.
 
-Source: [CommandProposal.cs](../../CommandProposal.cs). Related: CommandInstruction, CommandLimits, CommandAiTextCodec.
+## 03 — How it works
+
+Construction snapshots the command sequence, requires at least one command, enforces `CommandLimits.MaxCommands`, and rejects null entries. It also enforces aggregate literal and opaque GrammarAi body-byte limits and rejects duplicate enriched command IDs or idempotency identities within one proposal. Compact and enriched instructions may coexist in order.
+
+Source: [CommandProposal.cs](../../CommandProposal.cs). Related: [CommandInstruction](CommandInstruction.md), [CommandLimits](CommandLimits.md), [CommandAiTextCodec](CommandAiTextCodec.md).
+
+## 04 — See it in a minute
+
+Run [CommandAi.QuickStart](../../examples/CommandAi.QuickStart/Program.cs) to construct, encode, decode, and inspect a mixed compact/enriched proposal.
+
+## 05 — Choose your next step
+
+See [proposal UML and use cases](../UML/CommandProposalUML.md), [theory](../THEORY.md), and [wire usage](../USAGE.md).
 
 ---
 
