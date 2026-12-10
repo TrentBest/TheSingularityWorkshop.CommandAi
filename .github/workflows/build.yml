@@ -96,6 +96,67 @@ jobs:
               sys.exit(1)
           print('Validated CommandAi, consuming-application, CiAi, and FSM_Execution ownership boundaries.')
           PY
+      - name: Verify Sith policy badge generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          cd "$temp_dir"
+          python3 "$GITHUB_WORKSPACE/scripts/generate_sith_policy_badge.py" '["development","master"]' "TrentBest/TheSingularityWorkshop.CommandAi" "test-run" "test-commit"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          evidence = json.loads(Path("assets/sith-policy.json").read_text(encoding="utf-8"))
+          svg = Path("assets/sith-policy.svg").read_text(encoding="utf-8")
+          assert evidence["status"] == "COMPLIANT"
+          assert evidence["actual_branches"] == ["development", "master"]
+          assert "THE DUEL CONTINUES" in svg
+          assert "prefers-reduced-motion" in svg
+          PY
+          python3 "$GITHUB_WORKSPACE/scripts/generate_sith_policy_badge.py" '["development","master","work/example"]' "TrentBest/TheSingularityWorkshop.CommandAi" "test-run" "test-commit"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          evidence = json.loads(Path("assets/sith-policy.json").read_text(encoding="utf-8"))
+          svg = Path("assets/sith-policy.svg").read_text(encoding="utf-8")
+          assert evidence["status"] == "NON-COMPLIANT"
+          assert evidence["branch_count"] == 3
+          assert "THE TRAINING GROUND IS EMPTY" in svg
+          PY
+      - name: Verify FSM_COS documentation conformance entrypoints
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "docs/DOCUMENTATION_CONFORMANCE.md",
+              "docs/theory/README.md",
+              "docs/types/CommandAddressDescriptor.md",
+              "docs/types/CommandAddressSpace.md",
+              "docs/types/CommandAddressValue.md",
+              "docs/types/CommandExchange.md",
+              "docs/types/CommandResponse.md",
+              "docs/types/CommandExchangeTextCodec.md",
+              "docs/UML/CommandAddressDescriptorUML.md",
+              "docs/UML/CommandAddressSpaceUML.md",
+              "docs/UML/CommandAddressValueUML.md",
+              "docs/UML/CommandExchangeUML.md",
+              "docs/UML/CommandResponseUML.md",
+              "docs/UML/CommandExchangeTextCodecUML.md",
+          ]
+          missing = [path for path in required if not Path(path).is_file()]
+          instruction = Path("docs/types/CommandInstruction.md").read_text(encoding="utf-8")
+          builder = Path("docs/types/CommandInstructionBuilder.md").read_text(encoding="utf-8")
+          if "does not carry command GUID" in instruction or "does not accept command GUID" in builder:
+              missing.append("stale compact-only CommandInstruction documentation")
+          if missing:
+              print("Documentation conformance check failed:", missing)
+              sys.exit(1)
+          print(f"Validated {len(required)} conformance entrypoints and current enriched-command documentation.")
+          PY
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
