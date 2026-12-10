@@ -30,8 +30,8 @@ flowchart TD
 
 ## Source and evidence
 
-- [CommandExchange.cs](../../../../CommandExchange.cs)
-- [CommandExchangeTextCodecTests.cs](../../../../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs)
+- [CommandExchange.cs](../../../CommandExchange.cs)
+- [CommandExchangeTextCodecTests.cs](../../../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs)
 
 ## Limits
 
