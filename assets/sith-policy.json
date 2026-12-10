@@ -1,0 +1,23 @@
+{
+  "repository": "TrentBest/TheSingularityWorkshop.CommandAi",
+  "policy": "exactly-master-and-development",
+  "required_branches": [
+    "development",
+    "master"
+  ],
+  "actual_branches": [
+    "chore/retire-fsm-foundry-reference",
+    "development",
+    "docs/commandai-ecosystem-adoption-assessment",
+    "master",
+    "work/commandai-enriched-v1-current-development-integration",
+    "work/commandai-enriched-v1-development-integration",
+    "work/commandai-enriched-v1-integration",
+    "work/enriched-atomic-command-v1"
+  ],
+  "branch_count": 8,
+  "status": "NON-COMPLIANT",
+  "evaluated_at": "2026-12-09T17:31:00-08:00",
+  "workflow_run": "",
+  "triggering_commit": ""
+}
