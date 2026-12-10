@@ -34,10 +34,10 @@ flowchart TD
 
 ## Source and evidence
 
-- [CommandAiTextCodec.cs](../../../../CommandAiTextCodec.cs)
-- [CommandProposal.cs](../../../../CommandProposal.cs)
-- [CommandLimits.cs](../../../../CommandLimits.cs)
-- [CommandAiTextCodecTests.cs](../../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs)
+- [CommandAiTextCodec.cs](../../../CommandAiTextCodec.cs)
+- [CommandProposal.cs](../../../CommandProposal.cs)
+- [CommandLimits.cs](../../../CommandLimits.cs)
+- [CommandAiTextCodecTests.cs](../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs)
 
 ## Limits
 
