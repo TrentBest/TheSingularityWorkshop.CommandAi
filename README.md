@@ -48,6 +48,7 @@ The quickstart demonstrates compact and enriched atomic commands in one ordered 
 - [Theory learning path](docs/theory/README.md)
 - [Problem domain](docs/PROBLEM_DOMAIN.md)
 - [Domain completeness and ownership](docs/DOMAIN_COMPLETENESS.md)
+- [Static complexity and resource analysis](docs/COMPLEXITY.md)
 - [Theory and wire contract](docs/THEORY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Usage guide](docs/USAGE.md)
