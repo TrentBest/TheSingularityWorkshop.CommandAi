@@ -3,35 +3,36 @@
 
 # CommandProposalBuilder — UML neighborhood and use cases
 
+> Provenance: human-authored, source-checked against `CommandProposalBuilder.cs`; not generated AST or runtime trace.
+
 ~~~mermaid
 classDiagram
+  class ConsumerApplication
   class CommandProposalBuilder {
     +AddCommand(ulong, Action)
+    +AddCommand(Guid, ulong, CommandValue, CommandValue, string, CommandOutcomeContract, Action)
     +Build() CommandProposal
   }
-  class CommandInstructionBuilder {
-    +WithIdentifier(ulong, ulong)
-    +WithText(ulong, string)
-    +WithValue(ulong, CommandValue)
-    +Build() CommandInstruction
-  }
-  CommandProposalBuilder --> CommandInstructionBuilder : scopes authoring
-  CommandProposalBuilder --> CommandProposal : snapshots
-  CommandInstructionBuilder --> CommandInstruction : builds
+  class CommandInstructionBuilder
+  class CommandProposal
+  ConsumerApplication ..> CommandProposalBuilder : composes intent
+  CommandProposalBuilder ..> CommandInstructionBuilder : configures each command
+  CommandProposalBuilder --> CommandProposal : immutable snapshot
 ~~~
+
+## Source-supported relationships
+
+- Target: [CommandProposalBuilder.cs](../../CommandProposalBuilder.cs).
+- Builder: [CommandInstructionBuilder](../types/CommandInstructionBuilder.md).
+- Output: [CommandProposal](../types/CommandProposal.md).
+- Package: CommandAi.
 
 ## Use cases
 
-- Add ordered atomic commands to a proposal.
-- Configure action IDs and typed parameter values.
-- Build a non-empty immutable proposal.
-- Encode the proposal using CommandAiTextCodec and the CommandAi/1 wire contract.
+- Add a compact command with action ID and optional builder callback.
+- Add an enriched atomic command with explicit command ID, target, scope, idempotency key, and outcome contract.
+- Build an immutable proposal snapshot.
 
-The builder creates representation only. Host-owned extensions supply named operations and trusted identity mappings; the host retains semantic validation, policy, authorization, and execution.
+## Limits
 
-Source: [CommandProposalBuilder.cs](../../CommandProposalBuilder.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+The builder does not supply application-specific action names or semantic validation. It is mutable and not thread-safe. See [type guide](../types/CommandProposalBuilder.md).
