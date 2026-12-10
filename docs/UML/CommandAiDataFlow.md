@@ -36,6 +36,12 @@ flowchart TD
 - Decoded values remain untrusted until the host performs semantic and policy checks.
 - Actual outcomes and broader causal provenance belong to ProtocolAi/runtime, not the expected-outcome declaration in a proposal.
 
+## Source and evidence
+
+- Proposal model and codec: [CommandProposal.cs](../../CommandProposal.cs), [CommandInstruction.cs](../../CommandInstruction.cs), [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs).
+- Address-space model and codec: [CommandExchange.cs](../../CommandExchange.cs), [CommandExchangeTextCodec.cs](../../CommandExchangeTextCodec.cs).
+- Trust and ownership: [domain completeness](../DOMAIN_COMPLETENESS.md), [architecture](../ARCHITECTURE.md).
+
 ## Limits
 
 The external transport is shown as an integration boundary, not a CommandAi implementation. No database, event store, provider call, memory access, or runtime trace is represented.
