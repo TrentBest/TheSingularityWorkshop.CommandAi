@@ -23,7 +23,7 @@ Invalid IDs, missing required enriched fields, duplicate parameter/command/idemp
 
 ## Evidence and status
 
-**Implemented / source-checked / tested.** See [builder source](../../../../CommandProposalBuilder.cs), [instruction builder](../../../../CommandInstructionBuilder.cs), [proposal tests](../../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs), and [opaque-body tests](../../../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs).
+**Implemented / source-checked / tested.** See [builder source](../../../CommandProposalBuilder.cs), [instruction builder](../../../CommandInstructionBuilder.cs), [proposal tests](../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs), and [opaque-body tests](../../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs).
 
 ## Related views
 
