@@ -3,58 +3,35 @@
 
 # CommandArgument — UML neighborhood and use cases
 
-> **Target:** public sealed record CommandArgument. The relationships below are authored from the current source and identify source-level structure; they are not runtime traces or generated UML.
+> Provenance: human-authored, source-checked against `CommandArgument.cs`; not compiler-generated or a runtime trace.
 
-## Neighborhood
+~~~mermaid
+classDiagram
+  class CommandInstruction
+  class CommandArgument {
+    +ulong ParameterId
+    +CommandValue Value
+  }
+  class CommandValue
+  class CommandLimits
+  CommandInstruction o-- CommandArgument : ordered parameters
+  CommandArgument --> CommandValue : typed value
+  CommandArgument ..> CommandLimits : argument/text bounds
+~~~
 
-```mermaid
-flowchart TD
-  C[Consumers and related types] --> T[CommandArgument]
-  T --> D[Declared contract and dependencies]
-  T -.-> H[Host policy remains external]
-```
+## Source-supported relationships
 
-### Source-supported relationships
-
-- **Target source:** [CommandArgument.cs](../../CommandArgument.cs).
-- **Related types and consumers:** CommandInstruction.cs; CommandAiTextCodec.cs.
-- **Package reference:** CommandAi core targets .NET 8 and has no runtime project reference to ProtocolAi, GrammarAi, or HeadlessAi.
-- **Provenance:** current C# declaration and repository references; no compiler-generated relationship inventory is claimed.
+- Target: [CommandArgument.cs](../../CommandArgument.cs).
+- User: [CommandInstruction](../types/CommandInstruction.md).
+- Dependency: [CommandValue](../types/CommandValue.md).
+- Package: CommandAi.
 
 ## Use cases
 
-### UC-1 — Consume a proposed command safely
+- Pair a positive parameter identity with a non-null typed value.
+- Preserve the parameter's position in the command's ordered argument list.
+- Reject duplicate parameter IDs at the enclosing instruction boundary.
 
-- **Actor:** host application.
-- **Goal:** inspect a command proposal without confusing decoding with authorization.
-- **Trigger:** the host receives a candidate CommandAi envelope.
-- **Preconditions:** the host selects the expected CommandAi protocol version and trusted vocabulary.
-- **Outcome:** a parsed representation is available for host-owned validation; no side effect occurs in CommandAi.
-- **Failure/alternative:** malformed input or unsupported versions are rejected; the host logs/rejects the proposal rather than silently reinterpreting it.
-- **Evidence/status:** source-authored use case grounded in the current codec and domain boundary; no automatic use-case inference is claimed.
+## Limits
 
-### UC-2 — Inspect or encode a proposal in a test/example
-
-- **Actor:** package consumer or test.
-- **Goal:** create a deterministic representation and verify round-trip behavior.
-- **Trigger:** a consumer constructs the typed model and calls the codec.
-- **Outcome:** a versioned text envelope can be inspected or decoded.
-- **Failure/alternative:** invalid IDs, duplicate parameters, empty proposals, or malformed literals are rejected.
-- **Evidence/status:** source-checked against the quickstart and test suite; actual CI status is reported by the repository workflow.
-
-## Detail levels
-
-- **Collapsed:** CommandArgument and declaration kind.
-- **Contract:** the public members and their argument/return types are defined by the source file.
-- **Implementation:** see the source link above; this static Markdown page does not provide interactive expansion.
-
-## Related pages
-
-- [Type page](../types/CommandArgument.md)
-- [Problem domain](../PROBLEM_DOMAIN.md)
-- [Shared documentation standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md)
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+The parameter ID is opaque and application-defined. It is not a parameter schema or permission. See [type guide](../types/CommandArgument.md).
