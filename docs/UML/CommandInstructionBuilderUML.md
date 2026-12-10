@@ -3,30 +3,43 @@
 
 # CommandInstructionBuilder — UML neighborhood and use cases
 
+> Provenance: human-authored, source-checked against `CommandInstructionBuilder.cs`; mutable builder state is not immutable proposal state.
+
 ~~~mermaid
 classDiagram
+  class CommandProposalBuilder
   class CommandInstructionBuilder {
-    -ulong actionId
-    -List~CommandArgument~ arguments
     +WithIdentifier(ulong, ulong)
     +WithText(ulong, string)
     +WithValue(ulong, CommandValue)
+    +WithPrecondition(string, string)
+    +WithGrammarBody(CommandGrammarBody)
     +Build() CommandInstruction
   }
+  class CommandInstruction
+  class CommandArgument
+  class CommandPrecondition
+  class CommandGrammarBody
+  CommandProposalBuilder ..> CommandInstructionBuilder : configures
+  CommandInstructionBuilder ..> CommandArgument : accumulates
+  CommandInstructionBuilder ..> CommandPrecondition : enriched-only
+  CommandInstructionBuilder --> CommandGrammarBody : optional enriched body
   CommandInstructionBuilder --> CommandInstruction : immutable snapshot
 ~~~
 
+## Source-supported relationships
+
+- Target: [CommandInstructionBuilder.cs](../../CommandInstructionBuilder.cs).
+- User: [CommandProposalBuilder](../types/CommandProposalBuilder.md).
+- Output: [CommandInstruction](../types/CommandInstruction.md).
+- Package: CommandAi.
+
 ## Use cases
 
-- Add a positive action identity.
-- Add ordered parameters as integer identifiers or literal text.
-- Build a validated immutable command instruction.
+- Build a compact instruction using action ID and typed arguments.
+- Build an enriched instruction using command ID, target, scope, idempotency identity, and expected-outcome contract.
+- Add preconditions or an opaque GrammarAi body only to an enriched builder.
 
-The builder does not accept command GUID, target/scope, idempotency, preconditions, or expected-outcome metadata in the approved /1 model.
+## Limits
 
-Source: [CommandInstructionBuilder.cs](../../CommandInstructionBuilder.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+The builder is mutable and not thread-safe. It does not validate domain semantics or grant authority. See [type guide](../types/CommandInstructionBuilder.md).
