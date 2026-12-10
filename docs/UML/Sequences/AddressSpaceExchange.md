@@ -31,10 +31,10 @@ sequenceDiagram
 
 ## Source and evidence
 
-- [CommandExchange.cs](../../../../CommandExchange.cs)
-- [CommandExchangeTextCodec.cs](../../../../CommandExchangeTextCodec.cs)
-- [CommandExchangeTextCodecTests.cs](../../../../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs)
-- [Architecture](../../../ARCHITECTURE.md)
+- [CommandExchange.cs](../../../CommandExchange.cs)
+- [CommandExchangeTextCodec.cs](../../../CommandExchangeTextCodec.cs)
+- [CommandExchangeTextCodecTests.cs](../../../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs)
+- [Architecture](../../ARCHITECTURE.md)
 
 ## Limits
 
