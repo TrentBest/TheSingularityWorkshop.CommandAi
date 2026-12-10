@@ -76,6 +76,14 @@ The regression suite verifies that `CommandResponse.ValidateFor` rejects both a 
 - **AppAi (future):** composition of application programs, chaining, branching, and execution-plan representation.
 - **FSM_Execution / consuming host:** resolve identities against trusted capabilities and live state; policy, authorization, approval, replay/delivery, scheduling, dispatch, execution, lifecycle, and persistence. FSM_Execution is the current name for the former FSM_Foundry role.
 
+## 4.1. Interactive factory teaching model
+
+The Command Foundry Pages experience includes a local robot-factory simulation. It exposes a finite action set and lets a visitor author a directed, single-path graph that drives a simulated robot through a product cycle. This is an application-owned teaching adapter, not part of the CommandAi/1 wire contract or core library.
+
+The current atomic proposal model preserves ordered compact/enriched command entries. It does not represent arbitrary graph nodes, graph edges, branching, loops, parallel execution, scheduling, or resource arbitration. The browser's graph interpreter is therefore explicitly illustrative and must not be cited as evidence that CommandAi can execute a graph or that the .NET codec has been invoked. A future application/orchestration layer such as AppAi may own program composition and execution-plan representation; consuming applications and FSM_Execution / their trusted hosts retain capability resolution, policy, authorization, scheduling, dispatch, execution, lifecycle, persistence, and actual outcomes.
+
+The first factory mission is intentionally constrained to one robot, six distinct actions, five directed edges, and one deterministic production order. Its local simulation can demonstrate graph validation and visual state progression, but not physical safety, concurrency, live robot control, or production throughput. Multi-robot factories, branches, loops, shared resources, and parallel stations require explicit semantics and tests before being presented as implemented capabilities.
+
 ## 5. Deliberate exclusions
 
 CommandAi does not dereference application addresses, read/write live memory, evaluate business semantics or preconditions, resolve capability names, authorize, execute, persist, transport to endpoints, or orchestrate workflows. It does not guarantee retries, cancellation, idempotent handling, atomicity, or exactly-once delivery.
