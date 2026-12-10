@@ -13,7 +13,18 @@ The descriptor lets an application disclose a narrow, typed contract instead of 
 
 ## 03 — How it works
 
-The descriptor carries a positive `AddressId`, name, access direction, value kind, required-input/output flags, optional description, and optional paired GrammarAi definition/schema identifiers. Grammar metadata remains opaque to CommandAi. Read/write permissions constrain the shape of exchange values; they do not grant access to host memory.
+| Member | Contract |
+|---|---|
+| `AddressId` | Positive `ulong`; zero is rejected |
+| `Name` | Required non-whitespace text; maximum 256 characters |
+| `Access` | `Read`, `Write`, or `ReadWrite`; empty/unknown flag bits are rejected |
+| `ValueKind` | `IntegerIdentifier` or `LiteralText` |
+| `RequiredInput` | If true, the slot must be readable and supplied by the exchange |
+| `RequiredOutput` | If true, the slot must be writable and supplied by the response |
+| `Description` | Optional text; maximum 4,096 characters |
+| `GrammarDefinitionId` + `GrammarSchemaVersion` | Optional pair; both must be supplied together and be positive. Opaque to CommandAi. |
+
+Grammar metadata remains opaque to CommandAi. Read/write declarations constrain the shape of exchange values; they do not grant access to host memory.
 
 Source: [CommandExchange.cs](../../CommandExchange.cs). Related: [CommandAddressSpace](CommandAddressSpace.md), [CommandAddressValue](CommandAddressValue.md), [CommandValue](CommandValue.md).
 
@@ -24,7 +35,6 @@ The [address-space quickstart](../../examples/CommandAi.QuickStart/Program.cs) d
 ## 05 — Choose your next step
 
 See [address-space UML and use cases](../UML/CommandAddressDescriptorUML.md), [architecture](../ARCHITECTURE.md), and [domain completeness](../DOMAIN_COMPLETENESS.md).
-
 
 ---
 
