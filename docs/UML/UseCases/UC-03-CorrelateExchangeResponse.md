@@ -23,7 +23,7 @@ Unknown/duplicate addresses, wrong access direction, mismatched value kind, miss
 
 ## Evidence and status
 
-**Implemented / tested.** See [exchange source](../../../../CommandExchange.cs), [exchange codec](../../../../CommandExchangeTextCodec.cs), and [exchange tests](../../../../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs).
+**Implemented / tested.** See [exchange source](../../../CommandExchange.cs), [exchange codec](../../../CommandExchangeTextCodec.cs), and [exchange tests](../../../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs).
 
 ## Related views
 
