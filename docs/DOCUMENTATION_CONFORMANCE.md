@@ -33,7 +33,7 @@ A polished README or green build is not proof that the documentation set is comp
 | Pages experience | Applicable | **Implemented; live publication pending** | Exchange Console has skip/replay, reduced motion, keyboard support, static fallback, and pinned Chromium acceptance. Artifact validation is not a deployment. |
 | StoryBuilder continuity | Applicable | **Pending external owner decision** | StoryBuilder owns canonical destination ID and placement; CommandAi does not invent either. |
 | SURPS participation badge | Not applicable at present | **Not enrolled** | No `.surps/participation.json`, owned SURPS book catalogue, descriptors, or covers were found. Do not add a participation badge or imply SURPS authorship without an actual contribution and manifest. |
-| Sith branch-policy badge | Applicable by repository convention | **Added** | The badge reports the live exact-two-branch rule. Current inventory has eight branches, so it must show non-compliance until the owner reconciles branches. No branch is deleted by this workflow. |
+| Sith branch-policy badge | Applicable by repository convention | **Added** | The badge reports the exact-two-branch rule from the last successful inventory evaluation. Pushes that change the badge generator/assets and manual workflow dispatch refresh it; dispatch again after owner-managed branch changes. Current inventory has eight branches, so it correctly shows non-compliance. No branch is deleted by this workflow. |
 
 ## 04 — Verification and evidence classes
 
