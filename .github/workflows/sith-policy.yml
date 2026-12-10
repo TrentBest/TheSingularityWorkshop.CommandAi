@@ -1,0 +1,65 @@
+name: Sith Policy
+
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sith-policy-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    name: Evaluate permanent branch policy
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the active development branch
+        uses: actions/checkout@v7
+        with:
+          ref: development
+          fetch-depth: 0
+
+      - name: Read the complete branch inventory and regenerate the badge
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          branches_json="$(gh api --paginate "repos/$GH_REPO/branches?per_page=100" --jq '.[].name' | jq -R . | jq -s -c '.')"
+          python3 scripts/generate_sith_policy_badge.py "$branches_json" "$GH_REPO" "$GITHUB_RUN_ID" "$GITHUB_SHA"
+          status="$(python3 -c 'import json; print(json.load(open("assets/sith-policy.json", encoding="utf-8"))["status"])')"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sith-policy.svg assets/sith-policy.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh Sith policy evidence"
+            git push origin HEAD:development
+          fi
+
+          {
+            echo "## Sith Policy: $status"
+            echo
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          evidence = json.loads(Path("assets/sith-policy.json").read_text(encoding="utf-8"))
+          print("- Required branches: `master`, `development`")
+          print(f"- Actual branch count: {evidence['branch_count']}")
+          print("- Actual branches:")
+          for branch in evidence["actual_branches"]:
+              print(f"  - `{branch}`")
+          print(f"- Evaluated: {evidence['evaluated_at']}")
+          PY
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$status" != "COMPLIANT" ]]; then
+            echo "::error::Sith Policy requires exactly master and development; status is $status."
+            exit 1
+          fi
