@@ -37,3 +37,16 @@ test('factory refuses an incomplete graph and supports keyboard-accessible actio
   await expect(page.locator('.node')).toHaveCount(0);
   await expect(page.locator('#empty-hint')).toBeVisible();
 });
+
+test('factory fits a narrow mobile viewport without horizontal overflow', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(`${baseURL}/factory.html`);
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  await expect(page.locator('#run')).toBeDisabled();
+  await context.close();
+});
