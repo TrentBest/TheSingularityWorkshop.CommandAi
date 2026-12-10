@@ -3,28 +3,29 @@
 
 # CommandAiTextCodec — UML neighborhood and use cases
 
+> Provenance: human-authored, source-checked against `CommandAiTextCodec.cs`; not a parser AST or runtime trace.
+
 ~~~mermaid
 flowchart TD
-  I[Untrusted CommandAi/1 envelope] --> C[CommandAiTextCodec]
-  C --> P[CommandProposal]
-  P --> A[Ordered CommandInstruction records]
-  A --> M[Action identity and typed arguments]
-  P -.-> H[Host validation and authorization remain external]
+  Wire[Untrusted CommandAi/1 envelope] --> Codec[CommandAiTextCodec]
+  Codec --> Proposal[CommandProposal]
+  Proposal --> Compact[Compact Command entries]
+  Proposal --> Enriched[Enriched AtomicCommand JSON entries]
+  Enriched --> Body[Optional bounded opaque GrammarAi body]
+  Codec --> Reject[Malformed, ambiguous, or over-limit input rejected]
+  Proposal -.-> Host[Host owns meaning, policy, authorization, execution]
 ~~~
 
 ## Contract
 
-The codec reads and writes the line-oriented CommandAi/1 envelope. Encoding uses LF line separators on every platform; decoding accepts LF and CRLF input, removes empty lines and trims remaining lines; whitespace-only lines are ignored as entries but still count toward the maximum-line guard. A command line contains a positive action identifier followed by ordered parameter/value pairs. Values are positive integer identifiers or JSON-quoted literal strings.
+The proposal codec reads and writes compact `Command=` entries and enriched `AtomicCommand=` JSON entries within `CommandAi/1`. Both forms preserve proposal order. The enriched form carries explicit command identity, target/scope, idempotency identity, expected-outcome shape, optional preconditions, and an optional bounded opaque GrammarAi body. Older compact-only readers must be upgraded before enriched entries are emitted to them.
 
 ## Use cases
 
-- Decode an untrusted envelope into bounded immutable data for host validation.
-- Encode a constructed proposal for transport or inspection.
-- Reject malformed envelopes, unsupported versions, duplicate declarations/parameters, invalid identifiers, and resource-limit violations.
+- Decode untrusted proposal text into bounded immutable data.
+- Encode compact, enriched, or mixed proposals.
+- Reject malformed or over-limit content without making authorization decisions.
 
-Source: [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs). Parsing does not authorize or execute.
+## Evidence and limits
 
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+Source: [CommandAiTextCodec.cs](../../CommandAiTextCodec.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs) and [CommandGrammarBodyTests.cs](../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs). Decoding proves structural representability only; it does not resolve domain IDs, validate grammar bodies, authorize, or execute.
