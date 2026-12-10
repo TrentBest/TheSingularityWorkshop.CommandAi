@@ -80,6 +80,14 @@ def main() -> int:
     count = len(branches)
     detail = "2 branches · master + development" if status == "COMPLIANT" else f"{count} branches · exactly 2 required"
     run_id = sys.argv[3]
+    evidence_path = Path("assets/sith-policy.json")
+    previous = {}
+    if evidence_path.exists():
+        try:
+            previous = json.loads(evidence_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+    unchanged = previous.get("actual_branches") == branches and previous.get("status") == status
     evidence = {
         "repository": sys.argv[2],
         "policy": "exactly-master-and-development",
@@ -87,12 +95,12 @@ def main() -> int:
         "actual_branches": branches,
         "branch_count": count,
         "status": status,
-        "evaluated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "workflow_run": f"https://github.com/{sys.argv[2]}/actions/runs/{run_id}",
-        "triggering_commit": sys.argv[4],
+        "evaluated_at": previous.get("evaluated_at") if unchanged else datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "workflow_run": previous.get("workflow_run") if unchanged else f"https://github.com/{sys.argv[2]}/actions/runs/{run_id}",
+        "triggering_commit": previous.get("triggering_commit") if unchanged else sys.argv[4],
     }
     Path("assets").mkdir(parents=True, exist_ok=True)
-    Path("assets/sith-policy.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    evidence_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     Path("assets/sith-policy.svg").write_text(render_svg(status, count, detail), encoding="utf-8")
     print(f"Sith Policy: {status} ({count} branches)")
     return 0
