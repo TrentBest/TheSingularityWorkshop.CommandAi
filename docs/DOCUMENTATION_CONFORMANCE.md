@@ -1,0 +1,63 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
+# CommandAi documentation conformance
+
+**Scope:** active `development` branch. This is a human-maintained conformance inventory, not a generated completeness report. It records what is present, what is verified, and what remains below the shared [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md).
+
+## 01 — What is being assessed?
+
+The standard applies to CommandAi as a domain-owning library with a public Pages experience, an optional MicroBundle adapter, a typed public API, and meaningful domain theory. It does not transfer CommandAi's implementation authority to FSM_COS or StoryBuilder.
+
+## 02 — Why this inventory exists
+
+A polished README or green build is not proof that the documentation set is complete. The inventory makes omissions deliberate, distinguishes human-authored diagrams from generated evidence, and gives maintainers a bounded route to conformance.
+
+## 03 — Conformance matrix
+
+| Standard area | Applicability | Current state | Evidence / gap |
+|---|---|---|---|
+| Workshop identity | Applicable | **Implemented** | README and Markdown branding are checked by CI; the animated moniker and canonical footer are present. |
+| README reader journey | Applicable | **Implemented** | README has identity, money-shot boundary visual, What/Why/How, runnable quickstart, and documentation route. |
+| Six-part domain proof | Applicable | **Implemented** | README and Pages explain identity, problem, capability, boundary, evidence, and invitation. |
+| Theory curriculum | Applicable | **Improved; expansion remains** | A new modular learning path links the core proposal theory, address-space exchange, and trust/bounds chapters. Keep chapters independently maintainable. |
+| Source/API type guides | Applicable | **Partial** | Core proposal types have guides. Address-space family guides are added; continue checking every public declaration against the source inventory. |
+| Per-type UML/use cases | Applicable | **Partial** | Proposal and codec UML exist; proposal UML is corrected for enriched contracts; address-space family UML is added. Full recursive target-centered UML for every public declaration is not generated. |
+| Diagram provenance | Applicable | **Implemented as authored** | Diagrams are explicitly human-authored/source-checked, not compiler-generated or runtime traces. |
+| Source-derived diagram generation | Applicable | **Gap** | No Roslyn AST/semantic-model generator, stable-symbol inventory, deterministic regeneration, or stale-output CI gate is implemented. Do not imply otherwise. |
+| Requirement/test traceability | Applicable | **Partial** | Domain matrix and tests provide hand-maintained links; no complete machine-generated requirement-to-test coverage report exists. |
+| Complexity/performance analysis | Applicable | **Gap / not measured** | Bounds are documented. No benchmark-backed latency/allocation claim or complete per-hot-method complexity ledger is claimed. Add measured results only with workload, environment, revision, and raw evidence. |
+| MicroBundle inventory | Applicable | **Partial** | The optional MicroBundle adapter is packaged and consumer-tested. A full inventory of any locally defined bundle contract, lifecycle, arbitration, and failure behavior remains to be completed. |
+| Deployment topology | Not applicable | **N/A** | CommandAi is a library and optional adapter; it does not own a deployed service topology. Provider transport and host runtime are neighboring domains. |
+| Data model / wire lineage | Applicable | **Implemented in docs** | Proposal and exchange codecs, typed data, bounds, and trust boundaries are described in THEORY, ARCHITECTURE, DOMAIN_COMPLETENESS, and type guides. |
+| Pages experience | Applicable | **Implemented; live publication pending** | Exchange Console has skip/replay, reduced motion, keyboard support, static fallback, and pinned Chromium acceptance. Artifact validation is not a deployment. |
+| StoryBuilder continuity | Applicable | **Pending external owner decision** | StoryBuilder owns canonical destination ID and placement; CommandAi does not invent either. |
+| SURPS participation badge | Not applicable at present | **Not enrolled** | No `.surps/participation.json`, owned SURPS book catalogue, descriptors, or covers were found. Do not add a participation badge or imply SURPS authorship without an actual contribution and manifest. |
+| Sith branch-policy badge | Applicable by repository convention | **Added** | The badge reports the live exact-two-branch rule. Current inventory has eight branches, so it must show non-compliance until the owner reconciles branches. No branch is deleted by this workflow. |
+
+## 04 — Verification and evidence classes
+
+- **Source-checked:** public contracts and limits are mapped to C# declarations and tests.
+- **Human-authored:** UML and architecture diagrams are explanatory models; they are not Roslyn-generated ASTs, complete call graphs, or runtime traces.
+- **Tested:** exact-head CI records the .NET build/tests, quickstarts, packed-package consumers, Pages artifact validation, and Playwright browser suite.
+- **Not claimed:** benchmark results, complete static relationship coverage, generated UML freshness, public Pages deployment of the current artifact, or downstream consumer release readiness.
+
+The latest exact-head pipeline before this documentation-standard pass is [CI #646](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48257937952). It passed build/test, both quickstarts, core and adapter package consumer audits, Pages packaging, and all five browser acceptance tests. NuGet publication and Pages deployment were skipped.
+
+## 05 — Next conformance work
+
+1. Keep the public type inventory synchronized with compiler-visible declarations and tests.
+2. Expand target-centered UML and use-case coverage for every public declaration, then introduce a Roslyn-backed deterministic generator and freshness gate.
+3. Complete the optional MicroBundle adapter inventory and lifecycle/failure mapping.
+4. Add a measured benchmark suite only where performance claims are useful; report exact environment and raw results.
+5. Complete device/assistive-technology acceptance and StoryBuilder's destination assignment before requesting public deployment.
+
+## Authority and non-goals
+
+CommandAi owns its representation contracts and documentation. FSM_COS owns the shared documentation standard and composition boundary; it does not own CommandAi semantics. StoryBuilder owns shared narrative continuity and destination placement. The consuming host owns operation meaning, live state, policy, authorization, dispatch, and execution. This inventory does not authorize branch deletion, merge, publication, or deployment.
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
