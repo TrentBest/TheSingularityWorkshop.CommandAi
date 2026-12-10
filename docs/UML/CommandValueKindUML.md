@@ -3,58 +3,41 @@
 
 # CommandValueKind — UML neighborhood and use cases
 
-> **Target:** public enum CommandValueKind. The relationships below are authored from the current source and identify source-level structure; they are not runtime traces or generated UML.
+> Provenance: human-authored, source-checked against `CommandValue.cs`; not compiler-generated UML or a runtime trace.
 
-## Neighborhood
+~~~mermaid
+classDiagram
+  class CommandArgument
+  class CommandAddressDescriptor
+  class CommandAiTextCodec
+  class CommandValueKind {
+    <<enumeration>>
+    IntegerIdentifier
+    LiteralText
+  }
+  class CommandValue {
+    +CommandValueKind Kind
+    +ulong? Identifier
+    +string? Text
+  }
+  CommandArgument --> CommandValue : contains
+  CommandAddressDescriptor ..> CommandValueKind : declares accepted kind
+  CommandValue --> CommandValueKind : discriminated by
+  CommandAiTextCodec ..> CommandValueKind : encodes/decodes
+~~~
 
-```mermaid
-flowchart TD
-  C[Consumers and related types] --> T[CommandValueKind]
-  T --> D[Declared contract and dependencies]
-  T -.-> H[Host policy remains external]
-```
+## Source-supported relationships
 
-### Source-supported relationships
-
-- **Target source:** [CommandValue.cs](../../CommandValue.cs).
-- **Related types and consumers:** CommandValue.cs; CommandAiTextCodec.cs.
-- **Package reference:** CommandAi core targets .NET 8 and has no runtime project reference to ProtocolAi, GrammarAi, or HeadlessAi.
-- **Provenance:** current C# declaration and repository references; no compiler-generated relationship inventory is claimed.
+- Target: public enum in [CommandValue.cs](../../CommandValue.cs).
+- Users: `CommandValue`, `CommandAddressDescriptor`, and both text codecs.
+- Package: CommandAi core, currently targeting .NET 10; no runtime dependency on GrammarAi, ProtocolAi, or HeadlessAi.
 
 ## Use cases
 
-### UC-1 — Consume a proposed command safely
+- Distinguish integer-identifier values from literal-text values.
+- Validate a proposed address value against its descriptor's declared kind.
+- Reject unknown enum names in the strict JSON exchange codec.
 
-- **Actor:** host application.
-- **Goal:** inspect a command proposal without confusing decoding with authorization.
-- **Trigger:** the host receives a candidate CommandAi envelope.
-- **Preconditions:** the host selects the expected CommandAi protocol version and trusted vocabulary.
-- **Outcome:** a parsed representation is available for host-owned validation; no side effect occurs in CommandAi.
-- **Failure/alternative:** malformed input or unsupported versions are rejected; the host logs/rejects the proposal rather than silently reinterpreting it.
-- **Evidence/status:** source-authored use case grounded in the current codec and domain boundary; no automatic use-case inference is claimed.
+## Limits
 
-### UC-2 — Inspect or encode a proposal in a test/example
-
-- **Actor:** package consumer or test.
-- **Goal:** create a deterministic representation and verify round-trip behavior.
-- **Trigger:** a consumer constructs the typed model and calls the codec.
-- **Outcome:** a versioned text envelope can be inspected or decoded.
-- **Failure/alternative:** invalid IDs, duplicate parameters, empty proposals, or malformed literals are rejected.
-- **Evidence/status:** source-checked against the quickstart and test suite; actual CI status is reported by the repository workflow.
-
-## Detail levels
-
-- **Collapsed:** CommandValueKind and declaration kind.
-- **Contract:** the public members and their argument/return types are defined by the source file.
-- **Implementation:** see the source link above; this static Markdown page does not provide interactive expansion.
-
-## Related pages
-
-- [Type page](../types/CommandValueKind.md)
-- [Problem domain](../PROBLEM_DOMAIN.md)
-- [Shared documentation standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md)
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+The enum does not define application vocabulary semantics or authorize values. See [type guide](../types/CommandValueKind.md).
