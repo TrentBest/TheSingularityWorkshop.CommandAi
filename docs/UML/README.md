@@ -5,6 +5,28 @@
 
 All diagrams in this directory are human-authored and source-checked. They describe static declarations and selected use cases; they are not generated ASTs, complete call graphs, runtime traces, or proof of execution.
 
+## View inventory and architecture
+
+- [UML view inventory](VIEW_INVENTORY.md)
+- [Component/package architecture](CommandAiArchitecture.md)
+- [Data flow and trust boundaries](CommandAiDataFlow.md)
+- [Requirement/test traceability](../TRACEABILITY.md)
+- [Decision/constraint register](../DECISIONS.md)
+
+## Sequence diagrams
+
+- [Proposal codec](Sequences/ProposalCodec.md)
+- [Address-space exchange](Sequences/AddressSpaceExchange.md)
+
+## Activity/control-flow diagrams
+
+- [Proposal decode](Activities/ProposalDecode.md)
+- [Address-value validation](Activities/AddressValueValidation.md)
+
+## Use cases
+
+- [Use-case index](UseCases/README.md)
+
 ## Optional MicroBundle adapter
 
 - [CommandAiMicroBundle](CommandAiMicroBundleUML.md)
