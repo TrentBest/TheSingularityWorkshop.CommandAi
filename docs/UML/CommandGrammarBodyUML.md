@@ -36,3 +36,8 @@ classDiagram
 ## Limits
 
 Byte preservation does not prove grammar validity, and an opaque body is not automatically safe for logging or disclosure. See [type guide](../types/CommandGrammarBody.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
