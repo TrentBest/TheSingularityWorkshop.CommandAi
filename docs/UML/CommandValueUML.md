@@ -40,3 +40,8 @@ classDiagram
 ## Limits
 
 An identifier has no global meaning until a trusted consuming host resolves it. Literal text may contain sensitive data; CommandAi does not redact it. See [type guide](../types/CommandValue.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
