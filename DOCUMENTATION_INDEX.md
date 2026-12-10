@@ -19,6 +19,7 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Review historical compatibility notes | [Legacy reference](docs/LEGACY_COMPATIBILITY.md) |
 | Review current maturity and evidence | [Status](docs/REFLECTION.md) · [Documentation conformance](docs/DOCUMENTATION_CONFORMANCE.md) |
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
+| Inspect the optional MicroBundle adapter | [MicroBundle inventory](docs/MICROBUNDLE_INVENTORY.md) · [Adapter guide](docs/microbundles/CommandAiMicroBundle.md) |
 | Inspect source-backed types and diagrams | [Type guide index](docs/types/README.md) · [UML/use-case index](docs/UML/README.md) · [Address-space family](docs/types/CommandExchange.md) |
 | Read agent instructions | [AGENTS.md](AGENTS.md) |
 | Shared documentation rules | [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md) |
