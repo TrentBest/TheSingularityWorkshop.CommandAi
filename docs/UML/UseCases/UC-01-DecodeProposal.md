@@ -25,7 +25,7 @@ The codec returns a non-empty immutable `CommandProposal` with ordered compact a
 
 ## Evidence and status
 
-**Implemented / tested.** See [codec source](../../../../CommandAiTextCodec.cs), [proposal source](../../../../CommandProposal.cs), and [codec tests](../../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
+**Implemented / tested.** See [codec source](../../../CommandAiTextCodec.cs), [proposal source](../../../CommandProposal.cs), and [codec tests](../../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
 
 ## Related views
 
