@@ -18,6 +18,8 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Extend the generic builder | [Builder integration](docs/BUILDER_INTEGRATION.md) |
 | Review historical compatibility notes | [Legacy reference](docs/LEGACY_COMPATIBILITY.md) |
 | Review static complexity and resource bounds | [Complexity analysis](docs/COMPLEXITY.md) |
+| Review requirements, tests, and design constraints | [Traceability](docs/TRACEABILITY.md) · [Decision register](docs/DECISIONS.md) |
+| Review UML view coverage | [UML view inventory](docs/UML/VIEW_INVENTORY.md) · [UML index](docs/UML/README.md) |
 | Review current maturity and evidence | [Status](docs/REFLECTION.md) · [Documentation conformance](docs/DOCUMENTATION_CONFORMANCE.md) |
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
 | Inspect the optional MicroBundle adapter | [MicroBundle inventory](docs/MICROBUNDLE_INVENTORY.md) · [Adapter guide](docs/microbundles/CommandAiMicroBundle.md) |
