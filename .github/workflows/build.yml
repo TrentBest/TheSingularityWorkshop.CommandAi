@@ -134,6 +134,20 @@ jobs:
           required = [
               "docs/DOCUMENTATION_CONFORMANCE.md",
               "docs/COMPLEXITY.md",
+              "docs/TRACEABILITY.md",
+              "docs/DECISIONS.md",
+              "docs/UML/VIEW_INVENTORY.md",
+              "docs/UML/CommandAiArchitecture.md",
+              "docs/UML/CommandAiDataFlow.md",
+              "docs/UML/Sequences/ProposalCodec.md",
+              "docs/UML/Sequences/AddressSpaceExchange.md",
+              "docs/UML/Activities/ProposalDecode.md",
+              "docs/UML/Activities/AddressValueValidation.md",
+              "docs/UML/UseCases/README.md",
+              "docs/UML/UseCases/UC-01-DecodeProposal.md",
+              "docs/UML/UseCases/UC-02-ComposeEnrichedCommand.md",
+              "docs/UML/UseCases/UC-03-CorrelateExchangeResponse.md",
+              "docs/UML/UseCases/UC-04-UseMicroBundleCodec.md",
               "docs/MICROBUNDLE_INVENTORY.md",
               "docs/microbundles/CommandAiMicroBundle.md",
               "docs/UML/CommandAiMicroBundleUML.md",
@@ -168,7 +182,8 @@ jobs:
 
           type_index = Path("docs/types/README.md")
           uml_index = Path("docs/UML/README.md")
-          for index in (type_index, uml_index):
+          use_case_index = Path("docs/UML/UseCases/README.md")
+          for index in (type_index, uml_index, use_case_index):
               text = index.read_text(encoding="utf-8")
               for target in re.findall(r"\]\(([^)]+)\)", text):
                   if target.startswith(("http://", "https://", "#")):
