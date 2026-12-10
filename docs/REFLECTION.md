@@ -1,6 +1,22 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
+## Documentation-standard conformance pass — 2026-12-10
+
+- The current documentation work is on `development`. Source candidate before this reflection refresh: [`3fb176e6ea723f7c5cf4c642a9fa468068ff0873`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/3fb176e6ea723f7c5cf4c642a9fa468068ff0873). Exact-head [CI #710](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48450477784) was queued at the time of this record; do not call the documentation gate verified until that run completes.
+- The preceding full functional checkpoint [CI #646](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48257937952) passed on `35caebbf5765e5b88a79335ffdee24cacf86d86b`: build/tests, both quickstarts, core and optional adapter packed-package consumer audits, Pages packaging, and all five Playwright/Chromium browser tests. Artifacts: Pages 10,943 bytes; core NuGet package 46,901 bytes; coverage 13,844 bytes. Publication and deployment were skipped.
+- The FSM_COS standard audit is recorded in [DOCUMENTATION_CONFORMANCE](DOCUMENTATION_CONFORMANCE.md). Added a theory learning-path index, explicit type and UML indexes, manual companion guides and UML/use-case pages for the public proposal and address-space APIs, and a complete inventory/companion guide for the optional `CommandAiMicroBundle`.
+- Corrected documentation drift where the old `CommandInstruction` guide and UML described only the compact representation despite the enriched atomic CommandAi/1 implementation. The builder guide/UML now covers the enriched construction path too. The MicroBundle package README's literal escaped paragraph break was repaired.
+- CI now checks the presence of the conformance entrypoints, local links in the type/UML indexes, and a per-type UML companion for every indexed type guide. It also exercises both compliant and non-compliant outputs from the Sith badge generator.
+- Added the Workshop Sith Policy badge and evaluator, following the convention visible in `TrentBest/Workshop`. Current branch inventory: eight branches; the policy requires exactly `master` and `development`. The badge is therefore **NON-COMPLIANT**. The evaluator writes only the generated badge JSON/SVG to `development`; it never deletes, merges, or rewrites branches. Dispatch the workflow again after owner-managed branch reconciliation. The policy failure is intentional and is not a build/test failure.
+- The FSM_COS standard separately specifies a SURPS participation badge. CommandAi is not enrolled: no `.surps/participation.json` or owned SURPS book catalogue/descriptor/cover set was found, so no SURPS badge was fabricated.
+- StoryBuilder was updated in [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) with the documentation work and the exact source candidate. StoryBuilder still owns CommandAi's canonical destination ID, placement, and route; none was invented here.
+- **Readiness:** the implementation and Pages experience remain reviewable on `development`. Stable release and current public Pages deployment remain gated by downstream consumer proof, target-framework support decision, authoritative NuGet publication classification, owner-controlled branch/PR reconciliation, StoryBuilder placement, and broader real-device/accessibility acceptance.
+
+No NuGet package was published, no Pages site was deployed, no pull request was merged, and no `master` ref was modified. The only automated ref write in this pass is the generated Sith badge evidence on `development`.
+
+---
+
 ## Current implementation, Pages, and readiness evidence — 2026-12-09
 
 - Current readiness reflection checkpoint: [`80f565ecf68754c74ae25d6ecaad7b7858a52418`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/80f565ecf68754c74ae25d6ecaad7b7858a52418). Exact-head [CommandAi CI #634](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48254236968) passed.
