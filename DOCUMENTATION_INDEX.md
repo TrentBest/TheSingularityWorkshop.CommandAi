@@ -17,6 +17,7 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Understand the StarCraft II / SingularityBot integration concept | [SingularityBot integration](docs/SINGULARITYBOT_INTEGRATION.md) · [LLM proposal quickstart](examples/CommandAi.SingularityBot.QuickStart/README.md) |
 | Extend the generic builder | [Builder integration](docs/BUILDER_INTEGRATION.md) |
 | Review historical compatibility notes | [Legacy reference](docs/LEGACY_COMPATIBILITY.md) |
+| Review static complexity and resource bounds | [Complexity analysis](docs/COMPLEXITY.md) |
 | Review current maturity and evidence | [Status](docs/REFLECTION.md) · [Documentation conformance](docs/DOCUMENTATION_CONFORMANCE.md) |
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
 | Inspect the optional MicroBundle adapter | [MicroBundle inventory](docs/MICROBUNDLE_INVENTORY.md) · [Adapter guide](docs/microbundles/CommandAiMicroBundle.md) |
