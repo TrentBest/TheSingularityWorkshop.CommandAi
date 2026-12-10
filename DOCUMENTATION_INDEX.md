@@ -19,7 +19,7 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Review historical compatibility notes | [Legacy reference](docs/LEGACY_COMPATIBILITY.md) |
 | Review current maturity and evidence | [Status](docs/REFLECTION.md) · [Documentation conformance](docs/DOCUMENTATION_CONFORMANCE.md) |
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
-| Inspect source-backed types and diagrams | [Type guides](docs/types/) · [UML](docs/UML/) · [Address-space family](docs/types/CommandExchange.md) |
+| Inspect source-backed types and diagrams | [Type guide index](docs/types/README.md) · [UML/use-case index](docs/UML/README.md) · [Address-space family](docs/types/CommandExchange.md) |
 | Read agent instructions | [AGENTS.md](AGENTS.md) |
 | Shared documentation rules | [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md) |
 
@@ -36,7 +36,7 @@ The optional adapter depends on the core package and `TheSingularityWorkshop.Mic
 
 The enriched CommandAi/1 model includes `CommandProposal`, `CommandInstruction`, `CommandArgument`, `CommandValue`, `CommandPrecondition`, `CommandOutcomeContract`, `CommandOutcomeField`, `CommandGrammarBody`, `CommandLimits`, `CommandAiTextCodec`, `CommandExchange`, `CommandResponse`, `CommandExchangeTextCodec`, and the proposal/instruction builders. Compact `Command=` entries remain supported; enriched `AtomicCommand=` entries add command identity, typed target/scope, idempotency, expected outcome, optional preconditions, and an optional opaque GrammarAi body.
 
-All Markdown pages must retain the animated moniker at the top and canonical Workshop PNG footer. CI validates those branding requirements. No NuGet publication is authorized.
+All Markdown pages must retain the animated moniker at the top and canonical Workshop PNG footer. CI checks branding and the required documentation entrypoints. CI validates those branding requirements. No NuGet publication is authorized.
 
 ---
 
