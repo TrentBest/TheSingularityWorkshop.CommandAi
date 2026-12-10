@@ -3,58 +3,40 @@
 
 # CommandValue — UML neighborhood and use cases
 
-> **Target:** public sealed record CommandValue. The relationships below are authored from the current source and identify source-level structure; they are not runtime traces or generated UML.
+> Provenance: human-authored, source-checked against `CommandValue.cs`; not generated AST or runtime trace.
 
-## Neighborhood
+~~~mermaid
+classDiagram
+  class CommandArgument
+  class CommandAddressValue
+  class CommandValue {
+    +CommandValueKind Kind
+    +ulong? Identifier
+    +string? Text
+    +FromIdentifier(ulong)
+    +FromText(string)
+  }
+  class CommandValueKind
+  class CommandLimits
+  CommandArgument --> CommandValue : contains
+  CommandAddressValue --> CommandValue : contains
+  CommandValue --> CommandValueKind : discriminated by
+  CommandValue ..> CommandLimits : literal text bound
+~~~
 
-```mermaid
-flowchart TD
-  C[Consumers and related types] --> T[CommandValue]
-  T --> D[Declared contract and dependencies]
-  T -.-> H[Host policy remains external]
-```
+## Source-supported relationships
 
-### Source-supported relationships
-
-- **Target source:** [CommandValue.cs](../../CommandValue.cs).
-- **Related types and consumers:** CommandArgument.cs; CommandAiTextCodec.cs.
-- **Package reference:** CommandAi core targets .NET 8 and has no runtime project reference to ProtocolAi, GrammarAi, or HeadlessAi.
-- **Provenance:** current C# declaration and repository references; no compiler-generated relationship inventory is claimed.
+- Target: [CommandValue.cs](../../CommandValue.cs).
+- Users: [CommandArgument](../types/CommandArgument.md) and [CommandAddressValue](../types/CommandAddressValue.md).
+- Dependencies: [CommandValueKind](../types/CommandValueKind.md) and [CommandLimits](../types/CommandLimits.md).
+- Package: CommandAi.
 
 ## Use cases
 
-### UC-1 — Consume a proposed command safely
+- Construct an opaque positive integer identity with `FromIdentifier`.
+- Construct bounded non-empty literal text with `FromText`.
+- Inspect the explicit kind without guessing from the payload.
 
-- **Actor:** host application.
-- **Goal:** inspect a command proposal without confusing decoding with authorization.
-- **Trigger:** the host receives a candidate CommandAi envelope.
-- **Preconditions:** the host selects the expected CommandAi protocol version and trusted vocabulary.
-- **Outcome:** a parsed representation is available for host-owned validation; no side effect occurs in CommandAi.
-- **Failure/alternative:** malformed input or unsupported versions are rejected; the host logs/rejects the proposal rather than silently reinterpreting it.
-- **Evidence/status:** source-authored use case grounded in the current codec and domain boundary; no automatic use-case inference is claimed.
+## Limits
 
-### UC-2 — Inspect or encode a proposal in a test/example
-
-- **Actor:** package consumer or test.
-- **Goal:** encode a proposal and verify round-trip behavior.
-- **Trigger:** a consumer constructs the typed model and calls the codec.
-- **Outcome:** a versioned text envelope can be inspected or decoded.
-- **Failure/alternative:** invalid IDs, duplicate parameters, empty proposals, or malformed literals are rejected.
-- **Evidence/status:** source-checked against the quickstart and test suite; actual CI status is reported by the repository workflow.
-
-## Detail levels
-
-- **Collapsed:** CommandValue and declaration kind.
-- **Contract:** the public members and their argument/return types are defined by the source file.
-- **Implementation:** see the source link above; this static Markdown page does not provide interactive expansion.
-
-## Related pages
-
-- [Type page](../types/CommandValue.md)
-- [Problem domain](../PROBLEM_DOMAIN.md)
-- [Shared documentation standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md)
-
----
-
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+An identifier has no global meaning until a trusted consuming host resolves it. Literal text may contain sensitive data; CommandAi does not redact it. See [type guide](../types/CommandValue.md).
