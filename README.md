@@ -52,8 +52,8 @@ The quickstart demonstrates compact and enriched atomic commands in one ordered 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Usage guide](docs/USAGE.md)
 - [Builder integration](docs/BUILDER_INTEGRATION.md)
-- [Type guides](docs/types/) — including the address-space descriptor, exchange, response, and codec family
-- [UML and use cases](docs/UML/) — source-checked, human-authored diagrams
+- [Type guide index](docs/types/README.md) — including the address-space descriptor, exchange, response, and codec family
+- [UML and use-case index](docs/UML/README.md) — source-checked, human-authored diagrams
 - [Status and verification](docs/REFLECTION.md)
 - [Historical reference](docs/LEGACY_COMPATIBILITY.md)
 
