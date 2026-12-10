@@ -47,3 +47,8 @@ classDiagram
 ## Limits
 
 Resource bounds do not establish semantic safety, authorization, or a wall-clock execution bound. See [type guide](../types/CommandLimits.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
