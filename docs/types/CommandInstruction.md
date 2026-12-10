@@ -3,18 +3,29 @@
 
 # CommandInstruction
 
-An immutable atomic action declaration consisting of a positive action identity and an ordered collection of typed arguments.
+## 01 — What it is
 
-## Contract
+An immutable representation of one proposed action. CommandAi/1 supports both the original compact action-plus-arguments form and an enriched atomic form.
 
-- `ActionId` is a positive unsigned integer.
-- `Arguments` preserves insertion order.
-- Parameter identities are positive and unique within the instruction.
-- Argument count and literal values are bounded by CommandLimits.
+## 02 — Why it exists
 
-The instruction does not carry command GUID, target/scope, preconditions, idempotency, or expected-outcome metadata in the approved CommandAi/1 model.
+A consumer needs a bounded representation of intent without letting the representation itself become an execution capability. Compact instructions preserve the original small contract; enriched instructions carry the additional identity and context needed by consumers that have adopted that form.
 
-Source: [CommandInstruction.cs](../../CommandInstruction.cs). Related: CommandArgument, CommandValue, CommandProposal.
+## 03 — How it works
+
+Both forms carry a positive opaque `ActionId` and ordered typed arguments with positive, unique parameter IDs. The enriched constructor additionally requires a non-empty `CommandId`, typed opaque `Target` and `Scope`, bounded `IdempotencyKey`, and `OutcomeContract`; it may carry bounded preconditions and an opaque GrammarAi body. `HasAtomicContract` distinguishes the enriched form. Compact fields remain absent rather than receiving inferred defaults.
+
+CommandAi preserves representation and bounds only. GrammarAi owns grammar validation; the consuming host resolves action/target/scope meaning, evaluates live preconditions, enforces replay policy, authorizes, and executes.
+
+Source: [CommandInstruction.cs](../../CommandInstruction.cs). Builder: [CommandInstructionBuilder.cs](../../CommandInstructionBuilder.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs) and [CommandGrammarBodyTests.cs](../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs).
+
+## 04 — See it in a minute
+
+Run [CommandAi.QuickStart](../../examples/CommandAi.QuickStart/Program.cs) to construct compact and enriched instructions in one ordered proposal and round-trip the wire representation.
+
+## 05 — Choose your next step
+
+See [CommandInstruction UML and use cases](../UML/CommandInstructionUML.md), [proposal theory](../THEORY.md), and [domain completeness](../DOMAIN_COMPLETENESS.md).
 
 ---
 
