@@ -87,7 +87,7 @@
   if(path.map(n=>n.action).join(',')!==order.join(','))return{ok:false,reason:'The product requires this order: Fetch → Drill → Weld → Install → Inspect → Package.'};
   return{ok:true,path};
  }
- function addNode(action){if(running)return;if(nodes.some(n=>n.action===action)){say('That action already has a node. Mission 01 uses each capability once.');return}nodes.push({id:nextId++,action});selected=[nodes[nodes.length-1].id];render();say('Added '+actions[action].name+'. Select another node and connect the directed edge.')}
+ function addNode(action){if(running)return;if(nodes.some(n=>n.action===action)){say('That action already has a node. Mission 01 uses each capability once.');return}nodes.push({id:nextId++,action});selected=[];render();say('Added '+actions[action].name+'. Select a source node, then a destination node to connect the directed edge.')}
  actionButtons.forEach(b=>b.addEventListener('click',()=>addNode(b.dataset.action)));
  connect.addEventListener('click',()=>{if(selected.length!==2)return;const[from,to]=selected;if(edges.some(e=>e.from===from&&e.to===to)){say('That edge already exists.');return}if(edges.some(e=>e.to===to)||edges.some(e=>e.from===from)){say('Each node can have one incoming and one outgoing edge in this first mission.');return}edges.push({from,to});selected=[];render();say('Directed connection created. Validate the full production path with Run graph.')});
  remove.addEventListener('click',()=>{if(selected.length!==1)return;const id=selected[0];nodes=nodes.filter(n=>n.id!==id);edges=edges.filter(e=>e.from!==id&&e.to!==id);selected=[];render();say('Node removed. Reconnect the remaining graph.')});
