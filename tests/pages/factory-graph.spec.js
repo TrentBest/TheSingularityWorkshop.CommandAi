@@ -11,12 +11,19 @@ test('factory graph controls the robot through a complete product cycle', async 
     await page.locator(`[data-action="${action}"]`).click();
   }
 
-  const nodes = page.locator('.node');
-  await expect(nodes).toHaveCount(6);
-  for (let i = 0; i < 5; i++) {
-    await nodes.nth(i).click();
-    await nodes.nth(i + 1).click();
-    await page.locator('#connect').click();
+  await expect(page.locator('.node')).toHaveCount(6);
+  const connectButton = page.locator('#connect');
+  for (let i = 1; i < 6; i++) {
+    const source = page.locator(`.node[data-id="${i}"]`);
+    const destination = page.locator(`.node[data-id="${i + 1}"]`);
+    await source.click();
+    await expect(source).toHaveAttribute('aria-pressed', 'true');
+    await destination.click();
+    await expect(source).toHaveAttribute('aria-pressed', 'true');
+    await expect(destination).toHaveAttribute('aria-pressed', 'true');
+    await expect(connectButton).toBeEnabled();
+    await connectButton.click();
+    await expect(connectButton).toBeDisabled();
   }
 
   await expect(page.locator('#run')).toBeEnabled();
