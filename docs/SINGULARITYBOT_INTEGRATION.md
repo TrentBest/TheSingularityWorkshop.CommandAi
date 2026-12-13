@@ -122,7 +122,9 @@ The first CommandAi integration should express a high-level order or bounded goa
 
 ### 3.4 Proposal through CommandAi
 
-The current CommandAi/1 proposal model is generic: an immutable ordered collection of commands, each with an opaque positive action ID and typed arguments. Integer identifiers and literal text are values; their meanings come from the consuming application's trusted vocabulary.
+The current CommandAi/1 proposal model supports both the original compact command form and an enriched atomic-command form. A proposal is an immutable, ordered collection; compact entries retain the legacy positive action ID and typed arguments, while enriched entries add a distinct command GUID, opaque typed target and scope, bounded grammar-versioned preconditions, a caller-supplied idempotency identity, and an expected-outcome shape. An enriched command may also carry an optional bounded opaque GrammarAi body. Compact and enriched entries may coexist in one proposal, and the original compact wire representation remains unchanged. Older compact-only readers reject enriched entries and must be upgraded before consuming them.
+
+All IDs and values remain provider-neutral. Their meanings come from the consuming application's trusted vocabulary and mappings. CommandAi validates representation, framing, bounds, and codec structure; it does not infer defaults, resolve action meaning, parse/evaluate preconditions, enforce idempotency, or inspect the GrammarAi body. GrammarAi owns grammar structure and validation when that optional body is used.
 
 For SingularityBot, the preferred initial vocabulary should describe orders and goal-level requests rather than raw SC2 ability calls. Examples might include a strategic posture request, an expansion objective, a scouting assignment, a force-assembly goal, or a production/composition objective. The bot's trusted resolver maps those requests into its own strategy and goal model. The resulting FSM execution still flows through the current intent arbitration, live-state validation, and SC2 action translation path.
 
@@ -144,7 +146,7 @@ These names are explanatory examples, not a built-in CommandAi action catalog or
 
 A Marine kiting decision might produce an ordered proposal containing an attack intent and a movement intent. The adapter must define whether that pair is valid for the current SC2 API frame, whether the commands are compatible, and what order means. CommandAi preserves proposal order; it does not promise transactional execution or infer dependencies.
 
-The current /1 contract does not itself provide a StarCraft action schema, live unit references, a precondition engine, idempotent execution, an execution receipt, or authorization. Those belong to the integration and host. A well-formed proposal is not an executable or authorized game action.
+The current /1 contract does not itself provide a StarCraft action schema, live unit references, a precondition evaluator, idempotency/replay enforcement, an actual execution receipt or outcome protocol, or authorization. It can carry an opaque precondition declaration, idempotency identity, and expected-outcome shape, but those are not evaluated, enforced, or observed by CommandAi. Those responsibilities belong to GrammarAi where grammar validation applies, the consuming integration, ProtocolAi/runtime outcome channels, and the trusted host. A well-formed proposal is not an executable or authorized game action.
 
 ### 3.5 Validation and authorization
 
@@ -304,11 +306,11 @@ Those concepts have different owners:
 - Authorization and dispatch belong to the trusted host.
 - Generic proposal representation belongs to CommandAi.
 
-The current CommandAi/1 contract is intentionally small and provider-neutral. A consuming domain can define a typed vocabulary and adapter without teaching the generic package what a Marine or a Nexus is.
+The current CommandAi/1 contract remains provider-neutral while supporting both compact and enriched atomic proposals. The enriched form carries generic command identity, typed target/scope, opaque bounded preconditions, idempotency identity, expected-outcome shape, and optional opaque GrammarAi body transport. A consuming domain still defines its typed action vocabulary and mappings; CommandAi does not learn what a Marine or a Nexus is.
 
 SingularityBot already has a more specific internal domain model: strategy/advisor assessments, Task Master assignments, persistent entity contexts, FSM goals, tactical intents, and an SC2 action pipeline. CommandAi should bridge into the appropriate goal/order boundary, not duplicate those models inside a second command engine.
 
-GrammarAi can be used where a structured grammar is genuinely needed, but grammar validation is not authorization. The current CommandAi/1 proposal model should not be described as already carrying a StarCraft-specific grammar payload.
+The enriched CommandAi/1 form can carry an optional bounded opaque GrammarAi body, but this is generic transport rather than a StarCraft-specific grammar or a built-in grammar engine. CommandAi preserves and bounds the payload; GrammarAi owns decoding and structural validation. Grammar validation is not authorization, and this guide does not claim that the SingularityBot adapter currently uses this seam.
 
 ## 10. Staged implementation path
 
@@ -316,7 +318,7 @@ The architecture should be proved in small steps.
 
 ### Stage 1 — Define the bot/host vocabulary
 
-Specify the first atomic actions and parameter schemas required by one Marine scenario. Define identifier ownership, value kinds, target representation, position representation, and error categories. Keep the vocabulary in the StarCraft integration, not CommandAi.
+Specify the first atomic actions and parameter schemas required by one Marine scenario. Define identifier ownership, value kinds, target/scope representation, position representation, precondition grammar mapping (if used), idempotency scope, expected-outcome interpretation, and error categories. Keep the StarCraft vocabulary and live-state semantics in the integration, not CommandAi.
 
 **Exit evidence:** documented schema, positive/negative tests, and a resolver that rejects unknown IDs and malformed arguments.
 
@@ -369,7 +371,7 @@ This guide does not claim that:
 - the multiplayer supervisor, ladder, team coordination, or external developer onboarding is complete;
 - proposal order guarantees atomic execution or all-or-nothing game effects.
 
-The current CommandAi/1 model provides a generic representation boundary. A SingularityBot goal/order vocabulary and resolver, any shared host integration, multi-player supervisor, and cross-player isolation tests must be implemented and verified in their owning repositories. SingularityBot's existing tactical intent validation and SC2 action pipeline remain the live execution authority. FSM_Execution (formerly FSM_Foundry) is an intended shared executor but is not yet referenced by the current SingularityBot project; documentation must not imply otherwise.
+The current CommandAi/1 model provides compact and enriched generic proposal representations plus correlated address-space exchanges. The enriched atomic form carries command identity, typed target/scope, opaque preconditions, idempotency identity, expected-outcome shape, and optional bounded opaque GrammarAi body transport; none of those fields supplies StarCraft semantics or host enforcement. A SingularityBot goal/order vocabulary and resolver, any shared host integration, multi-player supervisor, and cross-player isolation tests must be implemented and verified in their owning repositories. SingularityBot's existing tactical intent validation and SC2 action pipeline remain the live execution authority. FSM_Execution (formerly FSM_Foundry) is an intended shared executor but is not yet referenced by the current SingularityBot project; documentation must not imply otherwise.
 
 ## 12. The architectural payoff
 
