@@ -10,6 +10,8 @@
 **[Enter the CommandAi Exchange Console](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/)** · The public route may show the last deployed artifact; each new revision requires a separate owner-authorized manual Pages dispatch.
 
 **[Enter the Command Foundry](https://trentbest.github.io/TheSingularityWorkshop.CommandAi/factory.html)** · Build a robot's directed action graph and run the local factory simulation (teaching fixture; not physical execution).
+
+> **Presentation status:** these public routes are the previous 2D / CSS-perspective teaching exhibits. The owner-directed replacement is an immersive 3D FPS destination; that replacement is not yet implemented or deployed. See [the Pages experience plan](docs/PAGES_EXPERIENCE.md).
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/LICENSE.txt)
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CommandAi/development/docs/images/command-ai-boundary.svg" alt="CommandAi represents untrusted proposals and correlated application address-space exchanges; the host retains authority and execution." width="100%"></p>
