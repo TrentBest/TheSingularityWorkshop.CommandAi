@@ -24,7 +24,8 @@ A passing test suite proves only the cases it exercises. This matrix lets mainta
 | Response correlation requires matching GUID and exact ordered descriptor snapshot | `CommandResponse.ValidateFor` | [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs) | Built/tested in CI |
 | Exchange/response JSON rejects malformed, duplicate, unknown, and over-limit data | `CommandExchangeTextCodec` | [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs) | Built/tested in CI |
 | Optional MicroBundle adapter exposes stable provider and delegates codec only | `CommandAiMicroBundle` | [package-only quickstart](../examples/CommandAi.MicroBundle.QuickStart/Program.cs), [adapter source](../microbundle/CommandAiMicroBundle.cs), [build workflow](../.github/workflows/build.yml) | Package restore/build/run verified in CI |
-| Exchange Console preserves accessible arrival and static fallback | Pages fixture | [Playwright suite](../tests/pages/exchange-console.spec.js), [Pages experience](PAGES_EXPERIENCE.md) | 5 Exchange Console tests and 3 Command Foundry tests passed on exact-head CI #786 |
+| Exchange Console preserves accessible arrival and static fallback | Pages fixture | [Playwright suite](../tests/pages/exchange-console.spec.js), [Pages experience](PAGES_EXPERIENCE.md) | 5 Exchange Console and 3 Command Foundry tests passed on CI #786; later 12-test suite passed on CI #798 |
+| Intent Exchange FPS prototype controls, silent/skippable arrival, pause/replay, reduced motion, and narrow mobile controls | Historical local Three.js prototype; not production Renderer/Visualize integration | [FPS Playwright suite](../tests/pages/intent-exchange.spec.js), [Pages experience](PAGES_EXPERIENCE.md) | 4 prototype tests passed as part of exact-head CI #798; provider-backed Renderer → Visualize path remains unproven |
 
 ## 04 — What this matrix does not prove
 
