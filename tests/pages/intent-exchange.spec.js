@@ -13,7 +13,7 @@ test('immersive Intent Exchange boots as a 3D first-person destination and yield
   await page.locator('#cinematic-skip').click();
   await expect(page.locator('#entry')).toBeHidden();
   await expect(page.locator('#hud')).toHaveClass(/active/);
-  await expect(page.locator('#prompt')).toContainText('LOOK AT A STATION');
+  await expect(page.locator('#prompt')).toContainText('HOST / AUTHORITY GATE');
 });
 
 test('FPS pause and replay controls remain available without requiring pointer capture', async ({ page }) => {
