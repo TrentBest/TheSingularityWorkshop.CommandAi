@@ -420,7 +420,7 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:4173/ >/dev/null
-          npx playwright test tests/pages/exchange-console.spec.js tests/pages/factory-graph.spec.js --reporter=line
+          npx playwright test tests/pages/exchange-console.spec.js tests/pages/factory-graph.spec.js tests/pages/intent-exchange.spec.js --reporter=line
 
   pages-deploy:
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
