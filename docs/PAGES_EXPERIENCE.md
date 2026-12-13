@@ -9,6 +9,25 @@ CommandAi is the Workshop's **typed-intent instrument**. It represents bounded, 
 
 The Pages destination is the **Exchange Console**: a visitor inspects how an application declares an address space, represents intent, correlates a response, withholds authority, and returns control to the consuming host.
 
+## Owner-directed presentation target — immersive FPS
+
+The owner has superseded the earlier conventional portal / fixed 2D console direction. The Workshop Pages destination must be a navigable 3D first-person place; no webpage, scrolling portal, tabbed dashboard, or card corridor is an acceptable final front door. The shared contract is [StoryBuilder's Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md).
+
+**CommandAi's proposed in-world identity remains the Exchange Console / Intent Exchange Laboratory.** Its environment should teach the repository's actual abstraction rather than imitate a generic corridor:
+
+1. **Threshold / arrival:** a silent, skippable, replayable cinematic reveals the boundary between language and action; hand over control quickly.
+2. **Declare — Address-Space Gallery:** walk to application-owned read/write descriptors; inspect IDs, direction, value kinds, required-slot rules, and opaque GrammarAi metadata.
+3. **Represent — Proposal Forge:** inspect compact and enriched atomic commands, ordered intent, target/scope, typed arguments, preconditions, idempotency identity, and expected-outcome shape.
+4. **Correlate — Exchange Chamber:** activate a deterministic local exhibit showing typed request/response values and exchange identity correlation.
+5. **Withhold — Trust Boundary:** a well-formed decoded response reaches a visible barrier and cannot cross into execution.
+6. **Handoff — Host Authority Gate:** show the distinct host-owned live-state, policy, authorization, approval, dispatch, and execution responsibilities, then provide a diegetic return route to the Workshop.
+
+The default controls are WASD / arrow movement, mouse look, left-click interaction, and Escape to release pointer capture or pause. Keyboard-only and touch alternatives, readable interaction controls, focus management, reduced-motion behavior, captions, and an accessible help/entry overlay are required. The cinematic remains silent unless the visitor explicitly chooses otherwise.
+
+**Rendering ownership must remain honest.** CommandAi owns the typed proposal/exchange data and its proof. Renderer owns rendering representations; Visualize owns visualization and scene execution backends; Experiences / the host owns locomotion, collision, input, accessibility, and lifecycle. The current browser exhibits are not Renderer- or Visualize-backed. A pinned local Three.js prototype may be used as a clearly labelled interim adapter, but it must not be described as the Workshop production rendering path.
+
+**Current status (2026-12-13):** `docs/site/index.html` is still the previous 2D Exchange Console, and `docs/site/factory.html` is a CSS-perspective graph-programming teaching simulation. Neither satisfies the new FPS front-door requirement. The existing five-beat modal and selectable stations remain useful source-backed content, but are legacy presentation, not completion of the new direction. No FPS replacement, independent browser acceptance, canonical StoryBuilder destination assignment, or new deployment is claimed here.
+
 ## Shared visitor grammar
 
 The exhibit adopts StoryBuilder's shared five-beat arrival proposal from [StoryBuilder #26](https://github.com/TrentBest/StoryBuilder/issues/26):
