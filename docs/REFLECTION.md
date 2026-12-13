@@ -225,3 +225,16 @@ No NuGet publication, release, Pages deployment, merge, master mutation, branch 
 - **Review disposition:** the development candidate is ready for owner review of the implementation, docs, and Exchange Console artifact. It is **not yet ready for stable publication or deployment**. Remaining gates include authoritative NuGet publication classification, downstream runtime/consumer proofs, framework support policy beyond the current `net10.0` package target, owner-controlled branch reconciliation, StoryBuilder's canonical destination assignment, and broader device/accessibility acceptance.
 
 No package publication, release, Pages deployment, merge, master write, branch reset, force-push, branch deletion, or secret change occurred.
+
+
+---
+
+## Intent Exchange candidate and native rendering gate (2026-12-13)
+
+- **Exact browser-accepted candidate:** `ceb329a06d9688544396e315c549a37f8e87f7f3`; [CI #798](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49148082877) passed all 12 pinned Playwright/Chromium tests, including four FPS prototype checks, plus .NET build/tests, both quickstarts, core and optional MicroBundle package-consumer audits, and Pages artifact packaging. NuGet publication and Pages deployment were skipped.
+- **Rendering qualification:** the FPS page is a historical local Three.js prototype only. It is not an approved production implementation, fallback, default entrypoint, or deployment candidate. CommandAi owns semantic exhibit content and provenance; Renderer owns observer-relative frame decisions; Visualize owns scene/resource manifestation and backend execution; the host owns locomotion, camera/input, collision, accessibility, and lifecycle. The native path is tracked through [Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29) and [Visualize #61](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/61).
+- **Narrative qualification:** StoryBuilder #21 owns the canonical destination, authored scene/beat IDs, roster placement, and return route. CommandAi has requested assignment after ProtocolAi's Observatory Warehouse priority. No local canonical identity was invented.
+- **Documentation follow-up:** README and Pages-experience corrections were committed as `2ec26e33b29f3fe838a9cf13131b8c7ce479a3d5` and `2112291dd5e4a066647f6a487fd50cd1e6174354`. The later conformance and traceability refreshes are being committed separately; do not attribute CI #798 to these later documentation commits. Exact-head CI remains the verification gate.
+- **Branch governance:** [CommandAi #16](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/16) records five stale work branches as safe for owner-side deletion and retains the unique dated ecosystem adoption assessment until it is archived or explicitly abandoned. No branch was deleted or moved.
+
+No package publication, release, Pages deployment, merge, master write, branch deletion, or secret change occurred.
