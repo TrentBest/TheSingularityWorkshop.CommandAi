@@ -43,7 +43,15 @@ A polished README or green build is not proof that the documentation set is comp
 - **Tested:** exact-head CI records the .NET build/tests, quickstarts, packed-package consumers, Pages artifact validation, and Playwright browser suite.
 - **Not claimed:** benchmark results, complete static relationship coverage, generated UML freshness, public Pages deployment of the current artifact, or downstream consumer release readiness.
 
-The latest exact-head pipeline is [CI #772](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49022359812) on [`763c8c34b3c21bf426dddca61b67e3bee05f32ca`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/763c8c34b3c21bf426dddca61b67e3bee05f32ca). It passed .NET build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages packaging, and all eight Playwright/Chromium browser tests (five Exchange Console and three Command Foundry). NuGet publication and Pages deployment were skipped.
+The most recent fully verified source candidate recorded here is [CI #772](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49022359812) on [`763c8c34b3c21bf426dddca61b67e3bee05f32ca`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/763c8c34b3c21bf426dddca61b67e3bee05f32ca). It passed .NET build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages packaging, and all eight Playwright/Chromium browser tests (five Exchange Console and three Command Foundry). NuGet publication and Pages deployment were skipped.
+
+### Current development-head qualification (2026-12-13)
+
+The current `development` head observed during this review is [`0aa4b28d39cb8e153011f77d74a3dd74999d9684`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/0aa4b28d39cb8e153011f77d74a3dd74999d9684). It is three commits ahead of the CI #772 source; the intervening changes touch only `README.md`, this conformance inventory, and `docs/PAGES_EXPERIENCE.md`. No exact-head workflow run was returned for `0aa4b28d39cb8e153011f77d74a3dd74999d9684` in the inspected push, pull-request, workflow-run, or manual-dispatch queries. Therefore CI #772 remains valid evidence for its own source SHA, not for the current development head.
+
+The live branch inventory contains eight refs: `development`, `master`, `chore/retire-fsm-foundry-reference`, `docs/commandai-ecosystem-adoption-assessment`, `work/commandai-enriched-v1-current-development-integration`, `work/commandai-enriched-v1-development-integration`, `work/commandai-enriched-v1-integration`, and `work/enriched-atomic-command-v1`. The two-branch Sith policy is therefore non-compliant. This workflow reports the condition; it does not delete branches.
+
+PR #6 is no longer a viable merge candidate: its head `3eaab0b23766c6fbc63d1e7df63b003a6aa03a52` is 54 commits ahead and 331 behind current `development`, and GitHub reports it non-mergeable. The enriched atomic implementation is already present on `development`; reconcile the PR's remaining unique material against current source rather than merging its stale branch. PR #8 remains a separate draft integration candidate and must not be treated as an alternate authority for the already-present implementation.
 
 ## 05 — Next conformance work
 
