@@ -43,7 +43,7 @@ A polished README or green build is not proof that the documentation set is comp
 - **Tested:** exact-head CI records the .NET build/tests, quickstarts, packed-package consumers, Pages artifact validation, and Playwright browser suite.
 - **Not claimed:** benchmark results, complete static relationship coverage, generated UML freshness, public Pages deployment of the current artifact, or downstream consumer release readiness.
 
-The latest exact-head pipeline before this documentation-standard pass is [CI #646](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/48257937952). It passed build/test, both quickstarts, core and adapter package consumer audits, Pages packaging, and all five browser acceptance tests. NuGet publication and Pages deployment were skipped.
+The latest exact-head pipeline is [CI #772](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49022359812) on [`763c8c34b3c21bf426dddca61b67e3bee05f32ca`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/763c8c34b3c21bf426dddca61b67e3bee05f32ca). It passed .NET build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages packaging, and all eight Playwright/Chromium browser tests (five Exchange Console and three Command Foundry). NuGet publication and Pages deployment were skipped.
 
 ## 05 — Next conformance work
 
