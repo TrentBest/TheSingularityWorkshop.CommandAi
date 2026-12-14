@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/site/intent-exchange-content.v1.schema.json",
+  "title": "CommandAi Intent Exchange semantic exhibit content v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "version",
+    "source",
+    "semantics",
+    "stations",
+    "renderingBoundary",
+    "limitations"
+  ],
+  "properties": {
+    "contract": {
+      "const": "commandai.intent-exchange-content"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "ref",
+        "revision",
+        "protocol",
+        "evidence"
+      ],
+      "properties": {
+        "repository": {
+          "const": "TrentBest/TheSingularityWorkshop.CommandAi"
+        },
+        "ref": {
+          "const": "development"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "protocol": {
+          "const": "CommandAi/1"
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "workflow",
+            "runId",
+            "conclusion",
+            "url"
+          ],
+          "properties": {
+            "workflow": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "integer"
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "required": [
+        "role",
+        "invariant",
+        "authorityOwner",
+        "commandAiDoesNot"
+      ],
+      "properties": {
+        "role": {
+          "const": "typed-intent-instrument"
+        },
+        "invariant": {
+          "type": "string"
+        },
+        "authorityOwner": {
+          "const": "consuming-host"
+        },
+        "commandAiDoesNot": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "stations": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "purpose",
+          "facts",
+          "sourcePaths"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^commandai\\.intent\\.[a-z-]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "example": {
+            "type": "object"
+          },
+          "sourcePaths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "renderingBoundary": {
+      "type": "object",
+      "required": [
+        "rendererNeutral",
+        "containsGeometry",
+        "containsSceneGraph",
+        "containsCameraOrLocomotionPolicy",
+        "containsBackendResources",
+        "storyManifestIsSeparateInput"
+      ],
+      "properties": {
+        "rendererNeutral": {
+          "const": true
+        },
+        "containsGeometry": {
+          "const": false
+        },
+        "containsSceneGraph": {
+          "const": false
+        },
+        "containsCameraOrLocomotionPolicy": {
+          "const": false
+        },
+        "containsBackendResources": {
+          "const": false
+        },
+        "rendererOwns": {
+          "type": "string"
+        },
+        "visualizeOwns": {
+          "type": "string"
+        },
+        "hostOwns": {
+          "type": "string"
+        },
+        "storyBuilderOwns": {
+          "type": "string"
+        },
+        "storyManifestIsSeparateInput": {
+          "const": true
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
