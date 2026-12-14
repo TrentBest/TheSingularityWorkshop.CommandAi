@@ -137,6 +137,7 @@ public sealed record CommandAddressValue
         Value = value;
     }
 
+    /// <summary>Gets the address identity associated with the value.</summary>
     public ulong AddressId { get; }
     /// <summary>Gets the typed value associated with the address.</summary>
     public CommandValue Value { get; }
@@ -221,7 +222,9 @@ public sealed class CommandResponse
         Outputs = Array.AsReadOnly(snapshot);
     }
 
+    /// <summary>Gets the non-empty request/response correlation identity.</summary>
     public Guid ExchangeId { get; }
+    /// <summary>Gets the immutable address descriptor snapshot governing this response.</summary>
     public CommandAddressSpace AddressSpace { get; }
     /// <summary>Gets the immutable typed output values in supplied order.</summary>
     public IReadOnlyList<CommandAddressValue> Outputs { get; }
