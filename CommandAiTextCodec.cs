@@ -21,6 +21,9 @@ public static class CommandAiTextCodec
         MaxDepth = 16
     };
 
+    /// <summary>Encodes compact and enriched commands into the bounded CommandAi/1 text envelope.</summary>
+    /// <param name="proposal">The immutable proposal to encode.</param>
+    /// <returns>A deterministic line-oriented representation.</returns>
     public static string Encode(CommandProposal proposal)
     {
         ArgumentNullException.ThrowIfNull(proposal);
@@ -72,6 +75,9 @@ public static class CommandAiTextCodec
         return encoded;
     }
 
+    /// <summary>Decodes and structurally validates a CommandAi/1 text envelope.</summary>
+    /// <param name="text">The bounded envelope text to parse.</param>
+    /// <returns>An immutable proposal preserving command order and typed values.</returns>
     public static CommandProposal Decode(string text)
     {
         if (string.IsNullOrWhiteSpace(text))
