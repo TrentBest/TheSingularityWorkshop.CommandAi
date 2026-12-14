@@ -4,13 +4,13 @@
   "source": {
     "repository": "TrentBest/TheSingularityWorkshop.CommandAi",
     "ref": "development",
-    "revision": "b8504c0e8e927056a5db679a0c5287da4c47361e",
+    "revision": "078b7370e649007749fd192ff48676057572678f",
     "protocol": "CommandAi/1",
     "evidence": {
       "workflow": "CommandAi CI",
-      "runId": 49193733192,
+      "runId": 49213946142,
       "conclusion": "success",
-      "url": "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49193733192"
+      "url": "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49213946142"
     }
   },
   "semantics": {
