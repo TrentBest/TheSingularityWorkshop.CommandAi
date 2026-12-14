@@ -1,0 +1,247 @@
+{
+  "contract": "commandai.intent-exchange-content",
+  "version": 1,
+  "source": {
+    "repository": "TrentBest/TheSingularityWorkshop.CommandAi",
+    "ref": "development",
+    "revision": "b8504c0e8e927056a5db679a0c5287da4c47361e",
+    "protocol": "CommandAi/1",
+    "evidence": {
+      "workflow": "CommandAi CI",
+      "runId": 49193733192,
+      "conclusion": "success",
+      "url": "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49193733192"
+    }
+  },
+  "semantics": {
+    "role": "typed-intent-instrument",
+    "invariant": "A well-formed decoded response is still untrusted intent.",
+    "authorityOwner": "consuming-host",
+    "commandAiDoesNot": [
+      "resolve-domain-meaning",
+      "evaluate-live-preconditions",
+      "authorize",
+      "approve",
+      "dispatch",
+      "execute",
+      "persist"
+    ]
+  },
+  "stations": [
+    {
+      "id": "commandai.intent.declare",
+      "title": "Declare",
+      "purpose": "Show that the application chooses the context it exposes and the response shape it accepts.",
+      "facts": [
+        "Address identifiers are application-owned contract slots, not pointers or direct memory capabilities.",
+        "Each descriptor declares access direction, value kind, and required input/output rules.",
+        "Optional GrammarAi definition identity and schema version are carried opaquely."
+      ],
+      "example": {
+        "exchangeId": "6e54ec9e-7d38-4f40-b2a1-4b1770d15c02",
+        "addresses": [
+          {
+            "addressId": 1,
+            "name": "resource-context",
+            "access": "read",
+            "valueKind": "literal-text",
+            "requiredInput": true
+          },
+          {
+            "addressId": 2,
+            "name": "diagnostic-code",
+            "access": "write",
+            "valueKind": "integer-identifier",
+            "requiredOutput": true
+          }
+        ],
+        "input": {
+          "addressId": 1,
+          "value": {
+            "kind": "literal-text",
+            "text": "resource"
+          }
+        }
+      },
+      "sourcePaths": [
+        "CommandExchange.cs",
+        "examples/CommandAi.QuickStart/Program.cs",
+        "docs/DOMAIN_COMPLETENESS.md"
+      ]
+    },
+    {
+      "id": "commandai.intent.represent",
+      "title": "Represent",
+      "purpose": "Inspect ordered compact and enriched atomic proposals without confusing representation with execution.",
+      "facts": [
+        "Compact Command= entries and enriched AtomicCommand= entries coexist under CommandAi/1.",
+        "Enriched commands carry distinct command and idempotency identities, opaque target and scope, typed arguments, optional preconditions, and an expected-outcome shape.",
+        "The GrammarAi body is bounded opaque transport; CommandAi preserves its bytes without parsing or validating grammar."
+      ],
+      "example": {
+        "protocol": "CommandAi/1",
+        "orderedCommands": [
+          {
+            "form": "compact",
+            "actionId": 1001,
+            "arguments": [
+              {
+                "parameterId": 2001,
+                "value": {
+                  "kind": "integer-identifier",
+                  "identifier": 42
+                }
+              },
+              {
+                "parameterId": 2002,
+                "value": {
+                  "kind": "literal-text",
+                  "text": "resource"
+                }
+              }
+            ]
+          },
+          {
+            "form": "compact",
+            "actionId": 1002,
+            "arguments": [
+              {
+                "parameterId": 2003,
+                "value": {
+                  "kind": "literal-text",
+                  "text": "Diagnostics"
+                }
+              }
+            ]
+          },
+          {
+            "form": "enriched",
+            "commandId": "2d2c4f5e-5e0c-4e8f-a57a-7d31e12d4b10",
+            "actionId": 1003,
+            "target": {
+              "kind": "literal-text",
+              "text": "repository-id"
+            },
+            "scope": {
+              "kind": "literal-text",
+              "text": "isolated-feature-branch"
+            },
+            "idempotencyKey": "quickstart-operation-001",
+            "outcome": {
+              "outcomeId": 700,
+              "fields": [
+                {
+                  "fieldId": 701,
+                  "valueKind": "literal-text",
+                  "required": true
+                }
+              ]
+            },
+            "arguments": [
+              {
+                "parameterId": 2004,
+                "value": {
+                  "kind": "literal-text",
+                  "text": "src/Program.cs"
+                }
+              }
+            ],
+            "preconditions": [
+              {
+                "grammarVersion": "TheSingularityWorkshop.GrammarAi.Observer@1",
+                "expression": "candidate.sha == expected.sha"
+              }
+            ],
+            "opaqueGrammarBody": {
+              "wireVersion": 1,
+              "fixtureBytesHex": "01020304"
+            }
+          }
+        ]
+      },
+      "sourcePaths": [
+        "CommandInstruction.cs",
+        "CommandProposal.cs",
+        "CommandAiTextCodec.cs",
+        "examples/CommandAi.QuickStart/Program.cs",
+        "docs/DOMAIN_COMPLETENESS.md"
+      ]
+    },
+    {
+      "id": "commandai.intent.correlate",
+      "title": "Correlate",
+      "purpose": "Demonstrate a typed response paired to the exact application-declared exchange.",
+      "facts": [
+        "The response carries the originating exchange identifier.",
+        "Validation requires the matching exchange identifier and an exact ordered match of address descriptors.",
+        "The JSON codec validates representation and correlation; it does not resolve addresses or write host memory."
+      ],
+      "example": {
+        "exchangeId": "6e54ec9e-7d38-4f40-b2a1-4b1770d15c02",
+        "output": {
+          "addressId": 2,
+          "value": {
+            "kind": "integer-identifier",
+            "identifier": 7001
+          }
+        },
+        "validation": "decodedResponse.ValidateFor(decodedExchange)"
+      },
+      "sourcePaths": [
+        "CommandExchange.cs",
+        "CommandExchangeTextCodec.cs",
+        "examples/CommandAi.QuickStart/Program.cs",
+        "docs/TRACEABILITY.md"
+      ]
+    },
+    {
+      "id": "commandai.intent.withhold",
+      "title": "Withhold",
+      "purpose": "Make the trust boundary explicit: successful decoding does not turn a response into authority.",
+      "facts": [
+        "Structural validity is not domain truth, evidence verification, authorization, or execution.",
+        "Opaque values and grammar payloads are not automatically secret-safe or trusted.",
+        "A response cannot grant itself permission to perform side effects."
+      ],
+      "sourcePaths": [
+        "CommandInstruction.cs",
+        "CommandExchangeTextCodec.cs",
+        "docs/DOMAIN_COMPLETENESS.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "commandai.intent.host-handoff",
+      "title": "Host Handoff",
+      "purpose": "Return the proposal to the trusted consuming application for all consequential decisions.",
+      "facts": [
+        "The consuming application owns action definitions and domain semantics.",
+        "The host resolves trusted identities and checks live state, policy, authorization, approval, replay/delivery, scheduling, dispatch, execution, lifecycle, and persistence.",
+        "ProtocolAi owns broader event and outcome provenance; GrammarAi owns grammar structure and validation; HeadlessAi owns configured endpoint communication."
+      ],
+      "sourcePaths": [
+        "docs/DOMAIN_COMPLETENESS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/DECISIONS.md"
+      ]
+    }
+  ],
+  "renderingBoundary": {
+    "rendererNeutral": true,
+    "containsGeometry": false,
+    "containsSceneGraph": false,
+    "containsCameraOrLocomotionPolicy": false,
+    "containsBackendResources": false,
+    "rendererOwns": "observer-relative representation and frame decisions",
+    "visualizeOwns": "scene/resource manifestation and backend execution",
+    "hostOwns": "locomotion, collision, input, accessibility, and lifecycle",
+    "storyBuilderOwns": "canonical destination, authored scene/beat identity, narrative continuity, and visitor navigation",
+    "storyManifestIsSeparateInput": true
+  },
+  "limitations": [
+    "This is semantic exhibit content, not a renderer scene graph or a production browser-host contract.",
+    "The examples are deterministic teaching fixtures from the quickstart, not live provider output or executed commands.",
+    "Stable station IDs in this file are CommandAi-local content identifiers, not StoryBuilder canonical scene or beat IDs.",
+    "The source revision and CI evidence identify the exact implementation snapshot from which these claims were derived; later source changes require a provenance refresh."
+  ]
+}
