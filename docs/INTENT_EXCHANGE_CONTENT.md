@@ -43,10 +43,12 @@ The StoryBuilder `storybuilder.authored-scene-beat.v1` manifest is a separate na
 
 The manifest identifies the exact CommandAi implementation snapshot from which its facts were derived:
 
-- Source revision: [`b8504c0e8e927056a5db679a0c5287da4c47361e`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b8504c0e8e927056a5db679a0c5287da4c47361e)
-- Exact-head verification: [CommandAi CI #819](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49193733192)
+- Manifest source revision: [`078b7370e649007749fd192ff48676057572678f`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/078b7370e649007749fd192ff48676057572678f)
+- Exact-head verification for that source snapshot: [CommandAi CI #834](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49213946142)
 
-That CI run passed build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped.
+The manifest's source revision and evidence fields identify the implementation/content snapshot from which its teaching facts were derived; they are intentionally not rewritten to the latest documentation-only commit. CI #834 passed build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped.
+
+The latest repository and documentation checkpoint is [`c856873`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/c856873d6d473b956e692e9b0d39ae4f63077156), validated by [exact-head CI #836](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49215622006). This separately verifies the current documentation and Pages review artifact; it does not change the manifest's declared source snapshot.
 
 When the source contract changes, update the content facts and source revision together, then validate the new exact head. A successful content-file build does not establish a native Renderer → Visualize browser path.
 
