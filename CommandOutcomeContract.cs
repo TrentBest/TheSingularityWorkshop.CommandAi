@@ -9,6 +9,9 @@ namespace TheSingularityWorkshop.CommandAi;
 /// </remarks>
 public sealed record CommandOutcomeContract
 {
+    /// <summary>Creates a bounded declaration of the shape expected from an outcome.</summary>
+    /// <param name="outcomeId">A positive application-defined outcome identity.</param>
+    /// <param name="fields">The optional ordered field declarations.</param>
     public CommandOutcomeContract(ulong outcomeId, IEnumerable<CommandOutcomeField>? fields = null)
     {
         if (outcomeId == 0)
