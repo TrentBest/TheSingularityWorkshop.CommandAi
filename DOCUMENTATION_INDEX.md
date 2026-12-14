@@ -22,6 +22,7 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Review UML view coverage | [UML view inventory](docs/UML/VIEW_INVENTORY.md) · [UML index](docs/UML/README.md) |
 | Review current maturity and evidence | [Status](docs/REFLECTION.md) · [Documentation conformance](docs/DOCUMENTATION_CONFORMANCE.md) |
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
+| Inspect renderer-neutral semantic content for the Intent Exchange | [Content contract guide](docs/INTENT_EXCHANGE_CONTENT.md) · [v1 JSON](docs/site/intent-exchange-content.v1.json) · [v1 schema](docs/site/intent-exchange-content.v1.schema.json) |
 | Inspect the optional MicroBundle adapter | [MicroBundle inventory](docs/MICROBUNDLE_INVENTORY.md) · [Adapter guide](docs/microbundles/CommandAiMicroBundle.md) |
 | Inspect source-backed types and diagrams | [Type guide index](docs/types/README.md) · [UML/use-case index](docs/UML/README.md) · [Address-space family](docs/types/CommandExchange.md) |
 | Read agent instructions | [AGENTS.md](AGENTS.md) |
