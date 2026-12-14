@@ -10,24 +10,34 @@ namespace TheSingularityWorkshop.CommandAi;
 /// </summary>
 public static class CommandExchangeTextCodec
 {
+    /// <summary>Maximum encoded or decoded exchange envelope size in UTF-16 characters.</summary>
     public const int MaxEnvelopeCharacters = CommandLimits.MaxEnvelopeCharacters;
     private const string Protocol = "CommandAi/1";
     // JSON escaping can expand one UTF-16 code unit to at most six UTF-8 bytes (\\u0000).
     // This caps transient serialization memory before the final UTF-16 character-count check.
     private const int MaxEncodedUtf8Bytes = MaxEnvelopeCharacters * 6;
 
+    /// <summary>Encodes a correlated request and its descriptor/input snapshot as canonical JSON.</summary>
+    /// <param name="exchange">The immutable request to encode.</param>
+    /// <returns>The bounded canonical JSON envelope.</returns>
     public static string Encode(CommandExchange exchange)
     {
         ArgumentNullException.ThrowIfNull(exchange);
         return EncodeCore("exchange", exchange.ExchangeId, exchange.AddressSpace, "inputs", exchange.Inputs);
     }
 
+    /// <summary>Encodes a correlated response and its descriptor/output snapshot as canonical JSON.</summary>
+    /// <param name="response">The immutable response to encode.</param>
+    /// <returns>The bounded canonical JSON envelope.</returns>
     public static string Encode(CommandResponse response)
     {
         ArgumentNullException.ThrowIfNull(response);
         return EncodeCore("response", response.ExchangeId, response.AddressSpace, "outputs", response.Outputs);
     }
 
+    /// <summary>Decodes and structurally validates a request envelope.</summary>
+    /// <param name="text">The bounded canonical JSON envelope.</param>
+    /// <returns>An immutable correlated request snapshot.</returns>
     public static CommandExchange DecodeExchange(string text)
     {
         using var document = Parse(text);
@@ -41,6 +51,9 @@ public static class CommandExchangeTextCodec
         catch (ArgumentException ex) { throw new FormatException("The exchange contains invalid address values.", ex); }
     }
 
+    /// <summary>Decodes and structurally validates a response envelope.</summary>
+    /// <param name="text">The bounded canonical JSON envelope.</param>
+    /// <returns>An immutable correlated response snapshot; it remains untrusted intent.</returns>
     public static CommandResponse DecodeResponse(string text)
     {
         using var document = Parse(text);
