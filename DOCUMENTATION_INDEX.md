@@ -24,6 +24,7 @@ CommandAi/1 is the approved provider-neutral representation for immutable, order
 | Understand the diegetic Pages exhibit and publication boundary | [Exchange Console Pages experience](docs/PAGES_EXPERIENCE.md) |
 | Inspect renderer-neutral semantic content for the Intent Exchange | [Content contract guide](docs/INTENT_EXCHANGE_CONTENT.md) · [v1 JSON](docs/site/intent-exchange-content.v1.json) · [v1 schema](docs/site/intent-exchange-content.v1.schema.json) |
 | Inspect the optional MicroBundle adapter | [MicroBundle inventory](docs/MICROBUNDLE_INVENTORY.md) · [Adapter guide](docs/microbundles/CommandAiMicroBundle.md) |
+| Review the historical ecosystem adoption inventory (2026-11-14 snapshot; not current status) | [Ecosystem adoption assessment](docs/ECOSYSTEM_ADOPTION_ASSESSMENT.md) |
 | Inspect source-backed types and diagrams | [Type guide index](docs/types/README.md) · [UML/use-case index](docs/UML/README.md) · [Address-space family](docs/types/CommandExchange.md) |
 | Read agent instructions | [AGENTS.md](AGENTS.md) |
 | Shared documentation rules | [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md) |
