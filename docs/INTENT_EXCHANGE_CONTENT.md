@@ -9,6 +9,8 @@
 
 The companion `intent-exchange-content.v1.schema.json` defines the v1 JSON shape.
 
+The schema closes the versioned envelope and its metadata/station/boundary objects against undeclared properties. Each station's `example` payload is intentionally an open object: it carries a deterministic CommandAi teaching fixture whose internal wire/example shape belongs to the represented source contract, not to this presentation envelope. The required rendering-ownership fields are explicit so a consumer cannot silently omit a boundary owner.
+
 This is a **domain-content contract**, not a rendering or runtime contract. It deliberately contains no geometry, scene graph, camera, locomotion, input, collision, backend resources, or provider-specific rendering instructions.
 
 ## Five semantic stations
