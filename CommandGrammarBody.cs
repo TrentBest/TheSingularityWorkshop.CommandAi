@@ -4,6 +4,9 @@ namespace TheSingularityWorkshop.CommandAi;
 /// <remarks>CommandAi validates transport framing and resource bounds only; GrammarAi owns decoding and structural validation.</remarks>
 public sealed class CommandGrammarBody
 {
+    /// <summary>Copies an opaque GrammarAi payload into a bounded immutable transport value.</summary>
+    /// <param name="grammarWireVersion">The positive GrammarAi wire-format version.</param>
+    /// <param name="payload">The non-empty encoded payload bytes.</param>
     public CommandGrammarBody(int grammarWireVersion, ReadOnlySpan<byte> payload)
     {
         if (grammarWireVersion <= 0)
@@ -18,6 +21,7 @@ public sealed class CommandGrammarBody
 
     private readonly byte[] _payload;
 
+    /// <summary>Gets the opaque GrammarAi wire-format version.</summary>
     public int GrammarWireVersion { get; }
 
     /// <summary>Returns a defensive copy so callers cannot mutate the stored wire payload.</summary>
@@ -25,6 +29,7 @@ public sealed class CommandGrammarBody
 
     internal int PayloadLength => _payload.Length;
 
+    /// <summary>Gets the canonical Base64 representation of the stored payload.</summary>
     public string PayloadBase64 => Convert.ToBase64String(_payload);
 
     internal static CommandGrammarBody FromBase64(int version, string payloadBase64)
