@@ -65,9 +65,11 @@
               "type": "string",
               "format": "uri"
             }
-          }
+          },
+          "additionalProperties": false
         }
-      }
+      },
+      "additionalProperties": false
     },
     "semantics": {
       "type": "object",
@@ -94,7 +96,8 @@
           },
           "minItems": 1
         }
-      }
+      },
+      "additionalProperties": false
     },
     "stations": {
       "type": "array",
@@ -128,7 +131,8 @@
             }
           },
           "example": {
-            "type": "object"
+            "type": "object",
+            "description": "A source-backed deterministic teaching fixture. Its payload shape is intentionally owned by the represented CommandAi example rather than this presentation-content envelope."
           },
           "sourcePaths": {
             "type": "array",
@@ -137,7 +141,8 @@
               "type": "string"
             }
           }
-        }
+        },
+        "additionalProperties": false
       }
     },
     "renderingBoundary": {
@@ -148,6 +153,10 @@
         "containsSceneGraph",
         "containsCameraOrLocomotionPolicy",
         "containsBackendResources",
+        "rendererOwns",
+        "visualizeOwns",
+        "hostOwns",
+        "storyBuilderOwns",
         "storyManifestIsSeparateInput"
       ],
       "properties": {
@@ -181,7 +190,8 @@
         "storyManifestIsSeparateInput": {
           "const": true
         }
-      }
+      },
+      "additionalProperties": false
     },
     "limitations": {
       "type": "array",
