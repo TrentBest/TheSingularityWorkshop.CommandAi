@@ -1,0 +1,62 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
+# Intent Exchange semantic content contract
+
+## Purpose
+
+`docs/site/intent-exchange-content.v1.json` is CommandAi's renderer-neutral semantic content projection for the Exchange Console / Intent Exchange Laboratory. It gives downstream experience infrastructure stable CommandAi-local station identifiers, technically grounded teaching facts, deterministic examples, source paths, and exact source-revision evidence.
+
+The companion `intent-exchange-content.v1.schema.json` defines the v1 JSON shape.
+
+This is a **domain-content contract**, not a rendering or runtime contract. It deliberately contains no geometry, scene graph, camera, locomotion, input, collision, backend resources, or provider-specific rendering instructions.
+
+## Five semantic stations
+
+| Station ID | Teaching responsibility | Source-backed content |
+|---|---|---|
+| `commandai.intent.declare` | Declare | Application-owned address descriptors, access direction, value kinds, required input/output slots, opaque GrammarAi metadata |
+| `commandai.intent.represent` | Represent | Ordered compact and enriched CommandAi/1 atomic proposals, typed arguments, target/scope, preconditions, idempotency identity, expected-outcome shape |
+| `commandai.intent.correlate` | Correlate | Typed exchange inputs and response outputs, exchange identity, exact ordered descriptor matching |
+| `commandai.intent.withhold` | Withhold | Structural validity does not establish domain truth, trust, authorization, or execution |
+| `commandai.intent.host-handoff` | Host Handoff | The consuming host owns live-state validation, policy, approval, authorization, dispatch, execution, lifecycle, and persistence |
+
+The quickstart values in the JSON are deterministic teaching fixtures copied from the source-backed quickstart. They are not live provider output, approved domain identifiers, or executed commands.
+
+## Ownership boundaries
+
+- **CommandAi** owns the semantic facts about its proposal and address-space exchange contracts.
+- **ProtocolAi** owns shared vocabulary identity and broader event/outcome provenance.
+- **GrammarAi** owns grammar definitions and grammar-specific structural validation. CommandAi carries optional grammar metadata opaquely.
+- **HeadlessAi** owns configured endpoint communication.
+- **Consuming host / FSM_Execution** owns domain meaning, live-state checks, policy, authorization, approval, replay/delivery, scheduling, dispatch, execution, lifecycle, and persistence.
+- **Renderer** owns observer-relative representation and renderer-neutral frame decisions.
+- **Visualize** owns scene/resource manifestation and backend execution.
+- **Experiences / host** owns locomotion, collision, input, accessibility, and lifecycle.
+- **StoryBuilder** owns canonical destination identity, authored scene/beat identity, shared continuity, and visitor navigation.
+
+The StoryBuilder `storybuilder.authored-scene-beat.v1` manifest is a separate narrative input, not a renderer scene graph. The station IDs in this content projection are local semantic IDs; they are not StoryBuilder destination, place, scene, revision, or beat IDs.
+
+## Provenance and truth
+
+The manifest identifies the exact CommandAi implementation snapshot from which its facts were derived:
+
+- Source revision: [`b8504c0e8e927056a5db679a0c5287da4c47361e`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b8504c0e8e927056a5db679a0c5287da4c47361e)
+- Exact-head verification: [CommandAi CI #819](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49193733192)
+
+That CI run passed build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped.
+
+When the source contract changes, update the content facts and source revision together, then validate the new exact head. A successful content-file build does not establish a native Renderer → Visualize browser path.
+
+## Production integration gate
+
+This projection is ready to be mapped by a consumer adapter, but no production adapter is claimed here. CommandAi must pin the actual Renderer frame/provenance contract and Visualize browser scene/resource host contract before claiming a native first-person experience. Unsupported content or resources must fail closed in the owning provider contract.
+
+The historical local Three.js prototype remains historical interaction evidence only. It is not a production fallback, default entrypoint, or deployment candidate.
+
+StoryBuilder has not yet assigned CommandAi's canonical destination/place/logical-scene/revision/beat roster or visitor-map placement and return route. CommandAi will consume that assignment and will not mint shared narrative identity.
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
