@@ -56,7 +56,7 @@ This projection is ready to be mapped by a consumer adapter, but no production a
 
 The historical local Three.js prototype remains historical interaction evidence only. It is not a production fallback, default entrypoint, or deployment candidate.
 
-StoryBuilder has not yet assigned CommandAi's canonical destination/place/logical-scene/revision/beat roster or visitor-map placement and return route. CommandAi will consume that assignment and will not mint shared narrative identity.
+StoryBuilder's current `development/site/destinations.json` already contains the canonical CommandAi destination: `commandai-exchange-console` / **CommandAi — The Exchange Console / Command Foundry**, owned by this repository. At register revision `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`, it remains `readiness: partial` with `canonicalRoute: null`. The destination identity and narrative role therefore exist; the remaining StoryBuilder-owned handoff is the canonical route, place/logical-scene/current-revision identities, authored beat roster and manifest snapshot/retrieval revision, visitor-map placement, and arrival/departure/return route (or explicit defer). CommandAi will consume those assignments and will not mint parallel shared narrative identity.
 
 ---
 
