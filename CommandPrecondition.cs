@@ -8,6 +8,9 @@ namespace TheSingularityWorkshop.CommandAi;
 /// </remarks>
 public sealed record CommandPrecondition
 {
+    /// <summary>Stores an opaque grammar-versioned precondition expression without evaluating it.</summary>
+    /// <param name="grammarVersion">The non-empty external grammar version identifier.</param>
+    /// <param name="expression">The bounded expression text to preserve.</param>
     public CommandPrecondition(string grammarVersion, string expression)
     {
         if (string.IsNullOrWhiteSpace(grammarVersion))
