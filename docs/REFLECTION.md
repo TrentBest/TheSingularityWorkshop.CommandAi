@@ -1,5 +1,19 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+<!-- Current checkpoint — 2026-12-14 -->
+
+## Current implementation, evidence, and Pages gate — 2026-12-14
+
+- Current validated documentation baseline before this refresh: [`f5ce502`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/f5ce502493c43086dfa1eb374279a6f62649e837). Exact-head [CI #805](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49180505628) passed build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and browser acceptance. NuGet publication and Pages deployment were skipped.
+- The README's earlier CI #783 / eight-browser-test status was stale. The README has now been aligned to CI #805 and the current Pages gates in this development commit; its new exact-head workflow run must complete before this documentation refresh is called validated.
+- CommandAi's domain remains bounded provider-neutral intent and correlated typed address-space exchange. The local Three.js Intent Exchange FPS is retained only as historical browser-interaction/acceptance evidence. It is not the production rendering path, a fallback, or eligible for deployment.
+- StoryBuilder's implemented `storybuilder.authored-scene-beat.v1` manifest/schema/exporter is available as neutral authored narrative input. It does not assign CommandAi's canonical destination/place/scene/beat roster or provide renderer geometry. StoryBuilder #21 still has no owner confirmation of CommandAi's canonical destination assignment; do not invent IDs or parallel canon.
+- Renderer #29 and Visualize #61 remain the provider coordination points. Visualize has reported that its C# snapshot/Renderer adapter and Starbase-specific WebGPU runner do not yet establish a generic browser scene-content/host bridge. A provenance correction now forwards opaque `SourceRevisionId` through the Visualize Renderer adapter, but the generic browser WebGPU contract remains open. CommandAi must consume the eventual published contract rather than add a competing scene graph or third-party renderer.
+- Next implementation increment: keep CommandAi-owned exhibit facts renderer-neutral (stable semantic station IDs, typed examples, trust-boundary state, exact source revision) and add deterministic fixtures/tests only where they exercise CommandAi's own contract. Do not couple CommandAi to Renderer, Visualize, browser APIs, or StoryBuilder.Core.
+- Governance: all work remains on `development`; no merge, release, package publication, Pages deployment, `master` write, branch deletion/rewrite, or credential/secret change was performed.
+
+---
+
 
 ## ADP, exact-run evidence, and Pages readiness — 2026-12-13
 
