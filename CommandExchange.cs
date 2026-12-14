@@ -4,9 +4,13 @@ namespace TheSingularityWorkshop.CommandAi;
 [Flags]
 public enum CommandAddressAccess
 {
+    /// <summary>The descriptor grants neither input nor output participation.</summary>
     None = 0,
+    /// <summary>The address may be supplied as an exchange input.</summary>
     Read = 1,
+    /// <summary>The address may be populated as an exchange response output.</summary>
     Write = 2,
+    /// <summary>The address may be used for both inputs and outputs.</summary>
     ReadWrite = Read | Write
 }
 
@@ -16,6 +20,16 @@ public enum CommandAddressAccess
 /// </summary>
 public sealed record CommandAddressDescriptor
 {
+    /// <summary>Creates a validated descriptor for one application-owned value slot.</summary>
+    /// <param name="addressId">A positive, stable identity within the address space.</param>
+    /// <param name="name">A human-readable slot name.</param>
+    /// <param name="access">Whether the slot accepts inputs, outputs, or both.</param>
+    /// <param name="valueKind">The only value representation accepted for this slot.</param>
+    /// <param name="requiredInput">Whether every exchange must supply this readable slot.</param>
+    /// <param name="requiredOutput">Whether every response must supply this writable slot.</param>
+    /// <param name="description">Optional descriptive text for observers.</param>
+    /// <param name="grammarDefinitionId">Optional opaque GrammarAi definition identity.</param>
+    /// <param name="grammarSchemaVersion">Optional opaque GrammarAi schema version paired with the definition identity.</param>
     public CommandAddressDescriptor(
         ulong addressId,
         string name,
@@ -55,12 +69,20 @@ public sealed record CommandAddressDescriptor
         GrammarSchemaVersion = grammarSchemaVersion;
     }
 
+    /// <summary>Gets the positive address identity; it is not a memory pointer.</summary>
+    /// <summary>Gets the address identity associated with the value.</summary>
     public ulong AddressId { get; }
+    /// <summary>Gets the display name of the application-owned slot.</summary>
     public string Name { get; }
+    /// <summary>Gets the permitted input/output participation.</summary>
     public CommandAddressAccess Access { get; }
+    /// <summary>Gets the required typed value representation.</summary>
     public CommandValueKind ValueKind { get; }
+    /// <summary>Gets whether an exchange must include this readable slot.</summary>
     public bool RequiredInput { get; }
+    /// <summary>Gets whether a response must include this writable slot.</summary>
     public bool RequiredOutput { get; }
+    /// <summary>Gets optional observer-facing descriptive text.</summary>
     public string? Description { get; }
     /// <summary>Opaque GrammarAi definition identity; CommandAi does not resolve or validate it.</summary>
     public ulong? GrammarDefinitionId { get; }
@@ -71,9 +93,12 @@ public sealed record CommandAddressDescriptor
 /// <summary>An immutable, application-defined collection of address descriptors.</summary>
 public sealed class CommandAddressSpace
 {
+    /// <summary>Maximum number of descriptors accepted in one address space.</summary>
     public const int MaxAddresses = 1024;
     private readonly IReadOnlyDictionary<ulong, CommandAddressDescriptor> _byId;
 
+    /// <summary>Creates an immutable snapshot of unique application-owned address descriptors.</summary>
+    /// <param name="addresses">The non-empty descriptor sequence to snapshot.</param>
     public CommandAddressSpace(IEnumerable<CommandAddressDescriptor> addresses)
     {
         ArgumentNullException.ThrowIfNull(addresses);
@@ -89,6 +114,7 @@ public sealed class CommandAddressSpace
         _byId = map;
     }
 
+    /// <summary>Gets the immutable descriptors in their declared order.</summary>
     public IReadOnlyList<CommandAddressDescriptor> Addresses { get; }
 
     internal CommandAddressDescriptor Get(ulong addressId) =>
@@ -100,6 +126,9 @@ public sealed class CommandAddressSpace
 /// <summary>Binds a declared address identifier to a typed value; it does not read or write host memory.</summary>
 public sealed record CommandAddressValue
 {
+    /// <summary>Binds a typed value to a declared address identity without accessing host memory.</summary>
+    /// <param name="addressId">The positive address identity.</param>
+    /// <param name="value">The immutable typed value.</param>
     public CommandAddressValue(ulong addressId, CommandValue value)
     {
         if (addressId == 0) throw new ArgumentOutOfRangeException(nameof(addressId));
@@ -109,14 +138,20 @@ public sealed record CommandAddressValue
     }
 
     public ulong AddressId { get; }
+    /// <summary>Gets the typed value associated with the address.</summary>
     public CommandValue Value { get; }
 }
 
 /// <summary>A correlated request/context exchange against an application-defined address space.</summary>
 public sealed class CommandExchange
 {
+    /// <summary>Maximum number of values accepted in one exchange or response.</summary>
     public const int MaxValues = 1024;
 
+    /// <summary>Creates an immutable, correlated request snapshot and validates its readable inputs.</summary>
+    /// <param name="exchangeId">A non-empty correlation identity shared with the response.</param>
+    /// <param name="addressSpace">The application-defined descriptors governing the exchange.</param>
+    /// <param name="inputs">Typed values supplied for readable addresses.</param>
     public CommandExchange(Guid exchangeId, CommandAddressSpace addressSpace, IEnumerable<CommandAddressValue> inputs)
     {
         if (exchangeId == Guid.Empty) throw new ArgumentException("Exchange ID cannot be empty.", nameof(exchangeId));
@@ -129,8 +164,11 @@ public sealed class CommandExchange
         Inputs = Array.AsReadOnly(snapshot);
     }
 
+    /// <summary>Gets the non-empty request/response correlation identity.</summary>
     public Guid ExchangeId { get; }
+    /// <summary>Gets the immutable address descriptor snapshot governing this exchange.</summary>
     public CommandAddressSpace AddressSpace { get; }
+    /// <summary>Gets the immutable typed input values in supplied order.</summary>
     public IReadOnlyList<CommandAddressValue> Inputs { get; }
 
     internal static void ValidateValues(
@@ -167,6 +205,10 @@ public sealed class CommandExchange
 /// <summary>A correlated response containing values for writable addresses in the originating exchange.</summary>
 public sealed class CommandResponse
 {
+    /// <summary>Creates an immutable response snapshot and validates its writable outputs.</summary>
+    /// <param name="exchangeId">The correlation identity of the originating exchange.</param>
+    /// <param name="addressSpace">The descriptor snapshot against which outputs are validated.</param>
+    /// <param name="outputs">Typed values supplied for writable addresses.</param>
     public CommandResponse(Guid exchangeId, CommandAddressSpace addressSpace, IEnumerable<CommandAddressValue> outputs)
     {
         if (exchangeId == Guid.Empty) throw new ArgumentException("Exchange ID cannot be empty.", nameof(exchangeId));
@@ -181,6 +223,7 @@ public sealed class CommandResponse
 
     public Guid ExchangeId { get; }
     public CommandAddressSpace AddressSpace { get; }
+    /// <summary>Gets the immutable typed output values in supplied order.</summary>
     public IReadOnlyList<CommandAddressValue> Outputs { get; }
 
     /// <summary>Ensures a response belongs to the request it is being paired with.</summary>
