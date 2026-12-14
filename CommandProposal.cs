@@ -9,6 +9,9 @@ public sealed record CommandProposal
     /// <summary>The current wire protocol. Enriched atomic commands are an additive CommandAi/1 extension.</summary>
     public const string CurrentProtocolVersion = "CommandAi/1";
 
+    /// <summary>Creates an immutable, ordered proposal and enforces proposal-wide structural bounds.</summary>
+    /// <param name="commands">The non-empty sequence of compact or enriched atomic commands.</param>
+    /// <param name="protocolVersion">The supported CommandAi protocol identity.</param>
     public CommandProposal(IEnumerable<CommandInstruction> commands, string protocolVersion = CurrentProtocolVersion)
     {
         if (!string.Equals(protocolVersion, CurrentProtocolVersion, StringComparison.Ordinal))
