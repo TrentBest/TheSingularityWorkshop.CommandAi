@@ -15,7 +15,7 @@ This distinction matters whenever a model, agent, service, or application propos
 
 ## 2. Concepts and vocabulary
 
-- **Command identity:** a non-empty GUID identifying one proposed command, distinct from action identity and idempotency identity.
+- **Command identity:** a non-empty GUID identifying one proposed command, distinct from capability identity and idempotency identity.
 - **Capability identity (`ActionId`):** a positive opaque integer identifying a capability in a vocabulary owned by the consuming application. The retained field name is a wire/API compatibility label, not a claim that CommandAi owns game-action semantics.
 - **Target and scope:** typed opaque values identifying the intended resource and boundary.
 - **Precondition:** a bounded opaque expression paired with its GrammarAi grammar version.
@@ -28,7 +28,7 @@ This distinction matters whenever a model, agent, service, or application propos
 - **Grammar body:** an optional opaque byte payload paired with a positive GrammarAi wire-format version and transported as canonical Base64.
 - **Protocol version:** the explicit representation contract. The approved and only supported version is `CommandAi/1`; compact and enriched forms coexist.
 
-An identifier is not a name. The integer `1001` has no universal meaning; the host maps it to a trusted action definition. Likewise, the order of arguments is preserved, but the generic package does not know whether the parameter is a resource, a mode, a path, or a diagnostic selector.
+An identifier is not a name. The integer `1001` has no universal meaning; the host maps it to a trusted capability definition. Likewise, the order of arguments is preserved, but the generic package does not know whether the parameter is a resource, a mode, a path, or a diagnostic selector.
 
 A proposal is not a transaction, workflow, authorization token, result, or UI instruction.
 
