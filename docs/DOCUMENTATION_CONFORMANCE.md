@@ -5,6 +5,12 @@
 
 **Scope:** active `development` branch. This is a human-maintained conformance inventory, not a generated completeness report. It records what is present, what is verified, and what remains below the shared [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md).
 
+## Current exact-head evidence — 2026-12-15
+
+The latest fully completed source checkpoint is [`830b5a587ceda96293c8f6c0a2170f7c3efa7e94`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/830b5a587ceda96293c8f6c0a2170f7c3efa7e94), validated by exact-head [CI #914](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49489272514). Build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed; NuGet publication and Pages deployment were skipped. Later README, reflection, traceability, and Pages-experience refreshes are being validated by their own exact-head runs and must not inherit CI #914's status.
+
+The current workflow checks compiler-emitted public API XML documentation against the public-type index and requires a per-type UML companion. UML/use-case pages remain human-authored; the inventory does not prove semantic relationship coverage or deterministic diagram freshness. The remaining source-derived diagram generator and automated requirement-to-test mapping are explicit gaps.
+
 ## 01 — What is being assessed?
 
 The standard applies to CommandAi as a domain-owning library with a public Pages experience, an optional MicroBundle adapter, a typed public API, and meaningful domain theory. It does not transfer CommandAi's implementation authority to FSM_COS or StoryBuilder.
