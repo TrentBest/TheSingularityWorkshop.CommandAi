@@ -42,11 +42,11 @@ A polished README or green build is not proof that the documentation set is comp
 - **Human-authored:** UML and architecture diagrams are explanatory models; they are not Roslyn-generated ASTs, complete call graphs, or runtime traces.
 - **Tested:** exact-head CI records the .NET build/tests, quickstarts, packed-package consumers, Pages artifact validation, and Playwright browser suite.
 - **Not claimed:** benchmark results, complete static relationship coverage, generated UML freshness, public Pages deployment of the current artifact, or downstream consumer release readiness.
-The implementation and documentation checkpoint at this conformance refresh (2026-12-15) is [`3ed59ab85e952eac88213380bcb26fe675826ec1`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/3ed59ab85e952eac88213380bcb26fe675826ec1), validated by exact-head [CI #887](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49433864988). .NET build/tests with coverage, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed. NuGet publication and Pages deployment were skipped. This validates the review artifact and browser behavior, not a public deployment or production renderer.
+The current exact-head documentation and implementation checkpoint is [`d62a9412c5a53f9bc656a9711ee152982c03c661`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/d62a9412c5a53f9bc656a9711ee152982c03c661), validated by [CI #900](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49467862482). Build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed. NuGet publication and live Pages deployment were skipped. This verifies the exact-head review artifact and browser behavior; it does not establish a public deployment or production Renderer/Visualize integration.
 
 ### Current development-head qualification (2026-12-15)
 
-Subsequent documentation-only evidence refresh commits are on `development`. Exact-head CI for those documentation commits is pending; CI #876 validates the implementation-source checkpoint `dc47cd8`, not the later documentation commits.
+The current `development` head is `d62a9412c5a53f9bc656a9711ee152982c03c661`; its exact-head CI #900 passed build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and live Pages deployment were skipped. The earlier CI #876 note below is historical evidence for the older `dc47cd8` checkpoint, not the current head.
 
 ### Historical development-head qualification (2026-12-14)
 
