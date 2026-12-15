@@ -7,7 +7,7 @@
 
 CommandAi has two representation surfaces within the same `CommandAi/1` protocol identity:
 
-- `CommandProposal` represents ordered atomic action proposals in the original compact form or an enriched form with explicit command identity, target, scope, preconditions, idempotency identity, and expected-outcome shape.
+- `CommandProposal` represents ordered atomic capability-invocation proposals in the original compact form or an enriched form with explicit command identity, target, scope, preconditions, idempotency identity, and expected-outcome shape.
 - The address-space exchange model describes application-defined input/context slots and output slots, correlated by an exchange GUID.
 
 `CommandExchangeTextCodec` serializes exchanges and responses as deterministic compact JSON. The envelope declares the protocol, message kind, exchange ID, complete address descriptors, and the corresponding input or output values. Property order is fixed by the encoder; decoders reject duplicate or unknown properties, unsupported enum names, malformed identifiers, invalid descriptor/value shapes, and over-limit collections or envelopes. The proposal codec is line-oriented: legacy compact `Command=` entries retain their representation, while enriched commands use bounded `AtomicCommand=` JSON entries. The enriched reader rejects unknown and duplicate JSON properties and enforces JSON depth 16. Older compact-only readers must be upgraded before consuming enriched entries.

@@ -5,7 +5,7 @@
 
 ## 01 — What it is
 
-An immutable representation of one proposed action. CommandAi/1 supports both the original compact action-plus-arguments form and an enriched atomic form.
+An immutable representation of one proposed capability invocation. CommandAi/1 supports both the original compact capability-identity-plus-arguments form and an enriched atomic form.
 
 ## 02 — Why it exists
 
@@ -13,9 +13,9 @@ A consumer needs a bounded representation of intent without letting the represen
 
 ## 03 — How it works
 
-Both forms carry a positive opaque `ActionId` and ordered typed arguments with positive, unique parameter IDs. The enriched constructor additionally requires a non-empty `CommandId`, typed opaque `Target` and `Scope`, bounded `IdempotencyKey`, and `OutcomeContract`; it may carry bounded preconditions and an opaque GrammarAi body. `HasAtomicContract` distinguishes the enriched form. Compact fields remain absent rather than receiving inferred defaults.
+Both forms carry a positive opaque `ActionId` (the retained API/wire name for a consuming-application capability identity) and ordered typed arguments with positive, unique parameter IDs. The enriched constructor additionally requires a non-empty `CommandId`, typed opaque `Target` and `Scope`, bounded `IdempotencyKey`, and `OutcomeContract`; it may carry bounded preconditions and an opaque GrammarAi body. `HasAtomicContract` distinguishes the enriched form. Compact fields remain absent rather than receiving inferred defaults.
 
-CommandAi preserves representation and bounds only. GrammarAi owns grammar validation; the consuming host resolves action/target/scope meaning, evaluates live preconditions, enforces replay policy, authorizes, and executes.
+CommandAi preserves representation and bounds only. The consuming application owns the capability vocabulary and its meaning. GrammarAi owns grammar validation when a consumer chooses that optional composition; the trusted host resolves capability/target/scope meaning, evaluates live preconditions, enforces replay policy, authorizes, and executes.
 
 Source: [CommandInstruction.cs](../../CommandInstruction.cs). Builder: [CommandInstructionBuilder.cs](../../CommandInstructionBuilder.cs). Tests: [CommandAiTextCodecTests.cs](../../tests/CommandAi.Tests/CommandAiTextCodecTests.cs) and [CommandGrammarBodyTests.cs](../../tests/CommandAi.Tests/CommandGrammarBodyTests.cs).
 

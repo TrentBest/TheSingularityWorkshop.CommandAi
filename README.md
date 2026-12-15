@@ -19,7 +19,7 @@
 
 ## 01 What is CommandAi?
 
-**CommandAi defines provider-neutral, immutable representations for application/AI exchanges.** Its proposal model carries ordered atomic actions and typed arguments in both the original compact form and an enriched atomic-command form. The enriched form adds explicit command identity, target, scope, preconditions, idempotency identity, and an expected-outcome contract. Its address-space model describes declared input/context slots and writable response slots, with local request/response correlation.
+**CommandAi defines provider-neutral, immutable representations for application/AI exchanges.** Its proposal model carries ordered atomic capability-invocation proposals and typed arguments in both the original compact form and an enriched atomic-command form. The retained `ActionId` field carries a consuming-application capability identity; it does not prescribe that capability's semantics. The enriched form adds explicit command identity, target, scope, preconditions, idempotency identity, and an expected-outcome contract. Its address-space model describes declared input/context slots and writable response slots, with local request/response correlation.
 
 The protocol identity remains `CommandAi/1`. That identity is not the NuGet package version; internal contract evolution does not automatically require a version increment.
 

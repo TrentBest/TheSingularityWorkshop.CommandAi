@@ -20,10 +20,10 @@ The application retains ownership of actual memory, persistence, calculations, o
 |---|---|---|
 | Protocol identity | CommandProposal.CurrentProtocolVersion is CommandAi/1 | CommandAi |
 | Proposal structure | Non-empty ordered collection; compact and enriched entries may coexist | CommandAi |
-| Command identity | Non-empty GUID, distinct from action identity; unique among enriched commands in one proposal | CommandAi carries identity; host owns lifecycle/correlation |
+| Command identity | Non-empty GUID, distinct from the consuming application's capability identity; unique among enriched commands in one proposal | CommandAi carries identity; host owns lifecycle/correlation |
 | Proposal identity | No proposal-level identity is carried by the atomic proposal model | Intentionally absent; ProtocolAi/host owns cross-message correlation and provenance. Add only for a concrete consumer requirement |
 | Parent, causal, and correlation identity | Not represented on an atomic command | ProtocolAi/host owns causal chains, event correlation, and provenance; do not duplicate these without a concrete contract need |
-| Action identity | Positive opaque integer | CommandAi validates representation; consuming host defines meaning |
+| Capability identity (`ActionId` API/wire field) | Positive opaque integer identifying a capability in the consuming application's vocabulary; not a game/protocol action ID | CommandAi validates representation; consuming application owns the vocabulary and capability meaning; trusted host validates and applies it |
 | Target and scope | Required typed opaque values for enriched commands; absent for compact commands | CommandAi bounds representation; consuming host defines meaning and validates current state |
 | Parameter identity/value | Positive parameter ID paired with integer identifier or bounded literal text; duplicate parameter IDs rejected per command | CommandAi |
 | Optionality, defaults, and parameter schema semantics | Missing arguments do not receive inferred defaults; CommandAi carries only supplied typed values | GrammarAi/domain action definition owns required/optional/default/schema semantics; host resolves the action definition |
@@ -44,6 +44,8 @@ The application retains ownership of actual memory, persistence, calculations, o
 | Canonical bytes, signatures, hashes | No canonical signing/digest contract | Not implemented |
 | Secret classification and redaction | No secret metadata or redaction API | Host/security layer; opaque does not mean secret-safe |
 | Authorization and execution | No policy, credential, dispatch, or execution API | FSM_Execution / consuming host |
+
+The `ActionId` name is retained for compatibility, but its domain role is a consuming-application capability identity—not an individual game action, SC2 ability, or executable operation. CommandAi carries that identity without owning the consumer's capability vocabulary or semantics. A capability proposal remains structured intent; a trusted host must resolve it against the active consumer definition and independently validate state, policy, and authorization.
 
 These are representation guarantees. They do not establish that an ID exists in a host vocabulary, that a precondition is true, that an idempotency key has been enforced, or that execution is safe or authorized.
 

@@ -3,9 +3,9 @@ using System.Collections.ObjectModel;
 namespace TheSingularityWorkshop.CommandAi;
 
 /// <summary>
-/// One immutable command proposal. Compact legacy commands carry an action and ordered arguments;
-/// enriched atomic commands additionally carry identity, target, scope, preconditions, idempotency,
-/// and an expected-outcome contract.
+/// One immutable capability-invocation proposal. Compact legacy commands carry a consuming-application
+/// capability identity and ordered arguments; enriched atomic commands additionally carry command identity,
+/// target, scope, preconditions, idempotency identity, and an expected-outcome contract.
 /// </summary>
 /// <remarks>
 /// All values are opaque to CommandAi. This type describes intent; it does not interpret conditions,
@@ -13,7 +13,7 @@ namespace TheSingularityWorkshop.CommandAi;
 /// </remarks>
 public sealed record CommandInstruction
 {
-    /// <summary>Creates a compact CommandAi/1 instruction using the original action-plus-arguments shape.</summary>
+    /// <summary>Creates a compact CommandAi/1 instruction using the original capability-identity-plus-arguments shape.</summary>
     public CommandInstruction(ulong actionId, IEnumerable<CommandArgument>? arguments = null)
     {
         ValidateActionId(actionId);
@@ -60,7 +60,7 @@ public sealed record CommandInstruction
     /// <summary>Unique identity of this proposed command, distinct from its idempotency identity.</summary>
     public Guid? CommandId { get; }
 
-    /// <summary>Application-owned action identity.</summary>
+    /// <summary>Application-owned capability identity. <c>ActionId</c> is the retained API/wire name; it does not identify a game/protocol action or prescribe capability semantics.</summary>
     public ulong ActionId { get; }
 
     /// <summary>Opaque typed identity of the target; absent only on legacy compact instructions.</summary>

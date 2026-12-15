@@ -16,14 +16,14 @@ This distinction matters whenever a model, agent, service, or application propos
 ## 2. Concepts and vocabulary
 
 - **Command identity:** a non-empty GUID identifying one proposed command, distinct from action identity and idempotency identity.
-- **Action identity:** a positive opaque integer identifying an action in a vocabulary owned by the consuming application.
+- **Capability identity (`ActionId`):** a positive opaque integer identifying a capability in a vocabulary owned by the consuming application. The retained field name is a wire/API compatibility label, not a claim that CommandAi owns game-action semantics.
 - **Target and scope:** typed opaque values identifying the intended resource and boundary.
 - **Precondition:** a bounded opaque expression paired with its GrammarAi grammar version.
 - **Idempotency identity:** a bounded caller-supplied key; host enforcement is separate.
 - **Expected-outcome contract:** a declaration of expected fields, not an actual result.
 - **Parameter identity:** a positive opaque integer identifying a parameter in that same application-owned vocabulary.
 - **Argument value:** either another positive integer identifier or literal text.
-- **Command instruction:** one atomic declaration of intended action, with an action identity and ordered arguments.
+- **Command instruction:** one atomic declaration of intended capability invocation, with a consumer-owned capability identity and ordered arguments.
 - **Proposal:** an immutable, non-empty ordered collection of command instructions.
 - **Grammar body:** an optional opaque byte payload paired with a positive GrammarAi wire-format version and transported as canonical Base64.
 - **Protocol version:** the explicit representation contract. The approved and only supported version is `CommandAi/1`; compact and enriched forms coexist.

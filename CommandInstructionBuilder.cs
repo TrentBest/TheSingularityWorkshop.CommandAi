@@ -1,6 +1,6 @@
 namespace TheSingularityWorkshop.CommandAi;
 
-/// <summary>Builds either a compact legacy instruction or a complete enriched atomic command.</summary>
+/// <summary>Builds either a compact legacy capability invocation or a complete enriched atomic capability proposal.</summary>
 /// <remarks>This mutable builder is not thread-safe and performs no semantic or authorization checks.</remarks>
 public sealed class CommandInstructionBuilder
 {
@@ -14,7 +14,7 @@ public sealed class CommandInstructionBuilder
     private readonly List<CommandPrecondition> _preconditions = [];
     private CommandGrammarBody? _grammarBody;
 
-    /// <summary>Creates a compact CommandAi/1 instruction builder.</summary>
+    /// <summary>Creates a compact CommandAi/1 capability-invocation builder.</summary>
     public CommandInstructionBuilder(ulong actionId)
     {
         if (actionId == 0)
@@ -22,7 +22,7 @@ public sealed class CommandInstructionBuilder
         _actionId = actionId;
     }
 
-    /// <summary>Creates a fully specified enriched atomic-command builder.</summary>
+    /// <summary>Creates a fully specified enriched atomic capability-proposal builder.</summary>
     public CommandInstructionBuilder(
         Guid commandId,
         ulong actionId,
