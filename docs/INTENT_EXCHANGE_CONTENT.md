@@ -48,7 +48,7 @@ The manifest identifies the exact CommandAi implementation snapshot from which i
 
 The manifest's source revision and evidence fields identify the implementation/content snapshot from which its teaching facts were derived; they are intentionally not rewritten to the latest documentation-only commit. CI #834 passed build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped.
 
-The latest repository and documentation checkpoint is [`c856873`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/c856873d6d473b956e692e9b0d39ae4f63077156), validated by [exact-head CI #836](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49215622006). This separately verifies the current documentation and Pages review artifact; it does not change the manifest's declared source snapshot.
+The latest repository and documentation checkpoint is [`d629c8f`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/d629c8f979dc3ee141efc6cd29e4ea3581f3ac41), validated by exact-head [CI #911](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49479123622). This separately verifies the current repository documentation and Pages review artifact; it does not change the manifest's declared implementation/content source snapshot or claim a public deployment.
 
 When the source contract changes, update the content facts and source revision together, then validate the new exact head. A successful content-file build does not establish a native Renderer → Visualize browser path.
 
