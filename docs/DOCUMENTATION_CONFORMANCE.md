@@ -46,7 +46,7 @@ The implementation checkpoint at this conformance refresh (2026-12-15) is [`dc47
 
 ### Current development-head qualification (2026-12-15)
 
-The subsequent documentation-only evidence refresh is committed through [`35cdcea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/35cdcea074e131a12d54e9d6922b3c17d62453a5). Exact-head CI for that documentation refresh is pending; CI #876 validates the implementation-source checkpoint `dc47cd8`, not these later documentation commits.
+Subsequent documentation-only evidence refresh commits are on `development`. Exact-head CI for those documentation commits is pending; CI #876 validates the implementation-source checkpoint `dc47cd8`, not the later documentation commits.
 
 ### Historical development-head qualification (2026-12-14)
 
