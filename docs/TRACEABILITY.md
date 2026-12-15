@@ -33,7 +33,7 @@ A passing test suite proves only the cases it exercises. This matrix lets mainta
 - It does not prove every public member or branch is covered by tests.
 - It does not turn package-only consumer tests into a full MicroBundle host integration test.
 - It does not prove the current Pages artifact is deployed or that the deployed public route matches `development`.
-- It is manually maintained; CI currently verifies index links and companion-page presence, not every row's semantic accuracy.
+- It is manually maintained; CI verifies that every local link in the matrix resolves and each requirement row points to test or example evidence. It does not prove every row's semantic accuracy or that a linked test exercises the full claim.
 
 ## 05 — Next step
 
