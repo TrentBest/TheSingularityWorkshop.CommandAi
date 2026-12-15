@@ -33,7 +33,7 @@ These pages are human-authored contract guides checked against the current `deve
 
 ## Coverage note
 
-The public type inventory is maintained manually. A compiler-backed source inventory and a CI comparison against this index remain future work; do not interpret this list as a generated completeness guarantee.
+The compiler emits the public-type inventory into the build XML documentation file. CI now compares every emitted public type against this index and requires a per-type UML companion; the guides and diagrams remain human-authored, and this check does not prove semantic relationship coverage.
 
 ---
 

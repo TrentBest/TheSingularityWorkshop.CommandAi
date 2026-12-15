@@ -33,7 +33,7 @@ A class diagram cannot explain a parser's branches, a request/response interacti
 
 Every view in this inventory is human-authored and source-checked unless explicitly stated otherwise. No Roslyn syntax/semantic model, reflection crawler, source-span graph, runtime trace collector, or deterministic repository-wide UML generator is implemented. Tests corroborate behavior; they do not generate the diagrams.
 
-CI verifies the indexes, local links, per-type companion presence, Markdown branding, and required inventory files. That gate measures entrypoint presence and link integrity, not semantic relationship coverage or diagram freshness.
+CI verifies the indexes, local links, per-type companion presence, Markdown branding, and required inventory files. The build also compares compiler-emitted public type documentation entries against the type index and requires a UML companion for each. That gate does not establish semantic relationship coverage or diagram freshness.
 
 ## 05 — Next step
 
