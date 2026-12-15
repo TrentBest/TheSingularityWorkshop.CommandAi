@@ -96,7 +96,7 @@ CommandAi has not yet executed a fixture-pinned interoperability suite against t
 
 The next proof should consume the immutable fixture revision as test data, assert the accepted/rejected/completed kind-to-payload mapping and required idempotency metadata, and demonstrate a round trip from a CommandAi enriched command identity to a correlated typed outcome. It must remain a representation/conformance test only. Durable idempotency, retry/replay, authenticity, authorization, and execution remain ProtocolAi/host responsibilities.
 
-## 4.2. Interactive factory teaching model
+## 4.3. Interactive factory teaching model
 
 The Command Foundry Pages experience includes a local robot-factory simulation. It exposes a finite action set and lets a visitor author a directed, single-path graph that drives a simulated robot through a product cycle. This is an application-owned teaching adapter, not part of the CommandAi/1 wire contract or core library.
 
