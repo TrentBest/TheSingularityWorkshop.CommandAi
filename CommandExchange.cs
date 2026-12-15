@@ -69,8 +69,7 @@ public sealed record CommandAddressDescriptor
         GrammarSchemaVersion = grammarSchemaVersion;
     }
 
-    /// <summary>Gets the positive address identity; it is not a memory pointer.</summary>
-    /// <summary>Gets the address identity associated with the value.</summary>
+    /// <summary>Gets the positive address identity associated with the value; it is not a memory pointer.</summary>
     public ulong AddressId { get; }
     /// <summary>Gets the display name of the application-owned slot.</summary>
     public string Name { get; }
