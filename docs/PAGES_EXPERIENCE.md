@@ -3,6 +3,10 @@
 
 # CommandAi Exchange Console — Pages experience
 
+## Current evidence and publication boundary
+
+The implementation baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The later documentation-only checkpoint [`34c977b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/34c977b8cac55337cb67a9dc3521349e1ed860e2) passed exact-head [CI #941](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49495033840), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. Both runs skipped NuGet publication and Pages deployment. The artifact is validated for review; the public route is not thereby updated.
+
 ## Repository role
 
 CommandAi is the Workshop's **typed-intent instrument**. It represents bounded, provider-neutral proposals and correlated application-context exchanges. It does not own the meaning of application identifiers, grammar definitions, provider transport, host policy, authorization, dispatch, or execution.
