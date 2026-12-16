@@ -5,6 +5,10 @@
 
 > Status: compact and enriched atomic proposal forms plus the address-space exchange/response JSON codec are represented under CommandAi/1. The protocol identity remains CommandAi/1; internal evolution does not itself require a protocol or NuGet version increment.
 
+## 0. Evidence checkpoint
+
+The implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. Documentation checkpoint [`34c977b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/34c977b8cac55337cb67a9dc3521349e1ed860e2) passed exact-head [CI #941](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49495033840). The latter was documentation-only; it does not represent a new source-contract or runtime capability. Both runs skipped NuGet publication and Pages deployment.
+
 ## 1. Domain definition
 
 CommandAi represents two related but distinct data contracts:
