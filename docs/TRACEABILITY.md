@@ -7,6 +7,8 @@
 
 This is a manually maintained traceability matrix from key public guarantees to implementation, tests, examples, and CI. It is not generated code coverage or a formal proof.
 
+**Evidence checkpoint:** the implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The documentation-only follow-up [`34c977b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/34c977b8cac55337cb67a9dc3521349e1ed860e2) passed exact-head [CI #941](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49495033840), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. These runs validate their respective source revisions; they do not convert this manually maintained matrix into generated or exhaustive semantic coverage.
+
 ## 02 — Why keep the links explicit?
 
 A passing test suite proves only the cases it exercises. This matrix lets maintainers see which contract claims have direct regression evidence and where source review or broader consumer proof is still needed.
