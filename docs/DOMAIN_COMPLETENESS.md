@@ -1,4 +1,9 @@
 <!-- The Singularity Workshop moniker -->
+
+## Latest documentation validation — 2026-12-16
+
+The current documentation checkpoint before this note, [`2a0bb94`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/2a0bb94fcb1c415cbbd23e07a1c028dd8b482fda), passed exact-head [CI #947](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49692733717). The six sequential documentation refresh commits [#942–#947](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49692733717) each passed build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. The six-file refresh reconciled README, reflection, traceability, Pages experience, documentation conformance, and domain completeness. These were documentation-only commits: the implementation source baseline remains [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb), and no runtime capability is inferred from the documentation changes. NuGet publication and Pages deployment were skipped; no new public deployment is claimed.
+
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 # CommandAi domain completeness and ownership
