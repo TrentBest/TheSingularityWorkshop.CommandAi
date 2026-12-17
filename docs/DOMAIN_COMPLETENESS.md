@@ -2,7 +2,7 @@
 
 ## Latest documentation validation — 2026-12-16
 
-The latest documentation-only ProtocolAi fixture-audit correction, [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c27ca641e72786b6807b7e953fe83aa06eba), passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208). Build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed; NuGet publication and Pages deployment were skipped. The correction refreshed the ProtocolAi outcome-fixture audit without changing the implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or new public Pages deployment is implied.
+The latest documentation-only ProtocolAi fixture-audit correction, [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c271608729a844e978c7d94b82b952f7fdaf), passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208). Build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed; NuGet publication and Pages deployment were skipped. The correction refreshed the ProtocolAi outcome-fixture audit without changing the implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or new public Pages deployment is implied.
 
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
@@ -12,7 +12,7 @@ The latest documentation-only ProtocolAi fixture-audit correction, [`aed7c27`](h
 
 ## 0. Evidence checkpoint
 
-The implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The ProtocolAi fixture-audit correction [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c27ca641e72786b6807b7e953fe83aa06eba) passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. The latter is documentation-only; it does not represent a new source-contract or runtime capability. NuGet publication and Pages deployment were skipped.
+The implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The ProtocolAi fixture-audit correction [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c271608729a844e978c7d94b82b952f7fdaf) passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. The latter is documentation-only; it does not represent a new source-contract or runtime capability. NuGet publication and Pages deployment were skipped.
 
 ## 1. Domain definition
 
