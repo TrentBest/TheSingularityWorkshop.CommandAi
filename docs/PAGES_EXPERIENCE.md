@@ -2,7 +2,7 @@
 
 ## Latest documentation validation — 2026-12-16
 
-The latest documentation-only checkpoint, [`ff3f184`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/ff3f184ca641e72786b6807b7e953fe83aa06eba), passed exact-head [CI #949](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49696201161). Build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed; NuGet publication and Pages deployment were skipped. This correction updates the ProtocolAi outcome-fixture audit only; the implementation source baseline remains [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or new public Pages deployment is implied.
+The latest documentation-only checkpoint, [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c27ca641e72786b6807b7e953fe83aa06eba), passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208). Build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance passed; NuGet publication and Pages deployment were skipped. This correction updates the ProtocolAi outcome-fixture audit only; the implementation source baseline remains [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or new public Pages deployment is implied.
 
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
@@ -10,7 +10,7 @@ The latest documentation-only checkpoint, [`ff3f184`](https://github.com/TrentBe
 
 ## Current evidence and publication boundary
 
-The implementation baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The latest documentation-only checkpoint [`ff3f184`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/ff3f184ca641e72786b6807b7e953fe83aa06eba) passed exact-head [CI #949](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49696201161), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. Both runs skipped NuGet publication and Pages deployment. The artifact is validated for review; the public route is not thereby updated.
+The implementation baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The latest documentation-only checkpoint [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c27ca641e72786b6807b7e953fe83aa06eba) passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. Both runs skipped NuGet publication and Pages deployment. The artifact is validated for review; the public route is not thereby updated.
 
 ## Repository role
 
