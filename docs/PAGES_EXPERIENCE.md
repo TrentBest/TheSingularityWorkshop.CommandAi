@@ -2,11 +2,70 @@
 
 ## Latest documentation validation — 2026-12-16
 
-The previously validated exact-head documentation checkpoint [`c81d06a50417dac6bac64dd1d806fc626ad6d50d`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/c81d06a50417dac6bac64dd1d806fc626ad6d50d) passed [CI #49964299279](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49964299279): build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance succeeded. NuGet publication and Pages deployment were skipped. This was a documentation-only correction in `docs/DOCUMENTATION_CONFORMANCE.md`; the implementation source baseline remains [`aee99ea480f26b2f7f3f11be3d974abc2c9732fb`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or public Pages deployment is implied.
+The latest exact-head checkpoint [`b3f9f9d292b4df66ec892e63d170c85b41e3335b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b3f9f9d292b4df66ec892e63d170c85b41e3335b) passed [CI #973](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50420382477): .NET build/tests, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped. The six-file checkpoint is documentation-only; the implementation source baseline remains [`aee99ea480f26b2f7f3f11be3d974abc2c9732fb`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or public Pages deployment is implied.
 
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 # CommandAi Exchange Console — Pages experience
+
+## Owner readiness brief — 2026-12-19
+
+### Purpose and visitor promise
+
+CommandAi is the Workshop's typed-intent instrument: it gives an application a bounded, provider-neutral way to represent atomic action intent and correlated address-space exchanges without transferring authority to the proposal or its producer. A visitor should leave understanding one invariant: **a well-formed response is still only intent**. The exhibit should let visitors inspect the data shape, follow correlation, observe a deliberate authority boundary, and identify which trusted host owns the decision to act.
+
+### Proposed 20–45 second repository-specific cinematic
+
+Target duration: approximately 32 seconds, silent by default, skippable and replayable, with captions/transcript and a reduced-motion still-sequence path.
+
+1. **Threshold (0–5s):** a typed command fragment appears in a dark instrument chamber; its command identity and action identity separate into two visible traces.
+2. **Reveal (5–12s):** pull back to the Exchange Console. An address-space descriptor illuminates, then a request and response align by exchange identity and ordered descriptor snapshot.
+3. **Proof (12–21s):** show a source-backed, deterministic local teaching example of compact/enriched proposal representation and a typed exchange/response round trip. Label it as a local fixture; do not imply live provider output or execution. Link directly to the owning codec tests and quickstart.
+4. **Purpose (21–27s):** reveal the trust boundary: data validation succeeds, but the host authority gate remains closed until the consuming host performs its own live-state, policy, and authorization checks.
+5. **Invitation (27–32s):** hand control to the visitor at the Declare / Represent stations, with a clear return passage to the Workshop.
+
+The sequence is authored as a presentation proposal only. StoryBuilder owns canonical scene, beat, revision, manifest, and route identities; CommandAi must consume those IDs after assignment and must not mint substitutes.
+
+### Demonstrated capability and evidence
+
+- Compact and enriched CommandAi/1 proposal forms, immutable bounded values, and ordered proposal encoding: implementation baseline [aee99ea](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb), tests in [CommandAiTextCodecTests](../tests/CommandAi.Tests/CommandAiTextCodecTests.cs).
+- Typed address-space descriptors, exchange/response validation, and exact ordered-descriptor correlation: [CommandExchangeTextCodecTests](../tests/CommandAi.Tests/CommandExchangeTextCodecTests.cs).
+- Runnable package examples: [CommandAi QuickStart](../examples/CommandAi.QuickStart/Program.cs) and [SingularityBot proposal QuickStart](../examples/CommandAi.SingularityBot.QuickStart/Program.cs); the latter is a standalone sample, not proof of live SingularityBot runtime integration.
+- Latest exact-head validation: [CI #973](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50420382477) on [b3f9f9d](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b3f9f9d292b4df66ec892e63d170c85b41e3335b) passed build/tests, packed core and optional MicroBundle consumer audits, Pages packaging, and pinned Playwright/Chromium acceptance. This validates the artifact and browser tests, not public deployment or native 3D integration.
+
+### Interaction mode and FSM_UserIO mapping
+
+The intended mode remains an explorable first-person laboratory, because the domain is best taught by approaching instruments and crossing an explicit authority boundary. The existing local fixture's WASD/arrow movement, pointer look, click/keyboard activation, pause, and touch affordances are historical interaction proof only.
+
+Target semantic interaction mapping for FSM_UserIO:
+- **Move / Navigate** — locomotion intent; host-owned movement and collision resolve the result.
+- **Look / Inspect** — observer orientation and focused instrument selection.
+- **Interact / Activate** — activate a focused station or inspectable command/exchange record.
+- **Back / Pause** — release pointer capture, pause, or return to the previous interaction context.
+- **Skip / Replay / Help** — cinematic and accessibility controls.
+- **Select / Confirm / Cancel** — explicit, keyboard/touch-accessible choices for station inspection and local fixture steps.
+
+This is a semantic mapping proposal, **not a verified FSM_UserIO integration**. Before claiming integration, CommandAi must consume the exact FSM_UserIO public contract and prove the mapping through the actual host path. Renderer owns observer-relative representation; Visualize owns scene/resource manifestation; the host/Experiences layer owns locomotion, collision, input lifecycle, focus, accessibility, and action dispatch. Do not create a parallel input system or renderer.
+
+### Current artifact, deployment, and public route
+
+The public routes remain the previously deployed 2D / CSS-perspective teaching exhibits. The current development source has a CI-validated Pages artifact at b3f9f9d / CI #973; Pages packaging and browser acceptance passed, but the deployment job was skipped. Therefore the public route has **not** been shown to match this revision. The local Three.js FPS prototype remains a historical browser interaction fixture, not production technology, not a fallback, not the default entrypoint, and not a deployment candidate.
+
+### Native production path and accessibility gates
+
+Production FPS remains blocked on the real Workshop Renderer → Visualize browser-host contract, an exact-pinned CommandAi consumer proof, StoryBuilder's canonical scene/beat/manifest/route assignments, and broader device/assistive-technology acceptance. No Three.js or parallel renderer is permitted.
+
+The experience must retain a silent path, captions/transcript, skip/replay, reduced-motion behavior, keyboard-only navigation, touch/mobile operation, visible focus, focus restoration, and screen-reader semantics. Existing headless browser acceptance is useful regression evidence but does not replace real-device and assistive-technology review.
+
+### Contextual handoffs
+
+- **StoryBuilder:** canonical destination, scene/beat identities, manifest revision, visitor-map placement, arrival/departure/return routes.
+- **GrammarAi:** grammar definitions and structural validation; CommandAi only carries optional grammar metadata/body opaquely.
+- **ProtocolAi:** shared envelope and outcome/provenance correlation; outcome identity mapping remains unresolved.
+- **Renderer → Visualize:** production rendering contract and browser host.
+- **FSM_UserIO:** semantic human input contract, pending exact API integration proof.
+- **FSM_Execution / consuming host:** live-state, policy, authorization, approval, dispatch, and execution authority.
+- **CiAi:** exact-revision evidence and governed deployment boundary.
 
 ## Current evidence and publication boundary
 
