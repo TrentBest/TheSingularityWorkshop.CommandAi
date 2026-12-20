@@ -1,8 +1,8 @@
 <!-- The Singularity Workshop moniker -->
 
-## Latest documentation validation — 2026-12-16
+## Latest documentation and deployment validation — 2026-12-19
 
-The latest exact-head checkpoint [`b3f9f9d292b4df66ec892e63d170c85b41e3335b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b3f9f9d292b4df66ec892e63d170c85b41e3335b) passed [CI #973](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50420382477): .NET build/tests, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped. The six-file checkpoint is documentation-only; the implementation source baseline remains [`aee99ea480f26b2f7f3f11be3d974abc2c9732fb`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or public Pages deployment is implied.
+The current `development` head [`86a400b3456c3762de0ac68254152eb7b1640476`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/86a400b3456c3762de0ac68254152eb7b1640476) passed exact-head [CI #980](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50571328837): .NET build/tests, both quickstarts, packed core and optional MicroBundle consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. The `pages-deploy / deploy` job completed successfully on this exact revision. NuGet publication was skipped. This confirms the deployment pipeline; it does not claim that the current public exhibit is the native Renderer → Visualize / FSM_UserIO production experience.
 
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
@@ -49,8 +49,7 @@ This is a semantic mapping proposal, **not a verified FSM_UserIO integration**. 
 
 ### Current artifact, deployment, and public route
 
-The public routes remain the previously deployed 2D / CSS-perspective teaching exhibits. The current development source has a CI-validated Pages artifact at b3f9f9d / CI #973; Pages packaging and browser acceptance passed, but the deployment job was skipped. Therefore the public route has **not** been shown to match this revision. The local Three.js FPS prototype remains a historical browser interaction fixture, not production technology, not a fallback, not the default entrypoint, and not a deployment candidate.
-
+The current `development` revision `86a400b3456c3762de0ac68254152eb7b1640476` passed exact-head CI #980, including Pages packaging and pinned browser acceptance, and its Pages deployment job succeeded. The deployed artifact is therefore the artifact built from that exact validated revision. The deployment is the existing 2D / CSS-perspective teaching exhibit; it is **not** the native immersive FPS target. The local Three.js FPS prototype remains a historical browser interaction fixture, not production technology, a fallback, or the default entrypoint.
 ### Native production path and accessibility gates
 
 Production FPS remains blocked on the real Workshop Renderer → Visualize browser-host contract, an exact-pinned CommandAi consumer proof, StoryBuilder's canonical scene/beat/manifest/route assignments, and broader device/assistive-technology acceptance. No Three.js or parallel renderer is permitted.
