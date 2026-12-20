@@ -1,8 +1,8 @@
 <!-- The Singularity Workshop moniker -->
 
-## Latest documentation validation — 2026-12-16
+## Latest documentation and deployment validation — 2026-12-19
 
-The latest exact-head checkpoint [`b3f9f9d292b4df66ec892e63d170c85b41e3335b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b3f9f9d292b4df66ec892e63d170c85b41e3335b) passed [CI #973](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50420382477): .NET build/tests, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped. The six-file checkpoint is documentation-only; the implementation source baseline remains [`aee99ea480f26b2f7f3f11be3d974abc2c9732fb`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or public Pages deployment is implied.
+The confirmed deployed source revision [`86a400b3456c3762de0ac68254152eb7b1640476`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/86a400b3456c3762de0ac68254152eb7b1640476) passed [CI #980](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50571328837): .NET build/tests, both quickstarts, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance; the Pages deployment job succeeded and NuGet publication was skipped. Documentation commits made after that deployment are not yet covered by a subsequent Actions run. The implementation source baseline remains [`aee99ea480f26b2f7f3f11be3d974abc2c9732fb`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb).
 
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
@@ -12,7 +12,7 @@ The latest exact-head checkpoint [`b3f9f9d292b4df66ec892e63d170c85b41e3335b`](ht
 
 This is a manually maintained traceability matrix from key public guarantees to implementation, tests, examples, and CI. It is not generated code coverage or a formal proof.
 
-**Evidence checkpoint:** the implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The documentation-only ProtocolAi fixture-audit correction [`aed7c27`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aed7c271608729a844e978c7d94b82b952f7fdaf) passed exact-head [CI #955](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49716627208), including build/tests, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. These runs validate their respective source revisions; they do not convert this manually maintained matrix into generated or exhaustive semantic coverage.
+**Evidence checkpoint:** the implementation source baseline [`aee99ea`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb) passed exact-head CI #928. The latest deployed pipeline checkpoint is [CI #980](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50571328837) on [`86a400b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/86a400b3456c3762de0ac68254152eb7b1640476); it passed the package, browser, and Pages deployment gates. This manually maintained matrix is not generated code coverage or formal semantic proof. Subsequent documentation-only commits remain awaiting a fresh Actions run.
 
 ## 02 — Why keep the links explicit?
 
