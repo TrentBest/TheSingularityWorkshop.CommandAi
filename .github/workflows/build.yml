@@ -427,7 +427,7 @@ jobs:
           npx playwright test tests/pages/exchange-console.spec.js tests/pages/factory-graph.spec.js tests/pages/intent-exchange.spec.js --reporter=line
 
   pages-deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy_pages == true }}
+    if: ${{ github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy_pages == true)) }}
     needs: [pages-package, pages-browser-acceptance]
     permissions:
       pages: write
