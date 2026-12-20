@@ -1,8 +1,8 @@
 <!-- The Singularity Workshop moniker -->
 
-## Latest documentation validation — 2026-12-16
+## Latest documentation validation — 2026-12-20
 
-The latest exact-head checkpoint [`b3f9f9d292b4df66ec892e63d170c85b41e3335b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/b3f9f9d292b4df66ec892e63d170c85b41e3335b) passed [CI #973](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50420382477): .NET build/tests, core and optional MicroBundle packed-package consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. NuGet publication and Pages deployment were skipped. The six-file checkpoint is documentation-only; the implementation source baseline remains [`aee99ea480f26b2f7f3f11be3d974abc2c9732fb`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/aee99ea480f26b2f7f3f11be3d974abc2c9732fb). No runtime capability or public Pages deployment is implied.
+The latest exact-head documentation checkpoint [`1f5705c1cc5dbab5710d3e007bc35f62e8e1490b`](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/1f5705c1cc5dbab5710d3e007bc35f62e8e1490b) passed [CI #990](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/50660038423): .NET build/tests, both quickstarts, package packing, core and optional MicroBundle packed-consumer audits, Pages artifact packaging, and pinned Playwright/Chromium browser acceptance. `pages-deploy / deploy` also succeeded for this exact head; the public preview is https://trentbest.github.io/TheSingularityWorkshop.CommandAi/. `publish_nuget` was skipped as intended. This is a documentation/evidence checkpoint only; the implementation source baseline and runtime contract are unchanged.
 
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 <!-- Current checkpoint — 2026-12-16; implementation CI #928 and documentation correction CI #955 passed -->
